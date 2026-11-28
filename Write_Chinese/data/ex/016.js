@@ -1,0 +1,1 @@
+window.__EX&&__EX(16,{"16259":["他在區裡開了一家店。","他在区里开了一家店。","Tā zài qū lǐ kāi le yī jiā diàn。","Ông ấy đã mở một cửa hàng trong khu vực."],"16783":["這座城市在南邊。","这座城市的南边。","Zhè zuò chéngshì zài nán biān.","Thành phố này nằm về phía nam."]});

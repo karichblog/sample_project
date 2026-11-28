@@ -1,0 +1,1 @@
+window.__EX&&__EX(70,{"70087":["爾是誰？","尔是谁？","Ěr shì shuí?","Ngươi là ai?"],"70420":["他對外界的事物毫無興趣。","他对外界的事物毫无兴趣。","Tā duì wàijiè de wùwù háowú xìngqù。","Anh ta không có chút quan tâm nào đối với thế giới bên ngoài."],"70496":["這是一種特別的體驗。","这是一种特别的体验。","Zhè shì yīzhǒng tèbié de tǐyàn。","Đây là một trải nghiệm đặc biệt."]});

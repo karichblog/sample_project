@@ -1,0 +1,1 @@
+window.__EX&&__EX(36,{"36406":["他來市區找工作。","他来市区找工作。","Tā lái shìqū gōngzuò zhǎo gōng。","Ông ấy đến thành phố để tìm việc làm."],"36190":["他巴住了那本書。","他巴住了那本书。","Tā Bāzhùle nàběn shū.","Anh ta đã giữ cuốn sách đó."]});

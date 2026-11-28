@@ -1,0 +1,1 @@
+window.__EX&&__EX(13,{"13240":["他是分公司的經理。","他是分公司的经理。","Tā shì fēn gōngsī de jīnglǐ。","Anh ấy là giám đốc của chi nhánh công ty."],"13241":["我們將這份工作分成三部分。","我们将这份工作分成三部分。","Wǒmen jiāng zhè fèn gōngzuò fēnchéng sān bùfèn。","Chúng tôi sẽ chia công việc này thành ba phần."],"13830":["這項投資非常有利。","这项投资非常有利。","Zhè xiàng tóuzī fēicháng yǒu lì。","Đầu tư vào dự án này rất có lợi."]});

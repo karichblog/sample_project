@@ -1,0 +1,1 @@
+window.__EX&&__EX(90,{"90024":["該地區實行自治。","该地区实行自治。","Gāi dìqū shíxíng zìzhì。","Khu vực đó thực hiện tự trị."],"90031":["他是自治縣的居民。","他是自治县的居民。","Tā shì zìzhìxiàn de jūmín。","Ông ấy là cư dân của huyện tự trị."]});

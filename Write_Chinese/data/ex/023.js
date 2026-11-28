@@ -1,0 +1,1 @@
+window.__EX&&__EX(23,{"23874":["他愛自己的國。","他爱国。","Tā ài zìjǐ de guó。","Ông ấy yêu đất nước của mình."],"23044":["這是一種特殊的儀器。","这是一种特殊的仪器。","Zhè shì yīzhǒng tèshū de yíqì.","Đây là một loại dụng cụ đặc biệt."]});

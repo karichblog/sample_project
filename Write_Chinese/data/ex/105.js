@@ -1,0 +1,1 @@
+window.__EX&&__EX(105,{"105452":["他通宵達旦地工作。","他通宵达旦地工作。","Tā tōngxiāo dádàn de gōngzuò.","Anh ta làm việc suốt đêm."],"105453":["他喝了一通酒。","他喝了一通酒。","Tā hē le yī tòng jiǔ.","Anh ta đã uống một chầu rượu."]});

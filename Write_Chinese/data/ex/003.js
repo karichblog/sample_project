@@ -1,1 +1,1 @@
-
+window.__EX&&__EX(3,{"3964":["這本書是關於社會主義的。","这本书是关于社会主义的。","Zhè běn shū shì guānyú shèhuìzhǔyì de。","Cuốn sách này nói về chủ nghĩa xã hội."],"3191":["他正在中間吃飯。","他正在中间吃饭。","Tā zhèngzài zhōngjiān chīfàn。","Ông ấy đang ăn giữa giờ."],"3192":["他中了頭獎。","他中了头奖。","Tā zhòng le tóu jiǎng。","Ông ấy trúng giải độc đắc."],"3864":["他是公司的主。","他是公司的主。","Tā shì gōngsī de zhǔ.","Anh ấy là chủ của công ty."]});

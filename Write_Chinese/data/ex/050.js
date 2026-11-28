@@ -1,0 +1,1 @@
+window.__EX&&__EX(50,{"50777":["這本書斯很好看。","這本書斯很好看。","Zhè běn shū sī hěn hǎo kàn.","Cuốn sách này rất đẹp."],"50375":["這篇文章介紹了中國的文。","这篇文章介绍了中国的文。","Zhè piān wénzhāng jièshào le Zhōngguódé wén.","Bài viết này giới thiệu về văn hóa của Trung Quốc."]});

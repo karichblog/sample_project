@@ -1,0 +1,1 @@
+window.__EX&&__EX(30,{"30725":["他是我的兒子。","他是我的儿子。","Tā shì wǒ de érzi。","Ông ấy là con trai của tôi."],"30726":["這個小島是鳥子的家。","这个小岛是鸟子的家。","Zhège xiǎodǎo shì niǎozi de jiā。","Đảo nhỏ này là nhà của chim."],"30072":["他是委員會的委員。","他是委员会的委员。","Tā shì wěiyuánhui de wěiyuán。","Anh ấy là thành viên của ủy ban."]});

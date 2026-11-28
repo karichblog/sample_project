@@ -1,0 +1,1 @@
+window.__EX&&__EX(31,{"31404":["他安靜地睡著了。","他安静地睡着了。","Tā ānjìng de shuìzhe le.","Anh ấy ngủ yên lặng."],"31286":["他正在學院學習。","他正在学院学习。","Tā zhèngzài xuéyuàn xuéxí。","Anh ấy đang học tại học viện."],"31882":["他定了一張票。","他定了一张票。","Tā Dìngle yīzhāng piào.","Anh ta đã đặt một vé."]});
