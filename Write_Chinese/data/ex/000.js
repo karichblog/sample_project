@@ -1,0 +1,1 @@
+window.__EX&&__EX(0,{"985":["他是丁先生。","他是丁先生。","Tā shì Dīng xiānsheng。","Ông ấy là ông丁先生 (Đinh tiên sinh)."],"667":["一次只能買一件。","一次只能买一件。","Yī cì zhǐ néng mǎi yī jiàn。","Mỗi lần chỉ có thể mua một món."]});

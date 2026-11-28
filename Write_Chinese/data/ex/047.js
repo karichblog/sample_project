@@ -1,0 +1,1 @@
+window.__EX&&__EX(47,{"47115":["他努力控制自己的情緒。","他努力控制自己的情绪。","Tā nǔlì kòngzhì zìjǐ de qíngxù。","Anh ấy cố gắng kiểm soát cảm xúc của mình."],"47113":["警察控制了示威人群。","警察控制了示威人群。","Jǐngchá kòngzhì le shìwēi rénqún.","Cảnh sát đã kiểm soát đám đông biểu tình."],"47499":["他揚起頭來。","他扬起头来。","Tā yáng qǐ tóu lái.","Ông ta ngẩng đầu lên."]});

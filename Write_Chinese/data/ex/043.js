@@ -1,0 +1,1 @@
+window.__EX&&__EX(43,{"43274":["他參戰了。","他参战了。","Tā cānzhàn le.","Anh ấy đã tham chiến."],"43509":["這是公司的所。","这是公司的所。","Zhè Shì Gōngsī de Suǒ。","Đây là của công ty."],"43466":["他在房間裡。","他在房间里。","Tā zài fángjiān lǐ.","Anh ấy ở trong phòng."],"43356":["這是一齣好戲。","这是一出好戏。","Zhè Shì Yīchū Hǎo Xì。","Đây là một vở kịch hay."]});

@@ -1,0 +1,1 @@
+window.__EX&&__EX(41,{"41514":["他现在感情很好。","他现在感情很好。","Tā xiànzài gǎnqíng hěnhǎo。","Cảm xúc của anh ấy hiện tại rất tốt."],"41205":["他對朋友很恩。","他对朋友很恩。","Tā Duì Péngyǒu Hěn ēn.","Anh ấy rất tốt với bạn bè."]});

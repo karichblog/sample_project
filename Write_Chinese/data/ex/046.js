@@ -1,0 +1,1 @@
+window.__EX&&__EX(46,{"46007":["他用手指著那本書。","他用手指著那本书。","Tā Yòng Shǒuzhǐ Zhù Nà Běn Shū.","Anh ấy dùng ngón tay chỉ vào cuốn sách kia."],"46054":["這個指數顯示了市場的狀況。","这个指数显示了市场的状况。","Zhège zhǐshù xiǎnshì le shìchǎng de zhuàngkuàng.","Chỉ số này thể hiện tình hình thị trường."],"46640":["他掉了錢包。","他掉了钱包。","Tā diào le qiánbāo.","Anh ta đã làm rơi ví tiền."]});
