@@ -1,1 +1,919 @@
-
+{"i": 3964, "pos": "n", "topic": "ct", "t": "這本書是關於社會主義的。", "s": "这本书是关于社会主义的。", "p": "Zhè běn shū shì guānyú shèhuìzhǔyì de。", "v": "Cuốn sách này nói về chủ nghĩa xã hội."}
+{"i": 90024, "pos": "n", "topic": "ct", "t": "該地區實行自治。", "s": "该地区实行自治。", "p": "Gāi dìqū shíxíng zìzhì。", "v": "Khu vực đó thực hiện tự trị."}
+{"i": 90031, "pos": "n", "topic": "ct", "t": "他是自治縣的居民。", "s": "他是自治县的居民。", "p": "Tā shì zìzhìxiàn de jūmín。", "v": "Ông ấy là cư dân của huyện tự trị."}
+{"i": 85109, "pos": "n", "topic": "dv", "t": "這個縣有很多美麗的景點。", "s": "这个县有很多美丽的景点。", "p": "Zhège xiàn yǒu hěnduō měilì de jǐngdiǎn。", "v": "Huyện này có nhiều điểm du lịch đẹp."}
+{"i": 30725, "pos": "n", "topic": "nguoi", "t": "他是我的兒子。", "s": "他是我的儿子。", "p": "Tā shì wǒ de érzi。", "v": "Ông ấy là con trai của tôi."}
+{"i": 30726, "pos": "part", "topic": "np", "t": "這個小島是鳥子的家。", "s": "这个小岛是鸟子的家。", "p": "Zhège xiǎodǎo shì niǎozi de jiā。", "v": "Đảo nhỏ này là nhà của chim."}
+{"i": 2228, "pos": "adv", "topic": "khac", "t": "這件事不可輕易做。", "s": "这件事不可轻易做。", "p": "Zhè jiànshì bùkě qīngyì zuò。", "v": "Điều này không thể làm một cách dễ dàng."}
+{"i": 16259, "pos": "mw", "topic": "dd", "t": "他在區裡開了一家店。", "s": "他在区里开了一家店。", "p": "Tā zài qū lǐ kāi le yī jiā diàn。", "v": "Ông ấy đã mở một cửa hàng trong khu vực."}
+{"i": 23874, "pos": "n", "topic": "ct", "t": "他愛自己的國。", "s": "他爱国。", "p": "Tā ài zìjǐ de guó。", "v": "Ông ấy yêu đất nước của mình."}
+{"i": 3191, "pos": "adv", "topic": "hd", "t": "他正在中間吃飯。", "s": "他正在中间吃饭。", "p": "Tā zhèngzài zhōngjiān chīfàn。", "v": "Ông ấy đang ăn giữa giờ."}
+{"i": 3192, "pos": "v", "topic": "khac", "t": "他中了頭獎。", "s": "他中了头奖。", "p": "Tā zhòng le tóu jiǎng。", "v": "Ông ấy trúng giải độc đắc."}
+{"i": 36406, "pos": "n", "topic": "cv", "t": "他來市區找工作。", "s": "他来市区找工作。", "p": "Tā lái shìqū gōngzuò zhǎo gōng。", "v": "Ông ấy đến thành phố để tìm việc làm."}
+{"i": 50777, "pos": "adv", "topic": "mota", "t": "這本書斯很好看。", "s": "這本書斯很好看。", "p": "Zhè běn shū sī hěn hǎo kàn.", "v": "Cuốn sách này rất đẹp."}
+{"i": 35076, "pos": "mw", "topic": "dd", "t": "我們住在山區。", "s": "我们住在山区。", "p": "Wǒmen zhù zài shānqū.", "v": "Chúng tôi sống ở vùng núi."}
+{"i": 70087, "pos": "pron", "topic": "khac", "t": "爾是誰？", "s": "尔是谁？", "p": "Ěr shì shuí?", "v": "Ngươi là ai?"}
+{"i": 68498, "pos": "aux", "topic": "khac", "t": "他無工作。", "s": "他无工作。", "p": "Tā wú gōngzuò.", "v": "Ông ấy không có công việc."}
+{"i": 10793, "pos": "n", "topic": "nguoi", "t": "她是我的兒。", "s": "她是我的儿。", "p": "Tā shì wǒ de ér.", "v": "Cô ấy là con trai của tôi."}
+{"i": 89822, "pos": "adj", "topic": "cx", "t": "他自認為是一個樂觀的人。", "s": "他自认为是一个乐观的人。", "p": "Tā Zì Rènwéi Shì Yīgè Lèguān De Rén.", "v": "Anh ta tự nhận mình là một người lạc quan."}
+{"i": 83678, "pos": "n", "topic": "dv", "t": "細胞是生命的基本單位。", "s": "细胞是生命的最基本单位。", "p": "Xìbāo Shì Shēngmìng De Jīběn Dūwèi.", "v": "Tế bào là đơn vị cơ bản nhất của sự sống."}
+{"i": 40891, "pos": "n", "topic": "cx", "t": "他的性情溫和。", "s": "他的性情温和。", "p": "Tā De Xìngqíng Wēnhé.", "v": "Tính cách của anh ấy rất dịu dàng."}
+{"i": 15324, "pos": "v", "topic": "hd", "t": "這輛車突然動了。", "s": "這輛車突然动了。", "p": "Zhè Liàng Chē Tūrán Dòng Le.", "v": "Chiếc xe đột nhiên chuyển động."}
+{"i": 84647, "pos": "n", "topic": "cn", "t": "他正在使用網絡來學習。", "s": "他正在使用网络来学习。", "p": "Tā Zhèngzài Shǐyòng Wǎngluò Lái Xuéxí.", "v": "Anh ấy đang sử dụng mạng để học."}
+{"i": 75010, "pos": "adj", "topic": "mota", "t": "這件衣服是白色的。", "s": "这件衣服是白色的。", "p": "Zhè Jiàn Yīfú Shì Bái Sè De.", "v": "Chiếc áo này màu trắng."}
+{"i": 114558, "pos": "n", "topic": "cn", "t": "這家公司的電子產品非常受歡迎。", "s": "这家公司的电子产品非常受欢迎。", "p": "Zhè jiā gōngsī de diànzǐ chǎnpǐn fēicháng shòuhuánghuì。", "v": "Sản phẩm điện tử của công ty này rất được ưa chuộng."}
+{"i": 108784, "pos": "n", "topic": "mua", "t": "這家店的黃金價格很高。", "s": "这家店的黄金价格很高。", "p": "Zhè jiā diàn de huángjīn jiàgé hěn gāo。", "v": "Giá vàng tại cửa hàng này rất cao."}
+{"i": 96015, "pos": "n", "topic": "cv", "t": "他在那家銀行工作。", "s": "他在那家银行工作。", "p": "Tā zài nà jiā yínháng gōngzuò。", "v": "Anh ấy làm việc tại ngân hàng đó."}
+{"i": 96016, "pos": "v", "topic": "hd", "t": "我明天要去旅行。", "s": "我明天要去旅行。", "p": "Wǒ míngtiān yào qù lǚxíng。", "v": "Ngày mai tôi sẽ đi du lịch."}
+{"i": 97266, "pos": "adj", "topic": "dd", "t": "這座城市在西邊。", "s": "这座城市在西边。", "p": "Zhè zuò chéngshì zài xī biān.", "v": "Thành phố này ở phía tây."}
+{"i": 31404, "pos": "v", "topic": "than", "t": "他安靜地睡著了。", "s": "他安静地睡着了。", "p": "Tā ānjìng de shuìzhe le.", "v": "Anh ấy ngủ yên lặng."}
+{"i": 10635, "pos": "v", "topic": "cv", "t": "他克服了困難。", "s": "他克服了困难。", "p": "Tā kèfú le kùnán.", "v": "Anh ấy đã vượt qua khó khăn."}
+{"i": 119001, "pos": "n", "topic": "than", "t": "他的體重增加了。", "s": "他的体重增加了。", "p": "Tā de tǐzhòng zēngjiā le.", "v": "Cân nặng của anh ấy đã tăng lên."}
+{"i": 60850, "pos": "n", "topic": "tt", "t": "今天的氣溫很高。", "s": "今天的气温很高。", "p": "Jīntiān de qìwēn hěn gāo.", "v": "Nhiệt độ hôm nay rất cao."}
+{"i": 11573, "pos": "adj", "topic": "vh", "t": "這是公認的名勝。", "s": "这是公认的名胜。", "p": "Zhè shì gōngrěn de míngshèng.", "v": "Đây là danh lam thắng cảnh được công nhận."}
+{"i": 62674, "pos": "n", "topic": "pl", "t": "這是他學習法律的地方。", "s": "这是他学习法律的地方。", "p": "Zhè shì tā xuéxí Fǎlǜ de dìfāng。", "v": "Đây là nơi anh ấy học luật pháp."}
+{"i": 25283, "pos": "n", "topic": "dd", "t": "他住在城區。", "s": "他住在城区。", "p": "Tā zhùzài chéngqū。", "v": "Anh ấy sống ở khu vực thành phố."}
+{"i": 30072, "pos": "n", "topic": "cv", "t": "他是委員會的委員。", "s": "他是委员会的委员。", "p": "Tā shì wěiyuánhui de wěiyuán。", "v": "Anh ấy là thành viên của ủy ban."}
+{"i": 31286, "pos": "n", "topic": "vh", "t": "他正在學院學習。", "s": "他正在学院学习。", "p": "Tā zhèngzài xuéyuàn xuéxí。", "v": "Anh ấy đang học tại học viện."}
+{"i": 79064, "pos": "n", "topic": "kh", "t": "他最近神經很緊張。", "s": "他最近神经很紧张。", "p": "Tā zuìjìn shénjīng hěn jǐntǎng。", "v": "Dạo gần đây anh ấy rất căng thẳng về mặt tinh thần."}
+{"i": 13240, "pos": "n", "topic": "cv", "t": "他是分公司的經理。", "s": "他是分公司的经理。", "p": "Tā shì fēn gōngsī de jīnglǐ。", "v": "Anh ấy là giám đốc của chi nhánh công ty."}
+{"i": 13241, "pos": "n", "topic": "so", "t": "我們將這份工作分成三部分。", "s": "我们将这份工作分成三部分。", "p": "Wǒmen jiāng zhè fèn gōngzuò fēnchéng sān bùfèn。", "v": "Chúng tôi sẽ chia công việc này thành ba phần."}
+{"i": 70420, "pos": "n", "topic": "khac", "t": "他對外界的事物毫無興趣。", "s": "他对外界的事物毫无兴趣。", "p": "Tā duì wàijiè de wùwù háowú xìngqù。", "v": "Anh ta không có chút quan tâm nào đối với thế giới bên ngoài."}
+{"i": 87665, "pos": "v", "topic": "tg", "t": "他們聯合起來對抗寒冬。", "s": "他们联合起来对抗寒冬。", "p": "Tāmen liánhé qǐlái duìkàng hán dōng。", "v": "Họ đã hợp sức để đối phó với mùa đông lạnh giá."}
+{"i": 13830, "pos": "adj", "topic": "khac", "t": "這項投資非常有利。", "s": "这项投资非常有利。", "p": "Zhè xiàng tóuzī fēicháng yǒu lì。", "v": "Đầu tư vào dự án này rất có lợi."}
+{"i": 70496, "pos": "adj", "topic": "khac", "t": "這是一種特別的體驗。", "s": "这是一种特别的体验。", "p": "Zhè shì yīzhǒng tèbié de tǐyàn。", "v": "Đây là một trải nghiệm đặc biệt."}
+{"i": 14828, "pos": "n", "topic": "kh", "t": "這項發明展現了人類的力。", "s": "这项发明展现了人类的力。", "p": "Zhè xiàng fāmíng zhǎn xiǎn le rénkènde lì.", "v": "Đây phát minh này thể hiện sức mạnh của con người."}
+{"i": 50375, "pos": "n", "topic": "vh", "t": "這篇文章介紹了中國的文。", "s": "这篇文章介绍了中国的文。", "p": "Zhè piān wénzhāng jièshào le Zhōngguódé wén.", "v": "Bài viết này giới thiệu về văn hóa của Trung Quốc."}
+{"i": 39987, "pos": "n", "topic": "khac", "t": "他有很高的德。", "s": "他有很高的德。", "p": "Tā yǒu hěng gāo de dé.", "v": "Anh ta có đạo đức rất cao."}
+{"i": 72127, "pos": "n", "topic": "kh", "t": "這件衣服的理很清晰。", "s": "这件衣服的理很清晰。", "p": "Zhè jiàn yīfú de lǐ hěn qīngxī.", "v": "Chiếc áo này có cấu trúc rất rõ ràng."}
+{"i": 3864, "pos": "n", "topic": "khac", "t": "他是公司的主。", "s": "他是公司的主。", "p": "Tā shì gōngsī de zhǔ.", "v": "Anh ấy là chủ của công ty."}
+{"i": 106428, "pos": "n", "topic": "dd", "t": "{word}寬廣的道路。", "s": "{word}宽阔的道路。", "p": "Dào Kuān Guǎng De Lùdào。", "v": "Con đường rộng lớn."}
+{"i": 16783, "pos": "adj", "topic": "dd", "t": "這座城市在南邊。", "s": "这座城市的南边。", "p": "Zhè zuò chéngshì zài nán biān.", "v": "Thành phố này nằm về phía nam."}
+{"i": 99153, "pos": "n", "topic": "vh", "t": "我們正在學習中文和台語。", "s": "我们正在学习中文和台语。", "p": "Wǒmen zhèngzài xuéxí zhōngwén hé Táiyǔ.", "v": "Chúng tôi đang học tiếng Trung và tiếng Đài Loan."}
+{"i": 74775, "pos": "v", "topic": "hd", "t": "他發了一封電子郵件。", "s": "他发了一封电子邮件。", "p": "Tā fā le yīfēng diànzǐ yóujiàn.", "v": "Ông ấy đã gửi một email."}
+{"i": 42998, "pos": "v", "topic": "cv", "t": "他已經完成了這個項目。", "s": "他已经完成了这个项目。", "p": "Tā yǐjīng wánchéng le zhège xiàngmù.", "v": "Ông ấy đã hoàn thành dự án này."}
+{"i": 35811, "pos": "n", "topic": "cv", "t": "他在工廠工作。", "s": "他在工厂工作。", "p": "Tā zài gōngchǎng gōngzuò.", "v": "Anh ấy làm việc trong nhà máy."}
+{"i": 25279, "pos": "n", "topic": "dl", "t": "他住在城裡。", "s": "他住在城里。", "p": "Tā zhù zài chénglǐ.", "v": "Anh ấy sống trong thành phố."}
+{"i": 77634, "pos": "n", "topic": "so", "t": "一石大米。", "s": "一石大米。", "p": "Yī dàn dàmǐ.", "v": "Một thùng gạo."}
+{"i": 77635, "pos": "n", "topic": "dv", "t": "這是一塊石頭。", "s": "这是一块石头。", "p": "Zhè shì yīkuài shítou.", "v": "Đây là một tảng đá."}
+{"i": 105452, "pos": "v", "topic": "hd", "t": "他通宵達旦地工作。", "s": "他通宵达旦地工作。", "p": "Tā tōngxiāo dádàn de gōngzuò.", "v": "Anh ta làm việc suốt đêm."}
+{"i": 105453, "pos": "n", "topic": "hd", "t": "他喝了一通酒。", "s": "他喝了一通酒。", "p": "Tā hē le yī tòng jiǔ.", "v": "Anh ta đã uống một chầu rượu."}
+{"i": 86392, "pos": "n", "topic": "dl", "t": "這些群島非常美麗。", "s": "这些群岛非常美丽。", "p": "Zhèxiē Qúndǎo fēicháng měinì.", "v": "Những quần đảo này rất đẹp."}
+{"i": 36190, "pos": "v", "topic": "khac", "t": "他巴住了那本書。", "s": "他巴住了那本书。", "p": "Tā Bāzhùle nàběn shū.", "v": "Anh ta đã giữ cuốn sách đó."}
+{"i": 23044, "pos": "n", "topic": "dv", "t": "這是一種特殊的儀器。", "s": "这是一种特殊的仪器。", "p": "Zhè shì yīzhǒng tèshū de yíqì.", "v": "Đây là một loại dụng cụ đặc biệt."}
+{"i": 26642, "pos": "n", "topic": "khac", "t": "他住在市外。", "s": "他住在市外。", "p": "Tā zhùzài shìwài.", "v": "Anh ấy sống ở ngoại thành."}
+{"i": 115567, "pos": "n", "topic": "khac", "t": "這本書的封面很美。", "s": "这本书的封面很美。", "p": "Zhèběn shū de fěimiàn hěi měi.", "v": "Bìa sách này rất đẹp."}
+{"i": 31882, "pos": "v", "topic": "khac", "t": "他定了一張票。", "s": "他定了一张票。", "p": "Tā Dìngle yīzhāng piào.", "v": "Anh ta đã đặt một vé."}
+{"i": 10794, "pos": "part", "topic": "khac", "t": "這是一個小兒。", "s": "这是一个小儿。", "p": "Zhè shì yīgè xiǎo'ér。", "v": "Đó là một đứa trẻ nhỏ."}
+{"i": 58418, "pos": "mw", "topic": "dv", "t": "他正在學習飛機模型。", "s": "他正在学习飞机模型。", "p": "Tā zhèngzài xuéxí fēijī móxíng。", "v": "Anh ấy đang học mô hình máy bay."}
+{"i": 37071, "pos": "adj", "topic": "tg2", "t": "這條路非常平。", "s": "这条路非常平。", "p": "Zhè tiáo lù fēicháng píng。", "v": "Con đường này rất平坦。"}
+{"i": 90829, "pos": "mw", "topic": "gt", "t": "他是一名航空公司的飛行員。", "s": "他是一名航空公司的飞行员。", "p": "Tā shì yīmíng hángkōng gōngsī de fēixíngyuán。", "v": "Anh ấy là một phi công của công ty hàng không."}
+{"i": 5130, "pos": "adj", "topic": "tg", "t": "這是亞洲的傳統節日。", "s": "这是亚洲的传统节日。", "p": "Zhè shì Yàzhōu de chuántǒng jiérì.", "v": "Đây là một trong những lễ hội truyền thống của châu Á."}
+{"i": 19436, "pos": "num", "topic": "so", "t": "一杯水合一百毫升。", "s": "一杯水合一百毫升。", "p": "Yī bēi shuǐ hé yībǎi huámlí.", "v": "Một cốc nước tương đương với 100毫升 (miliba) nước."}
+{"i": 30073, "pos": "mw", "topic": "cv", "t": "他被選為委員會主席。", "s": "他被选为委员会主席。", "p": "Tā bèi xuǎn wèi wěiyuánhui zhǔxí.", "v": "Ông ấy được bầu làm chủ tịch của ủy ban."}
+{"i": 99154, "pos": "v", "topic": "khac", "t": "他語我他的計劃。", "s": "他语我他的计划。", "p": "Tā yǔ wǒ tā de jìhuà.", "v": "Anh ấy nói với tôi về kế hoạch của anh ấy."}
+{"i": 52469, "pos": "n", "topic": "tg", "t": "現在是什麼時候？", "s": "现在是什么时候？", "p": "Xiànzài shì shénme shíhòu?", "v": "Bây giờ là mấy giờ?"}
+{"i": 87117, "pos": "pron", "topic": "than", "t": "他是這方面問題的專家者。", "s": "他是这方面问题的专家者。", "p": "Tā shì zhè fāngmiàn wèntí de zhuānjiā zhě.", "v": "Ông ấy là chuyên gia về vấn đề này."}
+{"i": 76955, "pos": "n", "topic": "than", "t": "他眼睛不靈光。", "s": "他眼睛不灵光。", "p": "Tā yǎnjing bù língguāng.", "v": "Mắt anh ấy không linh hoạt."}
+{"i": 85904, "pos": "v", "topic": "khac", "t": "他把鳥羅網住了。", "s": "他把鸟罗网住了。", "p": "Tā bǎ niǎo luó wǎng zhùle.", "v": "Anh ta đã bắt được con chim bằng lưới."}
+{"i": 78966, "pos": "n", "topic": "khac", "t": "這座廟宇供奉著神。", "s": "这座庙宇供奉著神。", "p": "Zhè zuò miàoyǔ gòngfèng zhe shén.", "v": "Đền này thờ thần."}
+{"i": 10474, "pos": "n", "topic": "khac", "t": "這道光很亮。", "s": "这道光很亮。", "p": "Zhè dào guāng hěn liàng.", "v": "Đoàn sáng này rất sáng."}
+{"i": 86445, "pos": "n", "topic": "khac", "t": "這本書講義。", "s": "这本书讲义。", "p": "Zhè běn shū jiǎng yì.", "v": "Cuốn sách này là tài liệu giảng dạy."}
+{"i": 112003, "pos": "pron", "topic": "khac", "t": "他是阿張。", "s": "他是阿张。", "p": "Tā shì Ā Zhāng.", "v": "Anh ấy tên là A Zhang."}
+{"i": 112004, "pos": "intj", "topic": "khac", "t": "阿，您吃過飯了嗎？", "s": "阿，您吃过饭了吗？", "p": "Ā, Nín chī guò fàn le ma?", "v": "Xin chào, ông đã ăn cơm chưa?"}
+{"i": 55245, "pos": "adj", "topic": "dd", "t": "我家在東邊。", "s": "我家在东边。", "p": "Wǒ jiā zài dōng biān.", "v": "Nhà tôi ở phía đông."}
+{"i": 51559, "pos": "n", "topic": "khac", "t": "他是漢族。", "s": "他是汉族。", "p": "Tā shì Hàn zú.", "v": "Anh ấy là người dân tộc Hán."}
+{"i": 51997, "pos": "adj", "topic": "tt", "t": "今天天气很明。", "s": "今天天气很明。", "p": "Jīntiān tiānqì hěn míng.", "v": "Hôm nay thời tiết rất đẹp."}
+{"i": 82886, "pos": "adj", "topic": "mota", "t": "這件衣服是紅色的。", "s": "这件衣服是红色的。", "p": "Zhè jiàn yīfú shì hóng sè de.", "v": "Chiếc áo này màu đỏ."}
+{"i": 35768, "pos": "n", "topic": "dl", "t": "紐約州是個大州。", "s": "纽约州是个大洲。", "p": "Niǔyuē Zhōu shì gè dà zhōu。", "v": "New York là một bang lớn."}
+{"i": 108376, "pos": "n", "topic": "dd", "t": "我家住在里。", "s": "我家住在里。", "p": "Wǒ jiā zhù zài lǐ。", "v": "Tôi sống ở khu này."}
+{"i": 76444, "pos": "adv", "topic": "cx", "t": "他們互相幫助。", "s": "他们互相帮助。", "p": "Tāmen hùxiāng bāngzhù。", "v": "Họ giúp đỡ lẫn nhau."}
+{"i": 84878, "pos": "n", "topic": "hd", "t": "我畫了一條直線。", "s": "我画了一条直线。", "p": "Wǒ huà le yì tiáo zhíxiàn。", "v": "Tôi vẽ một đường thẳng."}
+{"i": 63735, "pos": "v", "topic": "hd", "t": "河水向東流。", "s": "河水向东流。", "p": "Hé shuǐ xiàng dōng liú。", "v": "Sông河水 chảy về phía đông."}
+{"i": 60701, "pos": "n", "topic": "nguoi", "t": "這是他民的責任。", "s": "这是他的民的责任。", "p": "Zhè shì tā mín de zé rèn。", "v": "Đó là trách nhiệm của người dân."}
+{"i": 55692, "pos": "n", "topic": "dv", "t": "那裡有一片美麗的林。", "s": "那里有一片美丽的林。", "p": "Nà lǐ yǒu yīpiàn měilì de lín。", "v": "Ở đó có một khu rừng đẹp."}
+{"i": 91056, "pos": "n", "topic": "mota", "t": "這件衣服有五色。", "s": "这件衣服有五色。", "p": "Zhè jiàn yīfú yǒu wǔ sè。", "v": "Chiếc áo này có năm màu sắc."}
+{"i": 91057, "pos": "n", "topic": "mota", "t": "他喜歡玩色子。", "s": "他喜欢玩色子。", "p": "Tā xǐhuān wán shǎizi。", "v": "Anh ấy thích chơi xúc xắc."}
+{"i": 121186, "pos": "n", "topic": "mota", "t": "這件衣服是黃色的。", "s": "这件衣服是黄色的。", "p": "Zhè jiàn yīfú shì huángsè de。", "v": "Chiếc áo này màu vàng."}
+{"i": 3409, "pos": "n", "topic": "tg", "t": "中央公園是個好地方。", "s": "中央公园是个好地方。", "p": "Zhōngyāng gōngyuán shì gè hǎo dìfāng。", "v": "Trung tâm công viên là một nơi tốt."}
+{"i": 7364, "pos": "v", "topic": "cv", "t": "他作了一首诗。", "s": "他作了一首诗。", "p": "Tā zuò le yī shǒu shī。", "v": "Ông ấy đã sáng tác một bài thơ."}
+{"i": 19932, "pos": "n", "topic": "nguoi", "t": "他是著名作家。", "s": "他是著名作家。", "p": "Tā shì zhùmíng zuòjiā。", "v": "Ông ấy là một nhà văn nổi tiếng."}
+{"i": 115927, "pos": "n", "topic": "vh", "t": "他喜欢音乐。", "s": "他喜欢音乐。", "p": "Tā xǐhuān yīnyuè。", "v": "Ông ấy thích âm nhạc."}
+{"i": 2663, "pos": "v", "topic": "khac", "t": "我不知道答案。", "s": "我不知道答案。", "p": "Bù Zhī Dà'àn。", "v": "Tôi không biết đáp án."}
+{"i": 112134, "pos": "pron", "topic": "chao", "t": "阿拉，你好。", "s": "阿拉，你好。", "p": "Ālā, Nǐ hǎo。", "v": "Chào, bạn khỏe không?"}
+{"i": 61662, "pos": "n", "topic": "dl", "t": "长江大桥。", "s": "长江大桥。", "p": "Chángjiāng Dàqiáo。", "v": "Cầu sông Trường Giang."}
+{"i": 79697, "pos": "n", "topic": "kh", "t": "他研究科学生物学。", "s": "他研究科学生物学。", "p": "Tā yánjiū Kēxué Shēngwùxué。", "v": "Ông ấy nghiên cứu sinh vật học trong ngành khoa học."}
+{"i": 1432, "pos": "n", "topic": "khac", "t": "这是一个三角形。", "s": "这是一个三角形。", "p": "Zhè shì yīgè Sānjiǎo Xíng。", "v": "Đây là một hình tam giác."}
+{"i": 7423, "pos": "n", "topic": "kh", "t": "这种药物的作用。", "s": "这种药物的作用。", "p": "Zhè zhǒng yàowù de Zuòyòng。", "v": "Tác dụng của loại thuốc này."}
+{"i": 56207, "pos": "n", "topic": "dv", "t": "柳鶯在樹叢中鳴叫。", "s": "柳莺在树丛中鸣叫。", "p": "Liǔyīng zài shù cóng zhōng míng jiào.", "v": "Chim chích lá đang kêu trong rừng cây."}
+{"i": 36468, "pos": "n", "topic": "nha", "t": "新衣服用布料做。", "s": "新衣服用布料做。", "p": "Xīn yīfu yòng bùliào zuò.", "v": "Một chiếc áo mới được làm từ vải."}
+{"i": 81699, "pos": "v", "topic": "cv", "t": "他管理公司。", "s": "他管理公司。", "p": "Tā guǎn lǐ gōngsī.", "v": "Anh ấy quản lý công ty."}
+{"i": 98247, "pos": "n", "topic": "hd", "t": "他言而有信。", "s": "他言而有信。", "p": "Tā yán ér yǒu xìn.", "v": "Anh ấy nói và làm đúng như lời đã nói."}
+{"i": 62526, "pos": "v", "topic": "cv", "t": "公司由他治理。", "s": "公司由他治理。", "p": "Gōngsī yóu tā zhìlǐ。", "v": "Công ty được ông ấy quản lý."}
+{"i": 121533, "pos": "adj", "topic": "mota", "t": "那件衣服是黑色的。", "s": "那件衣服是黑色的。", "p": "Nà jiàn yīfú shì hēi sè de。", "v": "Chiếc áo đó màu đen."}
+{"i": 15947, "pos": "n", "topic": "dd", "t": "我家在北方。", "s": "我家在北方。", "p": "Wǒ jiā zài běifāng。", "v": "Nhà tôi ở phía Bắc."}
+{"i": 19746, "pos": "adj", "topic": "cx", "t": "我们意见相同。", "s": "我们意见相同。", "p": "Wǒmen yìjiàn tóngxíng。", "v": "Ý kiến của chúng tôi giống nhau."}
+{"i": 41514, "pos": "n", "topic": "than", "t": "他现在感情很好。", "s": "他现在感情很好。", "p": "Tā xiànzài gǎnqíng hěnhǎo。", "v": "Cảm xúc của anh ấy hiện tại rất tốt."}
+{"i": 56524, "pos": "n", "topic": "kt", "t": "這家公司格調高雅。", "s": "这家公司格调高雅。", "p": "Zhè jiā gōngsī gédiào gāoyǎ。", "v": "Công ty này có phong cách cao cấp."}
+{"i": 25430, "pos": "n", "topic": "kh", "t": "這個項目是基於實驗結果。", "s": "这个项目是基于实验结果。", "p": "Zhè gè xiàngmù shì jīyú shíyàn jiéguǒ。", "v": "Dự án này dựa trên kết quả thí nghiệm."}
+{"i": 54466, "pos": "n", "topic": "dv", "t": "這棵木頭是紅木。", "s": "这棵木头是红木。", "p": "Zhè kē mùtou shì hóngmù。", "v": "Cây gỗ này là gỗ đỏ."}
+{"i": 57540, "pos": "n", "topic": "cv", "t": "他正在尋找新的業務。", "s": "他正在寻找新的业务。", "p": "Tā zhèngzài xúnzhǎo xīn de yèwù。", "v": "Ông ấy đang tìm kiếm công việc mới."}
+{"i": 34581, "pos": "n", "topic": "khac", "t": "尼姑在寺廟修行。", "s": "尼姑在寺庙修行。", "p": "Nígū zài sìmiào xiūxíng。", "v": "Ni cô đang tu hành ở chùa."}
+{"i": 52221, "pos": "n", "topic": "dl", "t": "今晚要看星星。", "s": "今晚要看星星。", "p": "Jīnwǎn yào kàn xīngxing。", "v": "Hôm nay tôi muốn xem sao."}
+{"i": 18001, "pos": "adj", "topic": "khac", "t": "這本書的封面設計得很反傳統。", "s": "这本书的封面设计得很反传统。", "p": "Zhè běn shū de fēngmiàn shèjì de hěn fǎn chuántǒng.", "v": "Cuốn sách này có thiết kế bìa sách rất phản truyền thống."}
+{"i": 14171, "pos": "adv", "topic": "dd", "t": "他住在城市前面的鄉村。", "s": "他住在城市前面的乡村。", "p": "Tā zhù zài chéngshì qiánmiàn de xiāngcūn.", "v": "Anh ấy sống ở nông thôn phía trước thành phố."}
+{"i": 25708, "pos": "n", "topic": "kb", "t": "每天早上我會看報。", "s": "每天早上我会看报。", "p": "Měitiān zǎoshàng wǒ huì kàn bào.", "v": "Mỗi buổi sáng tôi sẽ đọc báo."}
+{"i": 2411, "pos": "v", "topic": "hd", "t": "他不得不去。", "s": "他不得不去。", "p": "Tā bùdé bù qù.", "v": "Anh ấy không thể không đi."}
+{"i": 37555, "pos": "n", "topic": "ls", "t": "他是數學和幾何的專家。", "s": "他是数学和几何的专家。", "p": "Tā shì shùxué hé jǐhé de zhuānjiā.", "v": "Anh ấy là chuyên gia về toán học và hình học."}
+{"i": 103401, "pos": "n", "topic": "than", "t": "我关心自己的身体。", "s": "我关心自己的身体。", "p": "Wǒ guānxīn zìjǐ de shēntǐ。", "v": "Tôi quan tâm đến cơ thể của mình."}
+{"i": 65198, "pos": "adj", "topic": "khac", "t": "这里的水很清。", "s": "这里的水很清。", "p": "Zhèlǐ de shuǐ hěn qīng。", "v": "Nước ở đây rất trong."}
+{"i": 68948, "pos": "adv", "topic": "khac", "t": "他说得果然很好。", "s": "他说得果然很好。", "p": "Tā shuō de guǒrán hěnhǎo。", "v": "Anh ấy nói đúng là rất tốt."}
+{"i": 97983, "pos": "n", "topic": "khac", "t": "这个角很尖。", "s": "这个角很尖。", "p": "Zhège jiǎo hěn jiān。", "v": "Góc này rất nhọn."}
+{"i": 97984, "pos": "n", "topic": "khac", "t": "他在剧中扮演主角。", "s": "他在剧中扮演主角。", "p": "Tā zài jùzhōng bànyǎn zhǔjiǎo。", "v": "Anh ấy đóng vai chính trong vở kịch."}
+{"i": 57946, "pos": "adj", "topic": "cx", "t": "他看起來很樂。", "s": "他看起来很快乐。", "p": "Tā kàn qǐlái hěn Lè.", "v": "Anh ấy trông rất vui vẻ."}
+{"i": 57947, "pos": "n", "topic": "vh", "t": "他喜歡音樂。", "s": "他喜欢音乐。", "p": "Tā xǐhuān Yǔniè.", "v": "Anh ấy thích âm nhạc."}
+{"i": 17171, "pos": "v", "topic": "hd", "t": "卡住的車。", "s": "卡住的车。", "p": "Kǎ zhù de chē.", "v": "Xe bị kẹt."}
+{"i": 17172, "pos": "v", "topic": "gt", "t": "車被卡在路邊。", "s": "车被卡在路边。", "p": "Chē bèi Kǎ zài lùbiān.", "v": "Xe bị kẹt ở bên đường."}
+{"i": 21839, "pos": "n", "topic": "dv", "t": "啄木鳥在樹上。", "s": "啄木鸟在树上。", "p": "Zhuómùniǎo zài shùshàng.", "v": "Chim gõ kiến trên cây."}
+{"i": 29750, "pos": "adv", "topic": "mota", "t": "他如往常一樣。", "s": "他如往常一样。", "p": "Tā rú wǎngcháng yíyàng.", "v": "Anh ấy như mọi khi."}
+{"i": 6236, "pos": "n", "topic": "tg", "t": "他可以代我值班。", "s": "他可以代我值班。", "p": "Tā kěyǐ dài wǒ dānbān.", "v": "Anh ta có thể thay tôi trực ca."}
+{"i": 106504, "pos": "v", "topic": "hd", "t": "他達到了自己的目標。", "s": "他达到了自己的目标。", "p": "Tā dádào le zìjǐ de mùbiāo.", "v": "Anh ấy đã đạt được mục tiêu của mình."}
+{"i": 43274, "pos": "v", "topic": "cv", "t": "他參戰了。", "s": "他参战了。", "p": "Tā cānzhàn le.", "v": "Anh ấy đã tham chiến."}
+{"i": 94668, "pos": "n", "topic": "dv", "t": "他送了我一束蘭花。", "s": "他送了我一束兰花。", "p": "Tā sòng le wǒ yī shù lán huā.", "v": "Anh ấy tặng tôi một bó hoa lan."}
+{"i": 108727, "pos": "v", "topic": "hd", "t": "他量了量體重。", "s": "他量了量体重。", "p": "Tā liáng le liáng tǐzhòng.", "v": "Anh ấy đã đo cân nặng của mình."}
+{"i": 108728, "pos": "n", "topic": "kt", "t": "這本書的量很大。", "s": "这本书的量很大。", "p": "Zhè běn shū de liàng hěn dà。", "v": "Cuốn sách này có lượng thông tin rất lớn."}
+{"i": 22442, "pos": "n", "topic": "hd", "t": "他遞交了一份單。", "s": "他递交了一份单。", "p": "Tā dìjiāo yīfèn dān。", "v": "Anh ấy đã nộp một bản đơn."}
+{"i": 75761, "pos": "n", "topic": "yh", "t": "他割掉了皮膚癌。", "s": "他割掉了皮肤癌。", "p": "Tā gēdiào le pífū ái。", "v": "Anh ấy đã phẫu thuật cắt bỏ ung thư da."}
+{"i": 10950, "pos": "n", "topic": "vh", "t": "這是內地的文化。", "s": "这是内地的文化。", "p": "Zhè shì nèidì de wénhuà。", "v": "Đây là văn hóa nội địa."}
+{"i": 24674, "pos": "n", "topic": "dl", "t": "這個地區很熱門。", "s": "这个地区很热门。", "p": "Zhège dìqū hěn rèmén。", "v": "Khu vực này rất nổi tiếng."}
+{"i": 61011, "pos": "v", "topic": "kh", "t": "金屬會氧化。", "s": "金属会氧化。", "p": "Jīnshǔ huì yǎnghuà。", "v": "Kim loại sẽ bị oxy hóa."}
+{"i": 18582, "pos": "adj", "topic": "mota", "t": "這是一間古色古香的咖啡廳。", "s": "这是一间古色古香的咖啡厅。", "p": "Zhè shì yī jiān gǔsè gǔxiāng de kāfēi tíng。", "v": "Đây là một quán cà phê mang phong cách cổ kính."}
+{"i": 102265, "pos": "v", "topic": "hd", "t": "他每天早上六點起牀。", "s": "他每天早上六点起床。", "p": "Tā měitiān zǎoshàng liù diǎn qǐqiáng。", "v": "Ông ấy thức dậy vào lúc 6 giờ sáng mỗi ngày."}
+{"i": 21442, "pos": "n", "topic": "cv", "t": "他是公司的一員。", "s": "他是公司的一员。", "p": "Tā shì gōngsī de yī yuán。", "v": "Ông ấy là một thành viên của công ty."}
+{"i": 103652, "pos": "n", "topic": "qs", "t": "他是一名軍事專家。", "s": "他是一名军事专家。", "p": "Tā shì yīmíng jūnshì zhuānjiā。", "v": "Ông ấy là một chuyên gia quân sự."}
+{"i": 106167, "pos": "v", "topic": "hd", "t": "我們現在運送貨物。", "s": "我们现在运送货物。", "p": "Wǒmen xiànzài yùnsòng huòwù。", "v": "Chúng tôi đang vận chuyển hàng hóa."}
+{"i": 87783, "pos": "n", "topic": "khac", "t": "他發出了一個奇怪的聲音。", "s": "他发出了一个奇怪的声音。", "p": "Tā fāchū le yīgè qíguài de shēngyīn。", "v": "Ông ấy phát ra một âm thanh kỳ lạ."}
+{"i": 38382, "pos": "n", "topic": "cn", "t": "這是一種新的式樣。", "s": "这是一种新的样式。", "p": "Zhè shì yīzhǒng xīn de shìyàng。", "v": "Đây là một kiểu mới."}
+{"i": 17639, "pos": "adj", "topic": "ls", "t": "這是原版的書。", "s": "这是原版的书。", "p": "Zhè shì yuánbǎn de shū。", "v": "Đây là cuốn sách nguyên bản."}
+{"i": 97634, "pos": "v", "topic": "hd", "t": "我見到他了。", "s": "我见到他了。", "p": "Wǒ jiàn dào tā le。", "v": "Tôi đã gặp anh ấy."}
+{"i": 8056, "pos": "v", "topic": "hd", "t": "他保住了工作。", "s": "他保住了工作。", "p": "Tā bǎozhù le gōngzuò。", "v": "Anh ấy đã giữ được công việc."}
+{"i": 62909, "pos": "n", "topic": "tt", "t": "海面上有波。", "s": "海面上有波。", "p": "Hǎimiàn shàng yǒu bō.", "v": "Trên mặt biển có sóng."}
+{"i": 87125, "pos": "conj", "topic": "khac", "t": "他來而她不來。", "s": "他來而她不來。", "p": "Tā lái ér tā bù lái.", "v": "Anh đến mà cô không đến."}
+{"i": 29418, "pos": "n", "topic": "nguoi", "t": "她是女。", "s": "她是女。", "p": "Tā shì nǚ.", "v": "Cô ấy là nữ."}
+{"i": 6370, "pos": "prep", "topic": "hd", "t": "以水洗碗。", "s": "以水洗碗。", "p": "Yǐ shuǐ xǐ wǎn.", "v": "Dùng nước để rửa bát."}
+{"i": 26473, "pos": "n", "topic": "khac", "t": "他是士。", "s": "他是士。", "p": "Tā shì shì.", "v": "Anh ấy là một học giả."}
+{"i": 24432, "pos": "n", "topic": "khac", "t": "這是土。", "s": "這是土。", "p": "Zhè shì tǔ.", "v": "Đây là đất."}
+{"i": 5657, "pos": "n", "topic": "cv", "t": "本公司的人員非常專業。", "s": "本公司的人员非常专业。", "p": "Běngōngsī de rényuán fēicháng zhuānyè。", "v": "Nhân viên của công ty chúng tôi rất chuyên nghiệp."}
+{"i": 72142, "pos": "n", "topic": "kh", "t": "他對理學有濃厚的興趣。", "s": "他对理学有浓厚的兴趣。", "p": "Tā duì lǐxué yǒu nónghòu de xìngqù。", "v": "Anh ấy rất quan tâm đến khoa học."}
+{"i": 113523, "pos": "n", "topic": "tg2", "t": "該公司是全球最大的電信集團。", "s": "该公司是全球最大的电信集团。", "p": "Gāi gōngsī shì quánqiú zuì dà de diànxìn jítuán。", "v": "Công ty này là tập đoàn viễn thông lớn nhất thế giới."}
+{"i": 32862, "pos": "adj", "topic": "cx", "t": "他是一個實在的人。", "s": "他是一个实在的人。", "p": "Tā shì yīgè shízài de rén。", "v": "Anh ấy là một người thật thà."}
+{"i": 39000, "pos": "n", "topic": "mota", "t": "這件衣服的形狀很特別。", "s": "这件衣服的形状很特别。", "p": "Zhè jiàn yīfú de xíngzhuàng hěn tèbié。", "v": "Đồ áo này có hình dạng rất đặc biệt."}
+{"i": 77426, "pos": "v", "topic": "than", "t": "我今天知道他生病了。", "s": "我今天知道他生病了。", "p": "Wǒ jīntiān zhīdào tā shēngbìng le.", "v": "Tôi biết hôm nay anh ấy bị bệnh."}
+{"i": 98053, "pos": "v", "topic": "cv", "t": "警察解救了被困的人。", "s": "警察解救了被困的人。", "p": "Jǐngchá jiě jiějiù le bèi kùn de rén.", "v": "Cảnh sát đã giải cứu những người bị mắc kẹt."}
+{"i": 98054, "pos": "v", "topic": "gt", "t": "警察解他到警察局。", "s": "警察把他解到警察局。", "p": "Jǐngchá jiě tā dào jǐngchájú.", "v": "Cảnh sát đã đưa anh ta đến đồn cảnh sát."}
+{"i": 98055, "pos": "n", "topic": "khac", "t": "他擅长表演解。", "s": "他擅长表演解。", "p": "Tā shànhuàn biǎoyǎn xiè.", "v": "Anh ấy giỏi trong việc biểu diễn xiếc."}
+{"i": 10865, "pos": "v", "topic": "cv", "t": "他决定加入公司。", "s": "他决定加入公司。", "p": "Tā juédìng jiārù gōngsī.", "v": "Anh ấy quyết định tham gia công ty."}
+{"i": 34638, "pos": "n", "topic": "khac", "t": "这条鱼的尾很长。", "s": "这条鱼的尾很长。", "p": "Zhè tiáo yú de wěi hěn cháng.", "v": "Đuôi con cá này rất dài."}
+{"i": 34639, "pos": "n", "topic": "khac", "t": "這是一隻馬的尾巴。", "s": "这是一只马的尾巴。", "p": "Zhè shì yī zhǐ mǎ de wěi bā.", "v": "Đây là đuôi của một con ngựa."}
+{"i": 28761, "pos": "n", "topic": "nguoi", "t": "他是她的丈夫。", "s": "他是她的丈夫。", "p": "Tā shì tā de zhàngfu.", "v": "Ông ấy là chồng của cô ấy."}
+{"i": 28762, "pos": "pron", "topic": "nguoi", "t": "夫，他說他要去旅行。", "s": "夫，他说他要去旅行。", "p": "Fū, tā shuō tā yào qù lǚxíng.", "v": "Anh ta nói anh ta muốn đi du lịch."}
+{"i": 92609, "pos": "adj", "topic": "vh", "t": "這座城市非常華麗。", "s": "这座城市非常华丽。", "p": "Zhè zuò chéngshì fēicháng huáli.", "v": "Thành phố này rất tráng lệ."}
+{"i": 71604, "pos": "n", "topic": "ct", "t": "他是我們的王。", "s": "他是我们的王。", "p": "Tā shì wǒmen de wáng.", "v": "Ông ấy là vua của chúng tôi."}
+{"i": 71605, "pos": "v", "topic": "ct", "t": "他王了這個國家。", "s": "他王了这个国家。", "p": "Tā Wáng le zhège guójiā.", "v": "Ông ấy trị vì quốc gia này."}
+{"i": 22935, "pos": "n", "topic": "than", "t": "他張開了嘴。", "s": "他张开了嘴。", "p": "Tā Zhāngkāi le zuǐ.", "v": "Anh ta mở miệng ra."}
+{"i": 98949, "pos": "n", "topic": "cv", "t": "他說了很多話。", "s": "他说了很多话。", "p": "Tā shuō le hěduō huà.", "v": "Anh ta nói rất nhiều."}
+{"i": 59604, "pos": "n", "topic": "gt", "t": "他帶着武器上路了。", "s": "他带着武器上路了。", "p": "Tā dài zhe wǔqì shàng lù le.", "v": "Anh ta mang theo vũ khí lên đường."}
+{"i": 99423, "pos": "v", "topic": "cv", "t": "他被調到另一個城市。", "s": "他被调到另一个城市。", "p": "Tā bèi diào dào lìng yí gè chéngshì.", "v": "Anh ta được điều chuyển đến một thành phố khác."}
+{"i": 99424, "pos": "v", "topic": "khac", "t": "這件衣服調色得很好。", "s": "这件衣服调色得很好。", "p": "Zhè jiàn yīfú tiáo sè de hěn hǎo.", "v": "Chiếc áo này có màu sắc rất hài hòa."}
+{"i": 83191, "pos": "v", "topic": "dv", "t": "他納入了這個組織。", "s": "他纳入了这个组织。", "p": "Tā nà rù le zhège zǔzhī.", "v": "Anh ta đã tham gia vào tổ chức này."}
+{"i": 62200, "pos": "n", "topic": "dl", "t": "這裏的沙很細。", "s": "这里的沙很细。", "p": "Zhèlǐ de shā hěn xì。", "v": "Ở đây cát rất mịn."}
+{"i": 49562, "pos": "n", "topic": "tg2", "t": "他對政教分離持反對態度。", "s": "他对政教分离持反对态度。", "p": "Tā duì zhèngjiào fēn lí chí fǎnduì tàidù。", "v": "Ông ta phản đối việc tách rời chính trị và tôn giáo."}
+{"i": 54433, "pos": "n", "topic": "tg", "t": "我們現在處在一週的中期。", "s": "我们现在处在一个星期的中期。", "p": "Wǒmen xiànzài chǔ zài yī zhōu de zhōngqī。", "v": "Chúng tôi hiện đang ở giữa tuần này."}
+{"i": 87660, "pos": "v", "topic": "kh", "t": "這兩種方法可以聯用。", "s": "这两种方法可以联用。", "p": "Zhè liǎng zhǒng fāngfǎ kěyǐ lián yòng。", "v": "Hai phương pháp này có thể sử dụng cùng nhau."}
+{"i": 16464, "pos": "n", "topic": "hd", "t": "他騎千里馬。", "s": "他骑千里马。", "p": "Tā qí qiānlǐ mǎ。", "v": "Ông ta cưỡi ngựa chạy ngàn dặm."}
+{"i": 28657, "pos": "adj", "topic": "tt", "t": "這裡是一個太平的地方。", "s": "这里是一个太平的地方。", "p": "Zhèlǐ shì yīgè Tàipíng de dìfāng。", "v": "Đây là một nơi hoà bình và an ninh."}
+{"i": 28804, "pos": "v", "topic": "khac", "t": "他失去了工作。", "s": "他失去了工作。", "p": "Tā shīqùle gōngzuò。", "v": "Anh ta đã mất đi công việc."}
+{"i": 59586, "pos": "adj", "topic": "kh", "t": "他是武學大師。", "s": "他是武学大师。", "p": "Tā shì Wǔxué dàshī。", "v": "Ông ấy là một đại sư võ học."}
+{"i": 60376, "pos": "adj", "topic": "yh", "t": "這是一種毒藥。", "s": "这是一种毒药。", "p": "Zhè shì yīzhǒng Dúyào。", "v": "Đây là một loại thuốc độc."}
+{"i": 105747, "pos": "v", "topic": "cn", "t": "這兩個網站連在一起。", "s": "这两个网站连在一起。", "p": "Zhèliǎng gè wǎngzhàn lián zài yīqǐ。", "v": "Hai trang web này được kết nối với nhau."}
+{"i": 115167, "pos": "adj", "topic": "mota", "t": "這件衣服是青色的。", "s": "这件衣服是青色的。", "p": "Zhè jiàn yīfú shì Qīngsè de。", "v": "Chiếc áo này có màu xanh lá."}
+{"i": 84505, "pos": "v", "topic": "kh", "t": "我們維持現有的科技水平。", "s": "我们维持现有的科技水平。", "p": "Wǒmen Wéi chí xiànzài de kējì shuǐpíng。", "v": "Chúng tôi duy trì trình độ khoa học hiện tại."}
+{"i": 82454, "pos": "adj", "topic": "mota", "t": "這瓶藥水是精製的。", "s": "这瓶药水是精制的。", "p": "Zhè píng yàoshuǐ shì Jīng zhì de。", "v": "Hộp thuốc này chứa chất tinh chế."}
+{"i": 21230, "pos": "n", "topic": "dl", "t": "這件商品品質很好。", "s": "这件商品品质很好。", "p": "Zhè jiàn shāngpǐn pǐnzhì hěn hǎo。", "v": "Mặt hàng này có chất lượng tốt."}
+{"i": 80876, "pos": "v", "topic": "hd", "t": "他立馬就走。", "s": "他立马就走。", "p": "Tā lìmǎ jiù zǒu。", "v": "Anh ta ngay lập tức đi ngay."}
+{"i": 83427, "pos": "adj", "topic": "an", "t": "這家餐廳的食物很素。", "s": "这家餐厅的食物很素。", "p": "Zhè jiā cāntīng de shíwù hěn sù。", "v": "Nhà hàng này có thức ăn chay."}
+{"i": 117270, "pos": "v", "topic": "an", "t": "我給他食。", "s": "我给他食。", "p": "Wǒ gěi tā shí。", "v": "Tôi cho anh ấy ăn."}
+{"i": 2341, "pos": "adv", "topic": "cx", "t": "不如現在就開始。", "s": "不如现在就开始。", "p": "Bùrú xiànzài jiù kāishǐ。", "v": "Thà rằng bây giờ bắt đầu ngay."}
+{"i": 49445, "pos": "n", "topic": "yh", "t": "這種放射會危害健康。", "s": "这种放射会危害健康。", "p": "Zhè zhǒng Fàngshè huì wéihài jiànkāng。", "v": "Loại phóng xạ này có thể gây hại cho sức khỏe."}
+{"i": 98336, "pos": "v", "topic": "kt", "t": "他計了這筆交易的利潤。", "s": "他计了这笔交易的利润。", "p": "Tā Jìle zhè bǐ jiāoyì de lìrùn。", "v": "Ông ấy đã tính toán lợi nhuận của giao dịch này."}
+{"i": 58863, "pos": "n", "topic": "ct", "t": "他有權決定這件事。", "s": "他有权决定这件事。", "p": "Tā yǒu quán juédìng zhè jiàn shì。", "v": "Ông ấy có quyền quyết định vấn đề này."}
+{"i": 118871, "pos": "n", "topic": "yh", "t": "他斷了腿骨。", "s": "他断了腿骨。", "p": "Tā duànle tuǐgǔ。", "v": "Ông ấy đã gãy xương đùi."}
+{"i": 43509, "pos": "mw", "topic": "np", "t": "這是公司的所。", "s": "这是公司的所。", "p": "Zhè Shì Gōngsī de Suǒ。", "v": "Đây là của công ty."}
+{"i": 60541, "pos": "n", "topic": "than", "t": "他頭上有很多毛。", "s": "他头上有很多毛。", "p": "Tā tó shàng yǒu hěnduō máo。", "v": "Đầu anh ấy có nhiều tóc."}
+{"i": 93047, "pos": "v", "topic": "khac", "t": "他落後了。", "s": "他落后了。", "p": "Tā Luòhòu le。", "v": "Anh ta đã tụt lại phía sau."}
+{"i": 93048, "pos": "v", "topic": "khac", "t": "他落後了。", "s": "他落后了。", "p": "Tā Lào hòu le。", "v": "Anh ta đã tụt lại phía sau."}
+{"i": 93049, "pos": "v", "topic": "tt", "t": "樹葉落下了。", "s": "树叶落下了。", "p": "Shùyè Luòxià le。", "v": "Lá cây rơi xuống."}
+{"i": 11955, "pos": "n", "topic": "ct", "t": "這是共和國。", "s": "这是共和国。", "p": "Zhè Shì Gònghéguó。", "v": "Đây là nước cộng hòa."}
+{"i": 80588, "pos": "n", "topic": "dl", "t": "我們在這片空間欣賞美景。", "s": "我们在这一片空间欣赏美景。", "p": "Wǒmen zài zhè piàn kōngjiān xīnshǎng měijǐng。", "v": "Chúng tôi đang thưởng thức cảnh đẹp trong không gian này."}
+{"i": 89864, "pos": "adj", "topic": "hd", "t": "這部車可以自動駕駛。", "s": "这部车可以自动驾驶。", "p": "Zhè bù chē kěyǐ zìdòng jiàshì。", "v": "Xe này có thể tự lái."}
+{"i": 94845, "pos": "v", "topic": "hd", "t": "他正在處理這份文件。", "s": "他正在处理这份文件。", "p": "Tā zhèngzài chǔlǐ zhè fèn wénjiàn。", "v": "Anh ấy đang xử lý bản văn kiện này."}
+{"i": 93200, "pos": "v", "topic": "khac", "t": "他著書立說。", "s": "他著书立说。", "p": "Tā zhù shū lì shuō。", "v": "Anh ấy viết sách và lập thuyết."}
+{"i": 21311, "pos": "intj", "topic": "cx", "t": "哈哈，真是太有趣了。", "s": "哈哈，真是太有趣了。", "p": "Hā hā, zhēnde shì tài yǒu qù le.", "v": "Ha ha, thật là thú vị quá."}
+{"i": 21312, "pos": "n", "topic": "khac", "t": "這只哈士奇很可愛。", "s": "这只哈士奇很可爱。", "p": "Zhè zhī Hā Shì Qí hěn kě ài.", "v": "Con chó Husky này rất đáng yêu."}
+{"i": 107170, "pos": "n", "topic": "dd", "t": "這本書的邊緣有些破損。", "s": "这本书的边缘有些破损。", "p": "Zhè běn shū de biānyuán yǒu xiē pòsǔn.", "v": "Cuốn sách này ở mép có một số chỗ bị hỏng."}
+{"i": 107171, "pos": "n", "topic": "dd", "t": "我們住在城市的邊。", "s": "我们住在城市的边。", "p": "Wǒmen zhù zài chéngshì de biān.", "v": "Chúng tôi sống ở bên thành phố."}
+{"i": 52696, "pos": "adj", "topic": "mota", "t": "這個活動很普及。", "s": "这个活动很普及。", "p": "Zhège huódòng hěn pǔjí.", "v": "Hoạt động này rất phổ biến."}
+{"i": 21845, "pos": "n", "topic": "cv", "t": "他是一名商人。", "s": "他是一名商人。", "p": "Tā shì yīmíng shāngrén.", "v": "Anh ấy là một thương nhân."}
+{"i": 32971, "pos": "adj", "topic": "tt", "t": "這裡寧靜得很，讓人很舒服。", "s": "这里宁静得很，让人很舒服。", "p": "Zhèlǐ Níngjìng de hěn, ràng rén hěn shūfú.", "v": "Đây thật yên tĩnh, khiến người ta cảm thấy thoải mái."}
+{"i": 32972, "pos": "adv", "topic": "cx", "t": "寧做窮人，不做賊。", "s": "宁愿做穷人，不做贼。", "p": "Nìng zuò qióng rén, bù zuò zéi.", "v": "Thà làm người nghèo còn hơn làm trộm."}
+{"i": 110363, "pos": "n", "topic": "dv", "t": "這把刀是用鐵製成的。", "s": "这把刀是用铁制成的。", "p": "Zhè bǎ dāo shì yòng tiě zhì chéng de.", "v": "Con dao này được làm bằng sắt."}
+{"i": 113361, "pos": "n", "topic": "than", "t": "她的臉上有雀斑。", "s": "她的脸上有雀斑。", "p": "Tā de liǎn shàng yǒu qiāo bān.", "v": "Mặt cô ấy có vết tàn nhang."}
+{"i": 56372, "pos": "n", "topic": "kh", "t": "這是一枚核彈頭。", "s": "这是一枚核弹头。", "p": "Zhè shì yī mèi hé dàn tóu.", "v": "Đây là đầu đạn hạt nhân."}
+{"i": 99637, "pos": "n", "topic": "ct", "t": "我們可以自由地發表論點。", "s": "我们可以自由地发表论点。", "p": "Wǒmen kěyǐ zìyóu de fābiǎo Lùndiǎn.", "v": "Chúng ta có thể tự do đưa ra quan điểm của mình."}
+{"i": 25891, "pos": "n", "topic": "dl", "t": "那座古塔非常有名。", "s": "那座古塔非常有名。", "p": "Nà zuò gǔ tǎ fēicháng yǒumíng.", "v": "Công trình tháp cổ đó rất nổi tiếng."}
+{"i": 31812, "pos": "n", "topic": "cv", "t": "他是一名政府官員。", "s": "他是一名政府官员。", "p": "Tā shì yīmíng zhèngfǔ guānyuán.", "v": "Ông ấy là một viên chức chính phủ."}
+{"i": 13174, "pos": "n", "topic": "cn", "t": "這是一個數學函數。", "s": "这是一个数学函数。", "p": "Zhè shì yīgè shùxué hánshù.", "v": "Đây là một hàm số trong toán học."}
+{"i": 96074, "pos": "n", "topic": "ct", "t": "他從事行政工作。", "s": "他从事行政工作。", "p": "Tā cóngshì xíngzhèng gōngzuò.", "v": "Ông ấy làm công việc hành chính."}
+{"i": 90026, "pos": "n", "topic": "ct", "t": "他是自治州的官員。", "s": "他是自治州的官员。", "p": "Tā shì zìzhì zhōu de guānyuán.", "v": "Ông ấy là một viên chức của khu tự trị."}
+{"i": 33371, "pos": "v", "topic": "gt", "t": "他射箭很準確。", "s": "他射箭很准确。", "p": "Tā Shè Jiàn Hěn Zhǔn Què.", "v": "Anh ấy bắn cung rất chính xác."}
+{"i": 97763, "pos": "v", "topic": "hd", "t": "我視他為朋友。", "s": "我视他为朋友。", "p": "Wǒ Shì Tā Wéi Péngyǒu.", "v": "Tôi xem anh ấy là bạn bè."}
+{"i": 46007, "pos": "n", "topic": "than", "t": "他用手指著那本書。", "s": "他用手指著那本书。", "p": "Tā Yòng Shǒuzhǐ Zhù Nà Běn Shū.", "v": "Anh ấy dùng ngón tay chỉ vào cuốn sách kia."}
+{"i": 32566, "pos": "adj", "topic": "mota", "t": "這是一份密件。", "s": "这是一份密件。", "p": "Zhè Shì Yīfēn Mìjiàn.", "v": "Đây là một tài liệu mật."}
+{"i": 76104, "pos": "n", "topic": "nha", "t": "我用這個盤子裝水果。", "s": "我用这个盘子装水果。", "p": "Wǒ Yòng Zhège Pánzi Zhuāng Shuǐguǒ.", "v": "Tôi dùng đĩa này để đựng trái cây."}
+{"i": 94815, "pos": "v", "topic": "dv", "t": "他現在處於困境。", "s": "他现在处于困境。", "p": "Tā Xiànzài Chǔyú Kènjìng.", "v": "Anh ấy hiện đang ở trong tình trạng khó khăn."}
+{"i": 94816, "pos": "mw", "topic": "dd", "t": "這家餐廳的處所非常舒適。", "s": "这家餐厅的处所非常舒适。", "p": "Zhè jiā cāntīng de chùsuǒ fēicháng shūchí。", "v": "Nhà hàng này có không gian rất thoải mái."}
+{"i": 112559, "pos": "mw", "topic": "nha", "t": "這家醫院的服務態度很好。", "s": "这家医院的服务态度很好。", "p": "Zhè jiā yīyuàn de fúwù tàidù hěnhǎo。", "v": "Sự phục vụ tại bệnh viện này rất tốt."}
+{"i": 58088, "pos": "v", "topic": "mota", "t": "請把這本書標上你的名字。", "s": "请把这本书标上你的名字。", "p": "Qǐng bǎ zhè běn shū biāo shàng nǐ de míngzi。", "v": "Hãy ghi tên bạn vào cuốn sách này."}
+{"i": 6263, "pos": "n", "topic": "st", "t": "他喜歡代數，但不喜歡幾何。", "s": "他喜欢代数，但不喜欢几何。", "p": "Tā xǐhuān dàishù, dàn bù xǐhuān jǐhé。", "v": "Anh ấy thích đại số nhưng không thích hình học."}
+{"i": 23879, "pos": "n", "topic": "nguoi", "t": "他是我們的國人。", "s": "他是我们的国人。", "p": "Tā shì wǒmen de guórén。", "v": "Anh ấy là người cùng nước với chúng tôi."}
+{"i": 35182, "pos": "n", "topic": "dl", "t": "我們正在山脈中徒步旅行。", "s": "我们正在山脉中徒步旅行。", "p": "Wǒmen zhèngzài shānmài zhōng túbù lǚxíng。", "v": "Chúng tôi đang đi bộ khám phá dãy núi."}
+{"i": 35220, "pos": "n", "topic": "vh", "t": "山雀是春天的使者。", "s": "山雀是春天的使者。", "p": "Shānquè shì chūntiān de shǐzhě。", "v": "Chim ngô là sứ giả của mùa xuân."}
+{"i": 104197, "pos": "n", "topic": "yh", "t": "這種輻射對人體有害。", "s": "这种辐射对人体有害。", "p": "Zhè zhǒng fúshè duì réntǐ yǒu hài。", "v": "Loại bức xạ này có hại cho cơ thể con người."}
+{"i": 102663, "pos": "adj", "topic": "cx", "t": "他對這件事感到足夠的沮喪。", "s": "他对这件事感到足够的沮丧。", "p": "Tā duì zhè jiàn shì gǎndào zúgòu de jǔsàng。", "v": "Anh ấy cảm thấy đủ沮丧沮丧 về việc này."}
+{"i": 102664, "pos": "n", "topic": "than", "t": "他腳上的傷口已經足夠大了。", "s": "他脚上的伤口已经足够大了。", "p": "Tā jiǎo shàng de shāngkǒu yǐjīng zúgòu dà le。", "v": "Chấn thương trên chân của anh ấy đã đủ lớn."}
+{"i": 54341, "pos": "n", "topic": "ls", "t": "朝代更迭如同自然規律。", "s": "朝代更迭如同自然规律。", "p": "Cháodài gēngdié rútóng zìrán guīlǜ。", "v": "Thay đổi của các triều đại giống như quy luật tự nhiên."}
+{"i": 63228, "pos": "n", "topic": "dl", "t": "我們在洋蔥田裡工作。", "s": "我们在洋葱田里工作。", "p": "Wǒmen Zài Yángcōng Tián Lǐ Gōngzuò。", "v": "Chúng tôi đang làm việc trong cánh đồng hành tây."}
+{"i": 65873, "pos": "n", "topic": "kh", "t": "這個理論的源頭是量子力學。", "s": "这个理论的源头是量子力学。", "p": "Zhège Liěngliào De Yuántóu Shì Liánzǐ Lìxué。", "v": "Điều này lý thuyết nguồn gốc là từ lý thuyết cơ học lượng tử."}
+{"i": 70111, "pos": "n", "topic": "dv", "t": "這是一片美麗的花園。", "s": "这是一片美丽的花园。", "p": "Zhè Shì Yīpiàn Měilì De Huāyuán。", "v": "Đây là một khu vườn đẹp."}
+{"i": 70112, "pos": "n", "topic": "hd", "t": "我吃了一片藥。", "s": "我吃了一片药。", "p": "Wǒ Chīle Yīpiàn Yào。", "v": "Tôi đã uống một viên thuốc."}
+{"i": 19208, "pos": "n", "topic": "cv", "t": "他被任命為公司的司機。", "s": "他被任命为公司的司机。", "p": "Tā Bèi Rènwèi Wèi Gōngsī De Sījī。", "v": "Ông ấy được bổ nhiệm làm tài xế của công ty."}
+{"i": 74396, "pos": "n", "topic": "than", "t": "他最近被診斷出了一種新的症。", "s": "他最近被诊断出了一种新的症。", "p": "Tā Zuìjìn bèi zhěnduàn chū le yīzhǒng xīn de zhèng。", "v": "Anh ấy vừa được chẩn đoán mắc một loại bệnh mới."}
+{"i": 90345, "pos": "n", "topic": "dv", "t": "我們在臺上表演。", "s": "我们在台上表演。", "p": "Wǒmen zài Tái shàng biǎoyǎn。", "v": "Chúng tôi đang biểu diễn trên sân khấu."}
+{"i": 101746, "pos": "n", "topic": "mota", "t": "這本書的質很好。", "s": "这本书的质很好。", "p": "Zhè běn shū de zhì hěn hǎo。", "v": "Cuốn sách này có chất lượng tốt."}
+{"i": 79297, "pos": "n", "topic": "khac", "t": "他希望得到更多的福。", "s": "他希望得到更多的福。", "p": "Tā xīwàng dédào gèng duō de fú。", "v": "Anh ấy hy vọng nhận được nhiều may mắn hơn."}
+{"i": 98480, "pos": "v", "topic": "hd", "t": "我會記下這個電話號碼。", "s": "我会记下这个电话号码。", "p": "Wǒ huì jì xià zhège diànhuà hàomǎ。", "v": "Tôi sẽ ghi nhớ số điện thoại này."}
+{"i": 32071, "pos": "n", "topic": "nguoi", "t": "他是一位很好的客。", "s": "他是一位很好的客。", "p": "Tā shì yīwèi hěn hǎo de kè。", "v": "Anh ấy là một vị khách tốt."}
+{"i": 38743, "pos": "adj", "topic": "cx", "t": "他很強烈地拒絕了邀請。", "s": "他很强烈地拒绝了邀请。", "p": "Tā hěn Jiàngliè de jiéjué le yāoqǐng.", "v": "Anh ấy từ chối mạnh mẽ lời mời."}
+{"i": 38744, "pos": "adj", "topic": "cx", "t": "他比以前更強壯了。", "s": "他比以前更加强壮了。", "p": "Tā bǐ yǐqián gèng Qiángzhuàng le.", "v": "Anh ấy mạnh mẽ hơn so với trước đây."}
+{"i": 38745, "pos": "v", "topic": "hd", "t": "他強迫自己完成工作。", "s": "他强迫自己完成工作。", "p": "Tā Qiǎngpò zìjǐ wánchéng gōngzuò.", "v": "Anh ấy ép buộc bản thân hoàn thành công việc."}
+{"i": 72490, "pos": "n", "topic": "mota", "t": "她戴了一個漂亮的環。", "s": "她戴了一个漂亮的环。", "p": "Tā dài le yīgè piàoliàng de Huán.", "v": "Cô ấy đeo một chiếc nhẫn đẹp."}
+{"i": 80037, "pos": "n", "topic": "cn", "t": "這個程式是免費的。", "s": "这个程式是免费的。", "p": "Zhège chéngxí shì miǎnfèi de.", "v": "Chương trình này miễn phí."}
+{"i": 110134, "pos": "v", "topic": "tg", "t": "鎮定下來，深呼吸。", "s": "镇定下来，深呼吸。", "p": "Zhèndìng xiàlái, shēn hūxī.", "v": "Hãy bình tĩnh lại và hít thở sâu."}
+{"i": 5371, "pos": "v", "topic": "gt", "t": "我們正在交易這輛車。", "s": "我们正在交易这辆車。", "p": "Wǒmen zhèngzài jiāoyì zhè liàng chē。", "v": "Chúng tôi đang giao dịch chiếc xe này."}
+{"i": 17678, "pos": "n", "topic": "kh", "t": "原子是構成物質的基本單位。", "s": "原子是构成物质的基本单位。", "p": "Yuánzǐ shì gòuchéng wùzhì de jīběn wèidào。", "v": "Nguyên tử là đơn vị cơ bản cấu thành vật chất."}
+{"i": 63612, "pos": "v", "topic": "hd", "t": "他每天早上都活動一下。", "s": "他每天早上都活动一下。", "p": "Tā měitiān zǎo shàng dōu huódòng yīxià。", "v": "Ông ấy đều vận động một chút vào mỗi buổi sáng."}
+{"i": 84386, "pos": "adj", "topic": "mota", "t": "這是一個綜合性的報告。", "s": "这是一个综合性的报告。", "p": "Zhè shì yīgè zōnghéxìng de bàogào。", "v": "Đây là một báo cáo tổng hợp."}
+{"i": 100007, "pos": "n", "topic": "kt", "t": "他買了一些證券。", "s": "他买了一些证券。", "p": "Tā mǎi le yīxiē zhèngquàn。", "v": "Ông ấy đã mua một số chứng khoán."}
+{"i": 53331, "pos": "adj", "topic": "mota", "t": "這條路很曲。", "s": "这条路很曲。", "p": "Zhè tiáo lù hěn qū。", "v": "Con đường này rất cong."}
+{"i": 53332, "pos": "n", "topic": "dl", "t": "這首歌的曲很美妙。", "s": "这首歌的曲很美妙。", "p": "Zhè shǒu gē de qǔ hěn miào yào。", "v": "Bài hát này có giai điệu rất美妙。"}
+{"i": 66678, "pos": "n", "topic": "khac", "t": "漢字很難學。", "s": "汉字很难学。", "p": "Hàn zì hěn nán xué。", "v": "Hán字很難學。"}
+{"i": 73626, "pos": "n", "topic": "tg2", "t": "科學界有很多偉大的科學家。", "s": "科学界有很多伟大的科学家。", "p": "Kē xué jiè yǒu hěn duō wěi dà de kē xué jiā。", "v": "Khoa học界有很多偉大的科學家。"}
+{"i": 84106, "pos": "v", "topic": "hd", "t": "我們統計了去年的銷售數據。", "s": "我们统计了去年的销售数据。", "p": "Wǒ men tǒng jì le qù nián de xiāo shòu shù jù。", "v": "Chúng tôi统计了去年的销售数据。"}
+{"i": 8556, "pos": "v", "topic": "gt", "t": "他不小心倒在地上。", "s": "他不小心倒在地上。", "p": "Tā bù xīn qín dǎo zài dì shàng。", "v": "Anh ấy不小心倒在地上。"}
+{"i": 8557, "pos": "v", "topic": "hd", "t": "他把瓶子倒過來。", "s": "他把瓶子倒过来。", "p": "Tā bǎ pí zi dào guò lái。", "v": "Anh ấy把瓶子倒過來。"}
+{"i": 54224, "pos": "n", "topic": "cv", "t": "他每天穿不同服。", "s": "他每天穿不同服。", "p": "Tā měitiān chuān bùtóng fú.", "v": "Anh ta mỗi ngày mặc trang phục khác nhau."}
+{"i": 54225, "pos": "n", "topic": "yh", "t": "請按照說明服。", "s": "请按照说明服。", "p": "Qǐng ànzhe mínglìng fú.", "v": "Hãy uống thuốc theo hướng dẫn."}
+{"i": 59543, "pos": "v", "topic": "hd", "t": "我們一起步。", "s": "我们一起步。", "p": "Wǒmen yīqǐ bù.", "v": "Chúng ta cùng đi bộ."}
+{"i": 89057, "pos": "n", "topic": "than", "t": "他的腦受傷了。", "s": "他的脑受伤了。", "p": "Tā de nǎo shòu shāng le.", "v": "Não của anh ấy bị thương."}
+{"i": 43466, "pos": "n", "topic": "nha", "t": "他在房間裡。", "s": "他在房间里。", "p": "Tā zài fángjiān lǐ.", "v": "Anh ấy ở trong phòng."}
+{"i": 101474, "pos": "n", "topic": "kt", "t": "公司需要更多資源。", "s": "公司需要更多资源。", "p": "Gōngsī xūyào gèng duō zīyuán。", "v": "Công ty cần nhiều tài nguyên hơn."}
+{"i": 36770, "pos": "n", "topic": "nghe", "t": "他是我們的師傅。", "s": "他是我们的师傅。", "p": "Tā shì wǒmen de shīfù。", "v": "Ông ấy là sư phụ của chúng tôi."}
+{"i": 60295, "pos": "n", "topic": "nguoi", "t": "她是我的母。", "s": "她是我的母。", "p": "Tā shì wǒ de mǔ。", "v": "Cô ấy là mẹ tôi."}
+{"i": 6878, "pos": "n", "topic": "nguoi", "t": "他是我伯父。", "s": "他是我伯父。", "p": "Tā shì wǒ bófu。", "v": "Ông ấy là bác tôi."}
+{"i": 99999, "pos": "n", "topic": "dv", "t": "他拿著一張證。", "s": "他拿着一张证。", "p": "Tā názhe yī zhāng zhèng。", "v": "Ông ấy đang cầm một tờ chứng chỉ."}
+{"i": 17319, "pos": "v", "topic": "hd", "t": "這本書上有一個印。", "s": "这本书上有一个印。", "p": "Zhè běn shū shàng yǒu yī gè Yìn。", "v": "Cuốn sách này có một dấu in."}
+{"i": 19594, "pos": "adj", "topic": "mota", "t": "這是個吉日。", "s": "这是个吉日。", "p": "Zhè shì gè Jí rì。", "v": "Đây là một ngày may mắn."}
+{"i": 87413, "pos": "n", "topic": "vh", "t": "他是著名的聖人。", "s": "他是著名的圣人。", "p": "Tā shì zhùmíng de shèng rén。", "v": "Ông ấy là một nhà hiền triết nổi tiếng."}
+{"i": 42142, "pos": "v", "topic": "than", "t": "我感到很疲倦。", "s": "我感到很疲倦。", "p": "Wǒ gǎndào hěn píjuàn。", "v": "Tôi cảm thấy rất mệt."}
+{"i": 90460, "pos": "v", "topic": "hd", "t": "這個活動興起。", "s": "这个活动兴起。", "p": "Zhège huódòng xīngqǐ。", "v": "Hoạt động này đã bắt đầu."}
+{"i": 90461, "pos": "v", "topic": "hd", "t": "他對這本書很興。", "s": "他对这本书很兴。", "p": "Tā duì zhè běn shū hěn xìng。", "v": "Ông ấy rất hứng thú với cuốn sách này."}
+{"i": 96190, "pos": "n", "topic": "hd", "t": "他使用了一種新的術。", "s": "他使用了一种新的术。", "p": "Tā shǐyòng le yīzhǒng xīn de Shù。", "v": "Ông ấy đã sử dụng một phương pháp mới."}
+{"i": 51364, "pos": "prep", "topic": "hd", "t": "他於昨天完成了工作。", "s": "他于昨天完成了工作。", "p": "Tā Yú zuótiān wánchéng le gōngzuò。", "v": "Ông ấy đã hoàn thành công việc vào ngày hôm qua."}
+{"i": 51366, "pos": "intj", "topic": "khac", "t": "於！你怎麼想？", "s": "於！你怎么想？", "p": "Wū! Nǐ zěnme xiǎng?", "v": "A! Mày nghĩ sao?"}
+{"i": 50662, "pos": "n", "topic": "dv", "t": "我們需要更多的料。", "s": "我们需要更多的料。", "p": "Wǒmen xūyào gèng duō de Liào。", "v": "Chúng tôi cần nhiều vật liệu hơn."}
+{"i": 55784, "pos": "n", "topic": "an", "t": "我喜歡吃水果。", "s": "我喜欢吃水果。", "p": "Wǒ xǐhuān chī guǒshí.", "v": "Tôi thích ăn trái cây."}
+{"i": 56491, "pos": "n", "topic": "dv", "t": "這是一根木棍。", "s": "这是一根木棍。", "p": "Zhè shì yīgēn mùgùn.", "v": "Đây là một cây gậy."}
+{"i": 101074, "pos": "n", "topic": "mua", "t": "這件貨物很貴。", "s": "这件货物很贵。", "p": "Zhè jiàn huòwù hěn guì.", "v": "Mặt hàng này rất đắt."}
+{"i": 111862, "pos": "v", "topic": "kh", "t": "我們要防止病毒。", "s": "我们要防止病毒。", "p": "Wǒmen yào fángzhǐ bìngduì.", "v": "Chúng tôi phải đề phòng virus."}
+{"i": 14814, "pos": "n", "topic": "yh", "t": "醫生開了藥劑。", "s": "医生开了药剂。", "p": "Yīshēng kāi le yàojì.", "v": "Bác sĩ đã kê thuốc."}
+{"i": 68205, "pos": "n", "topic": "khac", "t": "那是一隻烏鴉。", "s": "那是一只乌鸦。", "p": "Nà shì yī zhǐ Wū yā.", "v": "Đó là một con quạ."}
+{"i": 71512, "pos": "n", "topic": "khac", "t": "這是一塊玉。", "s": "这是一块玉。", "p": "Zhè shì yī kuài Yù.", "v": "Đó là một miếng ngọc."}
+{"i": 5358, "pos": "v", "topic": "hd", "t": "我們可以交換意見。", "s": "我们可以交换意见。", "p": "Wǒmen kěyǐ jiāohuàn yìjiàn.", "v": "Chúng ta có thể trao đổi ý kiến."}
+{"i": 85654, "pos": "n", "topic": "khac", "t": "這種纖維很堅固。", "s": "这种纤维很坚固。", "p": "Zhè zhǒng xiānwéi hěn jiān gù.", "v": "Loại sợi này rất chắc chắn."}
+{"i": 98371, "pos": "v", "topic": "hd", "t": "我需要計算一下。", "s": "我需要计算一下。", "p": "Wǒ xūyào jìsuàn yīxià.", "v": "Tôi cần tính toán một chút."}
+{"i": 40757, "pos": "v", "topic": "khac", "t": "他在思考問題。", "s": "他在思考问题。", "p": "Tā zài sīkǎo wèntí.", "v": "Anh ấy đang suy nghĩ về vấn đề."}
+{"i": 87262, "pos": "n", "topic": "than", "t": "他用耳聽聲音。", "s": "他用耳听声音。", "p": "Tā yòng ěr tīng shēng yīn。", "v": "Ông ta dùng tai để nghe âm thanh."}
+{"i": 51206, "pos": "v", "topic": "khac", "t": "他斷了那條舊繩。", "s": "他断了那条旧绳。", "p": "Tā duàn le nà tiáo jiù shéng。", "v": "Ông ta đã cắt đứt sợi dây cũ đó."}
+{"i": 96342, "pos": "n", "topic": "an", "t": "他買了新衣。", "s": "他买了新衣。", "p": "Tā mǎi le xīn yī。", "v": "Ông ta đã mua quần áo mới."}
+{"i": 96343, "pos": "v", "topic": "an", "t": "他衣了新衣。", "s": "他衣了新衣。", "p": "Tā yì le xīn yī。", "v": "Ông ta đã mặc quần áo mới."}
+{"i": 52155, "pos": "adj", "topic": "mota", "t": "這件工作很容易。", "s": "這件工作很容易。", "p": "Zhè jiàn gōngzuò hěn róngyì。", "v": "Công việc này rất dễ dàng."}
+{"i": 121098, "pos": "n", "topic": "dv", "t": "這種植物叫作麻。", "s": "这种植物叫作麻。", "p": "Zhè zhǒng zhíwù jiào zuò Má.", "v": "Loài cây này được gọi là cây gai."}
+{"i": 26361, "pos": "v", "topic": "hd", "t": "他用力壓下按鈕。", "s": "他用力压下按钮。", "p": "Tā yònglì Yā xià ànyōnǐ.", "v": "Anh ta dùng sức ấn nút."}
+{"i": 26362, "pos": "v", "topic": "hd", "t": "他壓根兒不喜歡。", "s": "他压根儿不喜欢。", "p": "Tā Yàgēnr bù xǐhuān.", "v": "Anh ta hoàn toàn không thích."}
+{"i": 39160, "pos": "n", "topic": "vh", "t": "這部電影的影評很好。", "s": "这部电影的影评很好。", "p": "Zhè bù diànyǐng de yǐnpíng hěn hǎo.", "v": "Đánh giá phim của bộ phim này rất tốt."}
+{"i": 73895, "pos": "adj", "topic": "mota", "t": "這件衣服很異。", "s": "这件衣服很异。", "p": "Zhè jiàn yīfú hěn Yì.", "v": "Đồ này rất khác biệt."}
+{"i": 73339, "pos": "n", "topic": "cv", "t": "他是一名農田工人。", "s": "他是一名农田工人。", "p": "Tā shì yīmíng nóngtián gōngrén.", "v": "Ông ấy là một công nhân nông trường."}
+{"i": 33208, "pos": "n", "topic": "dv", "t": "這是一塊寶石。", "s": "这是一块宝石。", "p": "Zhè shì yī kuài Bǎo shí.", "v": "Đây là một viên đá quý."}
+{"i": 89685, "pos": "v", "topic": "hd", "t": "我將臨近考試。", "s": "我将临近考试。", "p": "Wǒ jiāng Lín jìn kǎoshì.", "v": "Tôi sắp đối mặt với kỳ thi."}
+{"i": 39842, "pos": "adj", "topic": "mota", "t": "這是一個微小的變化。", "s": "这是一个微小的变化。", "p": "Zhè shì yīgè Wēi xiǎo de biàn huà.", "v": "Đây là một sự thay đổi nhỏ bé."}
+{"i": 83401, "pos": "n", "topic": "st", "t": "他取得了第一名級。", "s": "他取得了第一名级。", "p": "Tā qǔdé le dìyīmíng jí。", "v": "Anh ấy đã đạt được vị trí đầu tiên."}
+{"i": 2789, "pos": "v", "topic": "nghe", "t": "我們不見了這位朋友。", "s": "我们不见了这位朋友。", "p": "Wǒmen bùjiànle zhè wèi péngyǒu。", "v": "Chúng tôi không gặp lại người bạn này."}
+{"i": 49709, "pos": "n", "topic": "vh", "t": "這是一種文化效應。", "s": "这是一种文化效应。", "p": "Zhè shì yì zhǒng wénhuà xiàoyìng。", "v": "Đây là một hiệu ứng văn hóa."}
+{"i": 62098, "pos": "v", "topic": "hd", "t": "家裡沒有東西。", "s": "家里没有什么东西。", "p": "Jiālǐ méiyǒu dōngxī。", "v": "Ở nhà không có gì cả."}
+{"i": 64152, "pos": "n", "topic": "dl", "t": "台灣與大陸之間有著著名的台灣海峽。", "s": "台湾与大陆之间有着著名的台湾海峡。", "p": "Tái wān yǔ dàlù zhī jiān yǒu zhe zhùmíng de Tái wān hǎixiá。", "v": "Đài Loan và lục địa Trung Quốc có eo biển nổi tiếng là eo biển Đài Loan."}
+{"i": 12068, "pos": "pron", "topic": "chao", "t": "你好，其人今天好吗？", "s": "你好，其人今天好吗？", "p": "Nǐ hǎo, qí rén jīntiān hǎo ma?", "v": "Chào bạn, người đó hôm nay khỏe không?"}
+{"i": 13183, "pos": "n", "topic": "hd", "t": "他正在用刀切水果。", "s": "他正在用刀切水果。", "p": "Tā zhèngzài yòng dāo qiē shuǐguǒ。", "v": "Anh ấy đang dùng dao cắt trái cây."}
+{"i": 28998, "pos": "adj", "topic": "mota", "t": "這本書的頁數是奇數。", "s": "這本書的頁數是奇數。", "p": "Zhè běn shū de yèshù shì jīshù。", "v": "Số trang của cuốn sách này là số lẻ."}
+{"i": 28999, "pos": "adj", "topic": "mota", "t": "這是一個奇跡。", "s": "這是一個奇跡。", "p": "Zhè shì yīgè qíjì。", "v": "Đây là một kỳ tích."}
+{"i": 72665, "pos": "n", "topic": "dv", "t": "這座房子的瓦需要修理。", "s": "这座房子的瓦需要修理。", "p": "Zhè zuò fángzi de wǎ xūyào xiūlǐ。", "v": "Những viên ngói của ngôi nhà này cần được sửa chữa."}
+{"i": 34703, "pos": "n", "topic": "cv", "t": "他在局裡工作。", "s": "他在局里工作。", "p": "Tā zài jú lǐ gōngzuò.", "v": "Anh ấy làm việc trong cơ quan."}
+{"i": 73408, "pos": "n", "topic": "np", "t": "他是甲組的成員。", "s": "他是甲组的成员。", "p": "Tā shì jiǎ zǔ de chéngyuán.", "v": "Anh ấy là thành viên của nhóm A."}
+{"i": 24397, "pos": "n", "topic": "khac", "t": "這個團體很活躍。", "s": "这个团体很活跃。", "p": "Zhège tuántǐ hěn huóyuè.", "v": "Nhóm này rất năng động."}
+{"i": 93144, "pos": "n", "topic": "dv", "t": "這是一片紅葉。", "s": "这是一片红叶。", "p": "Zhè shì yīpiàn hóng yè.", "v": "Đây là một chiếc lá đỏ."}
+{"i": 54924, "pos": "n", "topic": "an", "t": "他喜欢吃李子。", "s": "他喜欢吃李子。", "p": "Tā xǐhuān chī lǐzi.", "v": "Anh ấy thích ăn quả mận."}
+{"i": 60171, "pos": "v", "topic": "tg", "t": "他殺死了那隻鳥。", "s": "他杀死了那只鸟。", "p": "Tā shāsǐle nà zhī niǎo.", "v": "Anh ta đã giết chết con chim kia."}
+{"i": 86385, "pos": "n", "topic": "tg", "t": "這群鳥在樹上叫。", "s": "这群鸟在树上叫。", "p": "Zhè Qún Niǎo Zài Shù Shàng Jiào.", "v": "Đám chim đang kêu trên cây."}
+{"i": 94751, "pos": "n", "topic": "dv", "t": "這隻虎是野生的。", "s": "这只虎是野生的。", "p": "Zhè Zhī Hǔ Shì Yěshēng De.", "v": "Con hổ này là hổ hoang dã."}
+{"i": 8874, "pos": "adv", "topic": "cx", "t": "他假掰地笑著。", "s": "他假掰地笑着。", "p": "Tā Gēibāi De Xiào Zhe.", "v": "Anh ta giả vờ cười."}
+{"i": 8875, "pos": "adj", "topic": "khac", "t": "這是假貨，不要買。", "s": "这是假货，不要买。", "p": "Zhè Shì Jiǎ Huò, Bù Yào Mǎi.", "v": "Đây là hàng giả, đừng mua."}
+{"i": 8876, "pos": "n", "topic": "tg2", "t": "他請了三天假。", "s": "他请了三天假。", "p": "Tā Qǐng Le Sān Tiān Jià.", "v": "Anh ta xin nghỉ ba ngày."}
+{"i": 52316, "pos": "n", "topic": "tt", "t": "春天到了，花兒都開了。", "s": "春天到了，花儿都开了。", "p": "Chūn Tiān Dào Le, Huār Dōu Kāi Le.", "v": "Mùa xuân đến rồi, hoa nở rộ."}
+{"i": 65558, "pos": "n", "topic": "gt", "t": "這輛車停在港邊。", "s": "这辆车子停在港边。", "p": "Zhè liàng chē tíng zài Gǎng biān.", "v": "Xe này đang đỗ ở bến cảng."}
+{"i": 83785, "pos": "v", "topic": "cv", "t": "我們可以組成一個團隊。", "s": "我们可以组成一个团队。", "p": "Wǒmen kěyǐ zǔchéng yīgè tuánduì.", "v": "Chúng ta có thể tạo thành một đội nhóm."}
+{"i": 109385, "pos": "n", "topic": "yh", "t": "這家醫院使用銀針治療。", "s": "这家医院使用银针治疗。", "p": "Zhè jiā yīyuàn shǐyòng yín zhēn zhìliáo.", "v": "Bệnh viện này sử dụng kim bạc để điều trị."}
+{"i": 115080, "pos": "adj", "topic": "mota", "t": "這項建議非常靈活。", "s": "这项建议非常灵活。", "p": "Zhè xiàng jiànyì fēicháng líng huó.", "v": "Lời khuyên này rất linh hoạt."}
+{"i": 9987, "pos": "n", "topic": "mua", "t": "這件商品的價格很合理。", "s": "这件商品的价格很合理。", "p": "Zhè jiàn shāngpǐn de jiàgé hěn hélǐ.", "v": "Giá của món hàng này rất hợp lý."}
+{"i": 9988, "pos": "n", "topic": "np", "t": "他是這家公司的價格人。", "s": "他是这家公司的价格人。", "p": "Tā shì zhè jiā gōngsī de jiàgé rén.", "v": "Ông ấy là người môi giới của công ty này."}
+{"i": 85246, "pos": "adv", "topic": "tg", "t": "總有一天我們會見面。", "s": "总有一天我们会见面。", "p": "Zǒng yǒu yìtiān wǒmen huì jiànmiàn。", "v": "Cuối cùng chúng ta cũng sẽ gặp nhau."}
+{"i": 18263, "pos": "v", "topic": "hd", "t": "他取了一些錢。", "s": "他取了一些钱。", "p": "Tā qǔ le yīxiē qián。", "v": "Anh ta lấy một ít tiền."}
+{"i": 33804, "pos": "v", "topic": "hd", "t": "他導遊帶我們參觀了城市。", "s": "他导游带我们参观了城市。", "p": "Tā Dǎoyóu dài wǒmen cānguān le chéngshì。", "v": "Người hướng dẫn đã dẫn chúng tôi tham quan thành phố."}
+{"i": 67837, "pos": "n", "topic": "dv", "t": "這件衣服是灰色的。", "s": "这件衣服是灰色的。", "p": "Zhè jiàn yīfú shì huīsè de。", "v": "Chiếc áo này màu xám."}
+{"i": 78767, "pos": "n", "topic": "vh", "t": "我們參加了社團的活動。", "s": "我们参加了社团的活动。", "p": "Wǒmen cānjiāle shètuán de huódòng。", "v": "Chúng tôi đã tham gia hoạt động của tổ chức."}
+{"i": 84409, "pos": "n", "topic": "cx", "t": "他穿了一件綠色的衣服。", "s": "他穿了一件绿色的衣服。", "p": "Tā chuān le yī jiàn lǜsè de yīfú。", "v": "Anh ta mặc một chiếc áo màu xanh lá cây."}
+{"i": 97829, "pos": "n", "topic": "nguoi", "t": "我和親很親近。", "s": "我和亲很亲近。", "p": "Wǒ hé Qīn hěn qīnqìn.", "v": "Tôi rất thân thiết với người thân của mình."}
+{"i": 97830, "pos": "n", "topic": "nguoi", "t": "他是我親。", "s": "他是我亲。", "p": "Tā shì wǒ qīn.", "v": "Ông ấy là bố mẹ vợ hoặc chồng của tôi."}
+{"i": 25140, "pos": "n", "topic": "mota", "t": "這款手機的型很獨特。", "s": "这款手机的型很独特。", "p": "Zhè kuǎn shǒujī de xíng hěn dútuō.", "v": "Dòng điện thoại này có kiểu dáng rất độc đáo."}
+{"i": 22454, "pos": "n", "topic": "hd", "t": "他現在單位加班。", "s": "他现在单位加班。", "p": "Tā xiànzài dānwèi jiābān.", "v": "Anh ấy đang làm thêm giờ tại nơi làm việc."}
+{"i": 67708, "pos": "n", "topic": "tt", "t": "那座火山最近噴發。", "s": "那座火山最近喷发。", "p": "Nà zuò huǒshān zuìjìn pēnfā.", "v": "Núi lửa đó vừa mới phun trào."}
+{"i": 84108, "pos": "v", "topic": "ct", "t": "政府正在統一法律。", "s": "政府正在统一法律。", "p": "Zhèngfǔ zhèngzài tǒngyī fǎlǜ.", "v": "Chính phủ đang thống nhất pháp luật."}
+{"i": 95142, "pos": "n", "topic": "yh", "t": "這道菜含有蛋白。", "s": "这道菜含有蛋白。", "p": "Zhè dào cài hán yǒu dànbái。", "v": "Món ăn này chứa lòng trắng trứng."}
+{"i": 103770, "pos": "n", "topic": "cn", "t": "他正在開發新的軟件。", "s": "他正在开发新的软件。", "p": "Tā zhèngzài kāifā xīn de ruǎnjiàn。", "v": "Anh ấy đang phát triển phần mềm mới."}
+{"i": 109017, "pos": "n", "topic": "kt", "t": "這家銀行提供金融服務。", "s": "这家银行提供金融服务。", "p": "Zhè jiā yínháng tóu gōng jīnróng fúwù。", "v": "Ngân hàng này cung cấp dịch vụ tài chính."}
+{"i": 115674, "pos": "n", "topic": "ct", "t": "這是一場偉大的革命。", "s": "这是一场伟大的革命。", "p": "Zhè shì yī chǎng wěi dà de gémìng。", "v": "Đây là một cuộc cách mạng vĩ đại."}
+{"i": 30192, "pos": "n", "topic": "vh", "t": "他有很高的威望。", "s": "他有很高的威望。", "p": "Tā yǒu hěn gāo de wēiwàng。", "v": "Anh ấy có uy tín rất cao."}
+{"i": 35742, "pos": "n", "topic": "tt", "t": "這條河叫做川。", "s": "这条河叫做川。", "p": "Zhè tiáo hé jiào zuò chuān。", "v": "Con sông này được gọi là sông."}
+{"i": 36883, "pos": "adv", "topic": "tg", "t": "他經常在晚上工作。", "s": "他经常在晚上工作。", "p": "Tā Jīngcháng zài wǎnshàng gōngzuò.", "v": "Anh ta thường làm việc vào ban đêm."}
+{"i": 101870, "pos": "v", "topic": "cv", "t": "他們正在比賽。", "s": "他们正在比赛。", "p": "Tāmen zhèngzài bǐsài.", "v": "Họ đang tham gia cuộc thi."}
+{"i": 113430, "pos": "adj", "topic": "vh", "t": "這首詩非常雅。", "s": "这首诗非常雅。", "p": "Zhè shǒu shī fēicháng yǎ.", "v": "Bài thơ này rất tao nhã."}
+{"i": 114174, "pos": "n", "topic": "tt", "t": "今天早上下雨了。", "s": "今天早上下雨了。", "p": "Jīntiān zǎoshàng xiàyǔ le.", "v": "Hôm nay buổi sáng có mưa."}
+{"i": 114175, "pos": "v", "topic": "tt", "t": "外面正下著雨。", "s": "外面正下着雨。", "p": "Wàimiàn zhèng xiàzhe yǔ.", "v": "Ngoài kia đang mưa."}
+{"i": 27133, "pos": "n", "topic": "tg", "t": "夜深人靜。", "s": "夜深人静。", "p": "Yèshēn rén jìng.", "v": "Đêm khuya vắng lặng."}
+{"i": 104099, "pos": "n", "topic": "gt", "t": "這輛車的輪子很大。", "s": "这辆车子的轮子很大。", "p": "Zhè liàng chē de lúnzi hěn dà。", "v": "Lốp xe của chiếc xe này rất lớn."}
+{"i": 114436, "pos": "n", "topic": "tt", "t": "昨晚打雷了。", "s": "昨晚打雷了。", "p": "Zuó wǎn dǎ léi le。", "v": "Tối qua có sấm sét."}
+{"i": 15486, "pos": "n", "topic": "cv", "t": "他每天都要勞動。", "s": "他每天都要劳动。", "p": "Tā měi tiān dōu yào láo dòng。", "v": "Anh ta phải lao động mỗi ngày."}
+{"i": 90801, "pos": "n", "topic": "tg", "t": "這艘船正在航行。", "s": "这艘船正在航行。", "p": "Zhè suǒ chuán zhèngzài háng xíng。", "v": "Con tàu này đang di chuyển."}
+{"i": 106107, "pos": "v", "topic": "dl", "t": "我們去遊覽公園。", "s": "我们去游览公园。", "p": "Wǒmen qù yóu liǎn gōngyuán。", "v": "Chúng tôi đi dạo trong công viên."}
+{"i": 17034, "pos": "adj", "topic": "mota", "t": "這本書內容很博大。", "s": "这本书内容很博大。", "p": "Zhè běn shū nèiróng hěn bó dà。", "v": "Cuốn sách này có nội dung phong phú và rộng lớn."}
+{"i": 985, "pos": "n", "topic": "khac", "t": "他是丁先生。", "s": "他是丁先生。", "p": "Tā shì Dīng xiānsheng。", "v": "Ông ấy là ông丁先生 (Đinh tiên sinh)."}
+{"i": 49961, "pos": "adj", "topic": "khac", "t": "这些花散落在地上。", "s": "这些花散落在地上。", "p": "Zhèxiē huā sǎn luò zài dì shàng。", "v": "Những bông hoa này rải rác trên mặt đất."}
+{"i": 49962, "pos": "v", "topic": "khac", "t": "人群开始散去。", "s": "人群开始散去。", "p": "Rénqún kāishǐ sàn qù。", "v": "Nhân dân bắt đầu giải tán."}
+{"i": 71995, "pos": "v", "topic": "khac", "t": "現在是晚上。", "s": "现在是晚上。", "p": "Xiànzài shì wǎnshàng。", "v": "Bây giờ là buổi tối."}
+{"i": 91804, "pos": "adj", "topic": "khac", "t": "他是英俊的。", "s": "他是英俊的。", "p": "Tā shì yīngjùn de。", "v": "Ông ấy rất đẹp trai."}
+{"i": 2474, "pos": "v", "topic": "np", "t": "這件事不成。", "s": "这件事不成。", "p": "Zhè Jiànshì Bùchéng。", "v": "Chuyện này không được."}
+{"i": 28256, "pos": "n", "topic": "tt", "t": "天下春暖。", "s": "天下春暖。", "p": "Tiānxià Chūnnuǎn。", "v": "Toàn thiên hạ ấm áp vào mùa xuân."}
+{"i": 51336, "pos": "n", "topic": "kh", "t": "他解了一道方程。", "s": "他解了一道方程。", "p": "Tā Jiěle Yīdào Fāngchéng。", "v": "Anh ấy giải được một phương trình."}
+{"i": 87722, "pos": "n", "topic": "tg2", "t": "他們加入了聯盟。", "s": "他们加入了联盟。", "p": "Tāmen Jiārùle Liánméng。", "v": "Họ đã tham gia vào liên minh."}
+{"i": 120752, "pos": "n", "topic": "dv", "t": "這是一隻漂亮的鸚鵡。", "s": "这是一只漂亮的鹦鹉。", "p": "Zhè Shì Yīzhī Pàoliàng De Yīngwǔ。", "v": "Đây là một con vẹt đẹp."}
+{"i": 96231, "pos": "v", "topic": "than", "t": "我正在衛他的健康。", "s": "我正在卫他的健康。", "p": "Wǒ zhèngzài Wèi tā de jiànkāng.", "v": "Tôi đang bảo vệ sức khỏe của anh ấy."}
+{"i": 9756, "pos": "v", "topic": "than", "t": "他受了傷，需要休息。", "s": "他受了伤，需要休息。", "p": "Tā shòulè Shāng, xūyào xiūxí.", "v": "Anh ấy bị thương, cần phải nghỉ ngơi."}
+{"i": 50571, "pos": "n", "topic": "mota", "t": "她的臉上有斑。", "s": "她的脸上有斑。", "p": "Tā de liǎn shàng yǒu Bān.", "v": "Mặt cô ấy có đốm."}
+{"i": 71928, "pos": "n", "topic": "truong", "t": "他被分到了一個班。", "s": "他被分到了一个班。", "p": "Tā bèi fēndào le yīgè Bān.", "v": "Anh ấy được phân vào một lớp."}
+{"i": 83475, "pos": "v", "topic": "hd", "t": "我們一起索要回報。", "s": "我们一起索要回报。", "p": "Wǒmen yìqǐ Suǒ yào huíbào.", "v": "Chúng tôi cùng yêu cầu nhận lại báo cáo."}
+{"i": 6658, "pos": "pron", "topic": "nguoi", "t": "伊是我們的朋友。", "s": "伊是我们的朋友。", "p": "Yī shì wǒmen de péngyǒu.", "v": "Cô ấy là bạn của chúng tôi."}
+{"i": 25993, "pos": "v", "topic": "hd", "t": "他用膠布把瓶口塞住。", "s": "他用胶布把瓶口塞住。", "p": "Tā Yòng Jiāo Bù Bǎ Píngkǒu Sāi Zhù.", "v": "Anh ấy dùng băng dính để chặn miệng bình lại."}
+{"i": 25994, "pos": "n", "topic": "tg2", "t": "這是一個重要的戰略塞。", "s": "这是一个重要的战略塞。", "p": "Zhè Shì Yīgè Zhòngyào De Zhànlüè Sāi.", "v": "Đây là một vị trí ải chiến lược quan trọng."}
+{"i": 25995, "pos": "v", "topic": "hd", "t": "他試著把錢塞進去。", "s": "他试着把钱塞进去。", "p": "Tā Shìzhe Bǎ Qián Sāi Jìnqù.", "v": "Anh ấy cố gắng nhét tiền vào."}
+{"i": 69017, "pos": "n", "topic": "khac", "t": "他抽煙解悶。", "s": "他抽烟解闷。", "p": "Tā Chōu Yān Jiě Mèn.", "v": "Anh ấy hút thuốc để giải khuây."}
+{"i": 71243, "pos": "adj", "topic": "khac", "t": "他獨自一人在家。", "s": "他独自一人在家。", "p": "Tā Dúzì Yīrén Zài Jiā.", "v": "Anh ấy ở nhà một mình."}
+{"i": 79416, "pos": "n", "topic": "hd", "t": "他送了禮給她。", "s": "他送了礼给她。", "p": "Tā Sòng Le Lǐ Gěi Tā.", "v": "Anh ấy đã tặng quà cho cô ấy."}
+{"i": 84172, "pos": "n", "topic": "an", "t": "這道菜用絲炒的。", "s": "这道菜用丝炒的。", "p": "Zhè dào cài yòng sī chǎo de。", "v": "Đĩa món này được nấu với sợi."}
+{"i": 85782, "pos": "n", "topic": "tg2", "t": "他犯了罪。", "s": "他犯了罪。", "p": "Tā fàn le zuì。", "v": "Anh ta đã phạm tội."}
+{"i": 6539, "pos": "v", "topic": "cv", "t": "他被任為公司的總經理。", "s": "他被任为公司的总经理。", "p": "Tā bèi rèn wéi gōngsī de zǒng jīnglǐ。", "v": "Anh ấy được bổ nhiệm làm tổng giám đốc của công ty."}
+{"i": 7075, "pos": "adj", "topic": "khac", "t": "這座山很低。", "s": "这座山很低。", "p": "Zhè zuò shān hěn dī。", "v": "Ngọn núi này rất thấp."}
+{"i": 19121, "pos": "n", "topic": "ls", "t": "這本書是歷史書。", "s": "这本书是历史书。", "p": "Zhè běn shū shì lìshǐ shū。", "v": "Cuốn sách này là sách lịch sử."}
+{"i": 48578, "pos": "v", "topic": "gt", "t": "他擊敗了對手。", "s": "他击败了对手。", "p": "Tā jī bài le duìshǒu。", "v": "Anh ta đã đánh bại đối thủ."}
+{"i": 70176, "pos": "n", "topic": "than", "t": "他掉了兩顆牙。", "s": "他掉了两颗牙。", "p": "Tā diào le liǎng kē yá.", "v": "Anh ta掉了兩顆牙。(Anh ta đã rụng hai cái răng.)"}
+{"i": 113130, "pos": "n", "topic": "dd", "t": "這是一次重要的國際會議。", "s": "这是一次重要的国际会议。", "p": "Zhè shì yī cì zhòngyào de guójì jìhuì.", "v": "Đây là một cuộc hội nghị quốc tế quan trọng."}
+{"i": 71501, "pos": "n", "topic": "kt", "t": "這個公司的成長率很高。", "s": "这个公司的成长率很高。", "p": "Zhège gōngsī de chéngzhǎng lǜ hěn gāo.", "v": "Tỉ lệ tăng trưởng của công ty này rất cao."}
+{"i": 71502, "pos": "v", "topic": "cv", "t": "他率領部隊向前進。", "s": "他率领部队向前进。", "p": "Tā Shuàilǐng Bùduì Xiàng Qián Jìn。", "v": "Ông ta dẫn đầu đội quân tiến lên phía trước."}
+{"i": 116143, "pos": "v", "topic": "cv", "t": "他順利完成了任務。", "s": "他顺利完成了任务。", "p": "Tā Shùnlì Wánchéngle Rénwù。", "v": "Ông đã hoàn thành nhiệm vụ một cách thuận lợi."}
+{"i": 95127, "pos": "n", "topic": "an", "t": "他吃了一個雞蛋。", "s": "他吃了一个鸡蛋。", "p": "Tā Chīle Yīgè Jīdàn。", "v": "Ông ta đã ăn một quả trứng gà."}
+{"i": 13629, "pos": "n", "topic": "hd", "t": "他們排成一列站著。", "s": "他们排成一列站着。", "p": "Tāmen Páichéng Yīliè Zhàn Zhe。", "v": "Họ xếp hàng đứng thành một hàng."}
+{"i": 83946, "pos": "v", "topic": "tg", "t": "這條街上的商店都絕跡了。", "s": "这条街上的商店都绝迹了。", "p": "Zhè Tiáo Jiē Shàng De Shāngdiàn Dōu Juéjì Le。", "v": "Đường này không còn cửa hàng nào tồn tại nữa."}
+{"i": 69738, "pos": "n", "topic": "cv", "t": "軍隊在野外營地訓練。", "s": "军队在野外营地训练。", "p": "Jūnduì Zài Yěwài Yíngdì Xùnliàn。", "v": "Đội quân đang huấn luyện tại trại huấn luyện ngoài trời."}
+{"i": 88652, "pos": "n", "topic": "than", "t": "她的胸很丰满。", "s": "她的胸很丰满。", "p": "Tā de xiōng hěn fēng mǎn。", "v": "Ngực của cô ấy rất đầy đặn."}
+{"i": 102385, "pos": "v", "topic": "gt", "t": "他超車時太急了。", "s": "他超车时太急了。", "p": "Tā chāo chē shí tài jí le。", "v": "Khi vượt xe, anh ấy quá vội vàng."}
+{"i": 116372, "pos": "n", "topic": "nha", "t": "他領著我走進了房間。", "s": "他领著我走进了房间。", "p": "Tā lǐng zhe wǒ zǒu jìn le fáng jiān。", "v": "Anh ấy dẫn tôi vào phòng."}
+{"i": 29283, "pos": "adj", "topic": "khac", "t": "這個問題很奧。", "s": "这个问题很奥。", "p": "Zhè gè wèntí hěn ào。", "v": "Câu hỏi này rất phức tạp."}
+{"i": 32668, "pos": "adj", "topic": "kt", "t": "他很富。", "s": "他很富。", "p": "Tā hěn fù。", "v": "Anh ấy rất giàu."}
+{"i": 58539, "pos": "adv", "topic": "hd", "t": "他橫穿了馬路。", "s": "他横穿了马路。", "p": "Tā héng chuān le mǎ lù。", "v": "Anh ấy đi ngang qua đường."}
+{"i": 58540, "pos": "adj", "topic": "khac", "t": "他表現得很橫。", "s": "他表现得很横。", "p": "Tā biǎoxiàn de hěn hèng.", "v": "Anh ta thể hiện rất hung dữ và vô lý."}
+{"i": 2077, "pos": "v", "topic": "khac", "t": "謝謝，不了。", "s": "谢谢，不了。", "p": "Xièxiè, bùle.", "v": "Cảm ơn, không ạ (từ chối lịch sự)."}
+{"i": 2078, "pos": "v", "topic": "khac", "t": "這個問題不了。", "s": "这个问题不了。", "p": "Zhège wèntí bùliǎo.", "v": "Vấn đề này không thể giải quyết được."}
+{"i": 9705, "pos": "v", "topic": "ct", "t": "這家公司傳輸大量資訊。", "s": "这家公司传输大量资讯。", "p": "Zhè jiā gōngsī chuánshū dàliàng xīnzhī.", "v": "Công ty này truyền tải lượng lớn thông tin."}
+{"i": 10666, "pos": "n", "topic": "yh", "t": "這顆鑽石是1克拉。", "s": "这颗钻石是1克拉。", "p": "Zhè kē zuànshí shì yī kèlā.", "v": "Hạt钻石 này nặng 1 carat."}
+{"i": 11615, "pos": "adj", "topic": "khac", "t": "這裡有公共洗手間。", "s": "这里有公共洗手间。", "p": "Zhèlǐ yǒu gōnggòng xǐshǒujiān.", "v": "Ở đây có phòng vệ sinh công cộng."}
+{"i": 15333, "pos": "n", "topic": "cn", "t": "這個計劃需要很大的動力。", "s": "这个计划需要很大的动力。", "p": "Zhège jìhuà xūyào hěndà de dònglì。", "v": "Kế hoạch này cần rất nhiều động lực."}
+{"i": 16594, "pos": "n", "topic": "dl", "t": "這個半島是著名的旅遊地。", "s": "这个半岛是著名的旅游地。", "p": "Zhège bàndǎo shì míngzhù de lǚyóudì。", "v": "Bán đảo này là một địa điểm du lịch nổi tiếng."}
+{"i": 47115, "pos": "v", "topic": "hd", "t": "他努力控制自己的情緒。", "s": "他努力控制自己的情绪。", "p": "Tā nǔlì kòngzhì zìjǐ de qíngxù。", "v": "Anh ấy cố gắng kiểm soát cảm xúc của mình."}
+{"i": 105582, "pos": "n", "topic": "tg", "t": "現在的通訊方式非常方便。", "s": "现在的通讯方式非常方便。", "p": "Xiànzài de tōngxùn fāngshì fēicháng fāngbiàn。", "v": "Cách thức giao tiếp hiện nay rất thuận tiện."}
+{"i": 11957, "pos": "n", "topic": "ct", "t": "這個國家是共和國。", "s": "这个国家是共和国。", "p": "Zhège guójiā shì gònghéguó。", "v": "Quốc gia này là một nước cộng hòa."}
+{"i": 6332, "pos": "n", "topic": "khac", "t": "他的名字叫令狐。", "s": "他的名字叫令狐。", "p": "Tā de míngzi jiào Línghú。", "v": "Tên anh ấy là Lệnh Hưu."}
+{"i": 6333, "pos": "num", "topic": "hd", "t": "我買了一令紙。", "s": "我买了一令纸。", "p": "Wǒ mǎi le yī lǐng zhǐ。", "v": "Tôi mua một ram giấy."}
+{"i": 6334, "pos": "v", "topic": "cv", "t": "他下令禁止出口。", "s": "他下令禁止出口。", "p": "Tā lìng xià jìn zhǐ chū kǒu。", "v": "Ông ấy ra lệnh cấm xuất khẩu."}
+{"i": 44690, "pos": "v", "topic": "hd", "t": "他把球投進籃框。", "s": "他把球投进篮框。", "p": "Tā bǎ qiú tóu jìn lán kuàng。", "v": "Ông ấy ném bóng vào rổ."}
+{"i": 116057, "pos": "n", "topic": "tg", "t": "這座山的頂端很美。", "s": "这座山的顶端很美。", "p": "Zhè zuò shān de dǐng duān hěn měi。", "v": "Đỉnh núi này rất đẹp."}
+{"i": 14882, "pos": "n", "topic": "cv", "t": "他做了一個偉大的功勞。", "s": "他做了一个伟大的功劳。", "p": "Tā zuò le yī gè wěi dà de gōng láo。", "v": "Ông ấy đã làm ra một công lao vĩ đại."}
+{"i": 94229, "pos": "adj", "topic": "mota", "t": "這件衣服是藍色的。", "s": "这件衣服是蓝色的。", "p": "Zhè jiàn yī fú shì lán sè de。", "v": "Chiếc áo này màu xanh."}
+{"i": 97931, "pos": "v", "topic": "hd", "t": "我每天早上都會在公園觀鳥。", "s": "我每天早上都会在公园观鸟。", "p": "Wǒ Měi tiān zǎo shàng dōu huì zài gōngyuán guān niǎo.", "v": "Mỗi buổi sáng tôi đều đi công viên quan sát chim."}
+{"i": 97932, "pos": "n", "topic": "nha", "t": "那座觀是古代皇宮的入口。", "s": "那座观是古代皇宫的入口。", "p": "Nà zuò guàn shì gǔdài huánggōng de rùkǒu.", "v": "Đài quan sát đó là lối vào của cung điện cổ đại."}
+{"i": 119990, "pos": "adj", "topic": "cx", "t": "他魯莽地衝進了房間。", "s": "他鲁莽地冲进了房间。", "p": "Tā Lǔmǎng de chōng jìn le fángjiān.", "v": "Anh ta thô lỗ lao vào phòng."}
+{"i": 67375, "pos": "v", "topic": "hd", "t": "濟濟的人群中有一個熟人。", "s": "济济的人群中有一个熟人。", "p": "Jǐjǐ de rénqún zhōng yǒu yīgè shúrén.", "v": "Trong đám đông người chen chúc có một người quen."}
+{"i": 67376, "pos": "adj", "topic": "mota", "t": "這項措施對解決問題很有濟。", "s": "这项措施对解决问题很有济。", "p": "Zhè xiàng cuòshī duì jiějué wèntí hěn yǒu jì.", "v": "Mệnh lệnh này rất hữu ích trong việc giải quyết vấn đề."}
+{"i": 119735, "pos": "n", "topic": "khac", "t": "這是一隻鬼。", "s": "这是一只鬼。", "p": "Zhè shì yī zhǐ Guǐ。", "v": "Đó là một con ma."}
+{"i": 120621, "pos": "n", "topic": "khac", "t": "這是一隻鶥。", "s": "这是一只鹛。", "p": "Zhè shì yī zhī Méi。", "v": "Đó là một con khướu."}
+{"i": 32183, "pos": "n", "topic": "nha", "t": "這是臥室。", "s": "这是卧室。", "p": "Zhè shì wòshì。", "v": "Đó là phòng ngủ."}
+{"i": 32428, "pos": "v", "topic": "khac", "t": "他容不下這件事。", "s": "他容不下这件事。", "p": "Tā róng bù xià zhè jiàn shì。", "v": "Anh ấy không thể chấp nhận được chuyện này."}
+{"i": 57575, "pos": "adj", "topic": "khac", "t": "這是一個極好的主意。", "s": "这是一个极好的主意。", "p": "Zhè shì yīgè jí hǎo de zhǔi。", "v": "Đó là một ý tưởng tuyệt vời."}
+{"i": 82290, "pos": "n", "topic": "an", "t": "她正在吃一碗粉。", "s": "她正在吃一碗粉。", "p": "Tā zhèngzài chī yī wǎn fěn。", "v": "Cô ấy đang ăn một bát mì."}
+{"i": 105685, "pos": "v", "topic": "cv", "t": "我們正在造一個新產品。", "s": "我们正在造一个新产品。", "p": "Wǒmen zhèngzài zào yígè xīn chǎnpǐn。", "v": "Chúng tôi đang sản xuất một sản phẩm mới."}
+{"i": 112658, "pos": "adj", "topic": "tt", "t": "今天陰天，不太適合外出。", "s": "今天阴天，不太适合外出。", "p": "Jīntiān yīn tiān, bù tài shì hé chūchū。", "v": "Hôm nay trời nhiều mây, không thích hợp để ra ngoài."}
+{"i": 39750, "pos": "v", "topic": "hd", "t": "他復習了所有的課程。", "s": "他复习了所有的课程。", "p": "Tā fù xí le suǒyǒu de kèchéng。", "v": "Anh ấy đã ôn lại tất cả các môn học."}
+{"i": 61541, "pos": "v", "topic": "cv", "t": "他求一份工作。", "s": "他求一份工作。", "p": "Tā qiú yìfèn gōngzuò。", "v": "Anh ấy tìm kiếm một công việc."}
+{"i": 69148, "pos": "v", "topic": "vh", "t": "這張照片很美。", "s": "这张照片很美。", "p": "Zhè zhāng zhào piàn hěn měi。", "v": "Chiếc ảnh này rất đẹp."}
+{"i": 94314, "pos": "v", "topic": "cv", "t": "他把錢藏起來。", "s": "他把钱藏起来。", "p": "Tā bǎ qián cáng qǐlái。", "v": "Ông ấy cất tiền đi."}
+{"i": 94315, "pos": "n", "topic": "dv", "t": "這本書藏在圖書館。", "s": "这本书藏在图书馆。", "p": "Zhè běn shū zàng zài túshūguǎn。", "v": "Cuốn sách này được lưu trữ trong thư viện."}
+{"i": 100215, "pos": "v", "topic": "than", "t": "他護衛著病人。", "s": "他护卫著病人。", "p": "Tā hù wèi zhe bìrén。", "v": "Ông ấy bảo vệ bệnh nhân."}
+{"i": 100051, "pos": "v", "topic": "hd", "t": "他識別了這件事情。", "s": "他识別了这件事情。", "p": "Tā shíbié le zhè jiàn shìqing。", "v": "Ông ấy đã nhận biết sự việc này."}
+{"i": 121973, "pos": "n", "topic": "cv", "t": "他是共產黨的一員。", "s": "他是共产党的一员。", "p": "Tā shì gòngchǎn dǎng de yī yuán。", "v": "Ông ấy là một thành viên của Đảng Cộng sản."}
+{"i": 38253, "pos": "v", "topic": "nha", "t": "我們在建新房。", "s": "我们在建新房。", "p": "Wǒmen zài jiàn xīn fáng。", "v": "Chúng tôi đang xây dựng ngôi nhà mới."}
+{"i": 40823, "pos": "adj", "topic": "hd", "t": "他急著去工作。", "s": "他急著去工作。", "p": "Tā jí zhe qù gōngzuò。", "v": "Anh ấy vội vàng đi làm."}
+{"i": 63408, "pos": "n", "topic": "dl", "t": "我去洛陽玩。", "s": "我去洛阳玩。", "p": "Wǒ qù Luòyáng wán。", "v": "Tôi đi du lịch thành phố Luòyáng."}
+{"i": 92510, "pos": "n", "topic": "yh", "t": "這種菌有毒。", "s": "这种菌有毒。", "p": "Zhè zhǒng jūn yǒu dú。", "v": "Loại nấm này có độc."}
+{"i": 92511, "pos": "n", "topic": "dv", "t": "這種菌是藥用菌。", "s": "这种菌是药用菌。", "p": "Zhè zhǒng jùn shì yàoyòng jùn。", "v": "Loại nấm này là nấm thuốc."}
+{"i": 22253, "pos": "v", "topic": "cx", "t": "我喜這件禮物。", "s": "我喜这件礼物。", "p": "Wǒ xǐ zhè jiàn lǐwù。", "v": "Tôi thích món quà này."}
+{"i": 108656, "pos": "adj", "topic": "dl", "t": "我們在野外露營。", "s": "我们在野外露营。", "p": "Wǒmen zài yěwài lùyíng。", "v": "Chúng tôi cắm trại ở ngoài đồng cỏ."}
+{"i": 69972, "pos": "v", "topic": "cv", "t": "他正在爭取這個工作。", "s": "他正在争取这个工作。", "p": "Tā zhèngzài zhēngqǔ zhège gōngzuò。", "v": "Anh ấy đang cố gắng để giành lấy công việc này."}
+{"i": 70791, "pos": "n", "topic": "kh", "t": "他提交了一份狀告公司的訴狀。", "s": "他提交了一份状告公司的诉状。", "p": "Tā tijiao le yīfèn zhuànggào gōngsī de sùzhuàng。", "v": "Anh ấy đã nộp một đơn kiện công ty."}
+{"i": 80287, "pos": "v", "topic": "hd", "t": "他每天積蓄一些錢。", "s": "他每天积蓄一些钱。", "p": "Tā měitiān jīxù yīxiē qián。", "v": "Anh ấy tích lũy một ít tiền mỗi ngày."}
+{"i": 114998, "pos": "v", "topic": "tg", "t": "他露出了微笑。", "s": "他露出了微笑。", "p": "Tā lùchū le wēixiào。", "v": "Anh ấy mỉm cười."}
+{"i": 114999, "pos": "n", "topic": "an", "t": "我們在露台上喝咖啡。", "s": "我们在露台上喝咖啡。", "p": "Wǒmen zài lùtái shàng hē kāfēi。", "v": "Chúng tôi uống cà phê trên ban công."}
+{"i": 5968, "pos": "adj", "topic": "than", "t": "他非常仁。", "s": "他非常仁。", "p": "Tā fēicháng rén.", "v": "Người đó rất nhân hậu."}
+{"i": 85431, "pos": "v", "topic": "dv", "t": "她在家織毛衣。", "s": "她在家里织毛衣。", "p": "Tā zài jiālǐ zhī máoyī.", "v": "Cô ấy ở nhà đang dệt áo len."}
+{"i": 93383, "pos": "v", "topic": "khac", "t": "他被蒙住了眼睛。", "s": "他被蒙住了眼睛。", "p": "Tā bèi méng zhù le yǎnjīng.", "v": "Mắt anh ấy bị bịt kín lại."}
+{"i": 93384, "pos": "v", "topic": "khac", "t": "他蒙受了很大的损失。", "s": "他蒙受了很大的损失。", "p": "Tā méngshòu le hěndà de sīshī.", "v": "Anh ấy đã chịu một tổn thất lớn."}
+{"i": 96737, "pos": "v", "topic": "hd", "t": "他補了一個洞。", "s": "他补了一个洞。", "p": "Tā bǔ le yīgè dòng.", "v": "Anh ấy đã vá một lỗ."}
+{"i": 8266, "pos": "n", "topic": "hd", "t": "我收到了很多信息。", "s": "我收到了很多信息。", "p": "Wǒ shōushòu le hěnduō xìnxī.", "v": "Tôi đã nhận được rất nhiều thông tin."}
+{"i": 15494, "pos": "n", "topic": "cv", "t": "他每天都在努力勞動。", "s": "他每天都在努力劳动。", "p": "Tā měitiān dōu zài nǔlì láodòng.", "v": "Anh ấy luôn cố gắng làm việc mỗi ngày."}
+{"i": 25434, "pos": "n", "topic": "yh", "t": "他的基因和我的不同。", "s": "他的基因和我的不同。", "p": "Tā de jīyīn hé wǒ de bùtóng.", "v": "Gen của anh ấy khác với gen của tôi."}
+{"i": 46054, "pos": "n", "topic": "kt", "t": "這個指數顯示了市場的狀況。", "s": "这个指数显示了市场的状况。", "p": "Zhège zhǐshù xiǎnshì le shìchǎng de zhuàngkuàng.", "v": "Chỉ số này thể hiện tình hình thị trường."}
+{"i": 50261, "pos": "n", "topic": "cn", "t": "這是一個數字化的時代。", "s": "这是一个数字化的时代。", "p": "Zhè shì yīgè shùzì huà de shídài.", "v": "Đây là thời đại của số hóa."}
+{"i": 50415, "pos": "n", "topic": "vh", "t": "這篇文章使用了很多文字。", "s": "这篇文章使用了很多文字。", "p": "Zhè piān wénzhāng shǐyòng le hěnduō wénzì.", "v": "Cụm từ này sử dụng rất nhiều chữ viết."}
+{"i": 54879, "pos": "n", "topic": "khac", "t": "朱雀是美麗的鳥。", "s": "朱雀是美丽的鸟。", "p": "Zhūquè shì měilì de niǎo.", "v": "Chim sẻ hồng là một loài chim đẹp."}
+{"i": 83889, "pos": "n", "topic": "khac", "t": "這座建築的結構很穩固。", "s": "这座建筑的结构很稳固。", "p": "Zhèzuò jiànzhù de jiégòu hěn wěngù.", "v": "Cấu trúc của tòa nhà này rất vững chắc."}
+{"i": 93325, "pos": "n", "topic": "khac", "t": "他拿著葫蘆在街上走。", "s": "他拿着葫芦在街上走。", "p": "Tā názhe húlu zài jiēshàng zǒu.", "v": "Anh ta đang đi trên đường phố với một quả bầu trong tay."}
+{"i": 96040, "pos": "n", "topic": "khac", "t": "他的行動很謹慎。", "s": "他的行动很谨慎。", "p": "Tā de xíngdòng hěn jǐnshèn.", "v": "Hành động của anh ta rất cẩn thận."}
+{"i": 103653, "pos": "adj", "topic": "khac", "t": "這本書是軍事方面的書。", "s": "这本书是军事方面的书。", "p": "Zhèběn shū shì jūnshì fāngmiàn de shū.", "v": "Cuốn sách này thuộc về lĩnh vực quân sự."}
+{"i": 107172, "pos": "n", "topic": "khac", "t": "這張桌子的邊兒很光滑。", "s": "这张桌子的边儿很光滑。", "p": "Zhè zhāng zhuōzi de biānr hěn guānghuá.", "v": "Đôi bên của chiếc bàn này rất nhẵn mịn."}
+{"i": 110675, "pos": "n", "topic": "dv", "t": "這隻鳥有長尾。", "s": "这只鸟有长尾。", "p": "Zhè zhī niǎo yǒu Chángwěi.", "v": "Con chim này có đuôi dài."}
+{"i": 15299, "pos": "v", "topic": "kh", "t": "他勒緊了馬。", "s": "他勒紧了马。", "p": "Tā Lè jǐn liǎo mǎ.", "v": "Anh ta buộc chặt con ngựa."}
+{"i": 15300, "pos": "v", "topic": "kh", "t": "他勒緊了繩子。", "s": "他勒紧了绳子。", "p": "Tā Lēi jǐn liǎo shéngzi.", "v": "Anh ta buộc chặt dây thừng."}
+{"i": 42284, "pos": "n", "topic": "mota", "t": "她有漂亮的態。", "s": "她有漂亮的态。", "p": "Tā yǒu piàoliàng de tài.", "v": "Cô ấy có vẻ đẹp."}
+{"i": 51574, "pos": "n", "topic": "dl", "t": "我們在看旗。", "s": "我们在看旗。", "p": "Wǒmen zài kàn qí.", "v": "Chúng tôi đang xem cờ."}
+{"i": 63704, "pos": "n", "topic": "kh", "t": "他被派去工作。", "s": "他被派去工作。", "p": "Tā bèi pā qù gōngzuò.", "v": "Anh ta được phái đi làm việc."}
+{"i": 63705, "pos": "n", "topic": "tg", "t": "他是我們這個派的成員。", "s": "他是我们这个派的成员。", "p": "Tā shì wǒmen zhège pài de chéngyuán。", "v": "Anh ấy là thành viên của nhóm chúng tôi."}
+{"i": 4395, "pos": "n", "topic": "ls", "t": "乾卦代表天。", "s": "乾卦代表天。", "p": "Qián guà dài biǎo tiān。", "v": "Quẻ 乾 (Qián) đại diện cho trời."}
+{"i": 23710, "pos": "n", "topic": "hd", "t": "我們因爲下雨而取消了旅行。", "s": "我们因为下雨而取消了旅行。", "p": "Wǒmen yīnwèi xiàyǔ ér qǔxiāo le lǚxíng。", "v": "Chúng tôi đã hủy bỏ chuyến đi vì trời mưa."}
+{"i": 64430, "pos": "v", "topic": "hd", "t": "他消磨了整個下午。", "s": "他消磨了整个下午。", "p": "Tā xiāo mó le zhěnggè xiàwǔ。", "v": "Anh ta đã tiêu phí cả buổi chiều."}
+{"i": 87631, "pos": "v", "topic": "nghe", "t": "我聞到一股香味。", "s": "我闻到一股香味。", "p": "Wǒ wén dào yī gǔ xiāngwèi。", "v": "Tôi ngửi thấy một mùi thơm."}
+{"i": 117606, "pos": "n", "topic": "so", "t": "餘額不足。", "s": "余额不足。", "p": "Yú é bùzú。", "v": "Số dư không đủ."}
+{"i": 57833, "pos": "n", "topic": "kh", "t": "士兵拿著槍。", "s": "士兵拿着枪。", "p": "Bīngdòng ná zhe qiāng。", "v": "Tên lính cầm súng."}
+{"i": 59150, "pos": "intj", "topic": "khac", "t": "歐，你怎麽這麽說？", "s": "欧，你怎麽这麽说？", "p": "Ōu, nǐ zěn me zhè me shuō？", "v": "Ô, sao cậu lại nói như vậy?"}
+{"i": 88513, "pos": "pron", "topic": "khac", "t": "他說胡說。", "s": "他说胡说。", "p": "Tā shuō hú shuō。", "v": "Cậu nói linh tinh."}
+{"i": 104627, "pos": "n", "topic": "tg", "t": "農曆正月。", "s": "农历正月。", "p": "Nóng lì zhēng yuè。", "v": "Tháng Giêng theo lịch âm."}
+{"i": 20759, "pos": "n", "topic": "an", "t": "這道菜味道很好。", "s": "这道菜味道很好。", "p": "Zhè dào cài wèi dào hěn hǎo。", "v": "Món này ngon lắm."}
+{"i": 22133, "pos": "adj", "topic": "cx", "t": "他是个善心的人。", "s": "他是个善心的人。", "p": "Tā shì gè shàn xīn de rén。", "v": "Ông ấy là một người có lòng tốt."}
+{"i": 44528, "pos": "n", "topic": "cv", "t": "他正在学习新技能。", "s": "他正在学习新技能。", "p": "Tā zhèngzài xuéxí xīn jìqǔ。", "v": "Ông ấy đang học kỹ năng mới."}
+{"i": 63583, "pos": "n", "topic": "dl", "t": "非洲是世界最大的洲。", "s": "非洲是世界最大的洲。", "p": "Fēizhōu shì shìjiè zuì dà de zhōu。", "v": "Châu Phi là lục địa lớn nhất trên thế giới."}
+{"i": 100659, "pos": "n", "topic": "dv", "t": "动物园里有许多大象。", "s": "动物园里有许多大象。", "p": "Dōngwùyuán lǐ yǒu xǔduō dàxiàng。", "v": "Trong vườn thú có nhiều voi."}
+{"i": 7885, "pos": "adj", "topic": "hd", "t": "这个方法很方便。", "s": "这个方法很方便。", "p": "Zhège fāngfǎ fēi biàn。", "v": "Phương pháp này rất tiện lợi."}
+{"i": 7886, "pos": "adj", "topic": "mua", "t": "這件衣服很便宜。", "s": "这件衣服很便宜。", "p": "Zhè Jiàn Yīfú Hěn Piányí.", "v": "Chiếc áo này rất rẻ."}
+{"i": 39657, "pos": "prep", "topic": "cv", "t": "他從事教育工作。", "s": "他从事教育工作。", "p": "Tā Cóng Shì Jiàoyù Gōngzuò.", "v": "Anh ấy làm công việc giáo dục."}
+{"i": 78437, "pos": "n", "topic": "hd", "t": "這是一箱貨碼。", "s": "这是一箱货码。", "p": "Zhè Shì Yī Xiāng Huò Mǎ.", "v": "Đây là một thùng hàng."}
+{"i": 17979, "pos": "n", "topic": "nguoi", "t": "他是我的好友。", "s": "他是我的好友。", "p": "Tā Shì Wǒ De Hǎo Yǒu.", "v": "Anh ấy là bạn thân của tôi."}
+{"i": 38425, "pos": "v", "topic": "hd", "t": "他引導我走。", "s": "他引导我走。", "p": "Tā Yǐndǎo Wǒ Zǒu.", "v": "Anh ấy dẫn tôi đi."}
+{"i": 49642, "pos": "n", "topic": "tg", "t": "這是故鄉。", "s": "这是故乡。", "p": "Zhè Shì Gùxiāng.", "v": "Đây là quê hương."}
+{"i": 60695, "pos": "n", "topic": "nguoi", "t": "她是李氏家族的成员。", "s": "她是李氏家族的成员。", "p": "Tā shì Lǐshì jiāzú de chéngyuán.", "v": "Cô ấy là thành viên của gia đình họ Lǐ."}
+{"i": 60696, "pos": "n", "topic": "ls", "t": "月氏是古代中亞的一個遊牧民族。", "s": "月氏是古代中亚的一个游牧民族。", "p": "Yuèzhī shì gǔdài Zhōngyà de yígè yóumù mínzú.", "v": "Yuèzhī là một dân tộc du mục ở Trung Á cổ đại."}
+{"i": 96879, "pos": "adv", "topic": "khac", "t": "他藏在裡面。", "s": "他藏在里面。", "p": "Tā cáng zài lǐmiàn.", "v": "Ông ta giấu bên trong."}
+{"i": 29191, "pos": "n", "topic": "cv", "t": "他戴著安全套。", "s": "他戴着安全套。", "p": "Tā dài zhe ānquán tào.", "v": "Ông ấy đeo bao cao su."}
+{"i": 30063, "pos": "v", "topic": "khac", "t": "他委婉地拒絕了邀請。", "s": "他委婉地拒绝了邀请。", "p": "Tā wēiwǎn de jùjuéle yāoqǐng.", "v": "Ông ấy từ chối lịch sự lời mời."}
+{"i": 30064, "pos": "v", "topic": "cv", "t": "他把工作委給了同事。", "s": "他把工作委给了同事。", "p": "Tā bǎ gōngzuò wěi gěi le tóngshì。", "v": "Anh ấy đã ủy thác công việc cho đồng nghiệp."}
+{"i": 113896, "pos": "adj", "topic": "khac", "t": "這本書內容雜亂無章。", "s": "这本书内容杂乱无章。", "p": "Zhè běn shū nèiróng záluàn wú zhāng。", "v": "Cuốn sách này nội dung hỗn loạn, không có trật tự."}
+{"i": 20586, "pos": "v", "topic": "hd", "t": "他告她他要離開。", "s": "他告诉她他要离开。", "p": "Tā gào tā tā yào líkāi。", "v": "Anh ấy thông báo với cô ấy rằng anh ấy sẽ rời đi."}
+{"i": 48045, "pos": "v", "topic": "tg", "t": "他用手摩挲著照片。", "s": "他用手摩挲著照片。", "p": "Tā yòng shǒu mósuō zhe zhàopiàn。", "v": "Anh ấy dùng tay cọ xát trên bức ảnh."}
+{"i": 110254, "pos": "n", "topic": "vh", "t": "她每天都照鏡子。", "s": "她每天都照镜子。", "p": "Tā měitiān dōu zhào jìngzi。", "v": "Cô ấy mỗi ngày đều soi gương."}
+{"i": 2434, "pos": "adv", "topic": "khac", "t": "不怕困難，勇往直前。", "s": "不怕困难，勇往直前。", "p": "Bùpà kùnnán, yǒngwǎng zhíqián。", "v": "Không sợ khó khăn, dũng cảm tiến lên phía trước."}
+{"i": 5711, "pos": "n", "topic": "tg2", "t": "人心所向。", "s": "人心所向。", "p": "Rénxīn suǒ xiàng。", "v": "Đi theo ý nguyện của mọi người."}
+{"i": 14845, "pos": "n", "topic": "kh", "t": "他正在學習力學。", "s": "他正在学习力学。", "p": "Tā zhèngzài xuéxí lìxué。", "v": "Anh ấy đang học cơ học."}
+{"i": 16302, "pos": "num", "topic": "so", "t": "十二點。", "s": "十二点。", "p": "Shí'èr diǎn。", "v": "Điểm 12 giờ."}
+{"i": 16765, "pos": "n", "topic": "np", "t": "他加入了這個協會。", "s": "他加入了这个协会。", "p": "Tā jiārùle zhège xiéhuì。", "v": "Anh ấy đã tham gia vào hội này."}
+{"i": 19492, "pos": "v", "topic": "dv", "t": "合成物。", "s": "合成物。", "p": "Héchéng wù。", "v": "Hợp chất tổng hợp."}
+{"i": 20164, "pos": "n", "topic": "tg2", "t": "他是君子。", "s": "他是君子。", "p": "Tā shì jūnzǐ。", "v": "Anh ấy là người quân tử."}
+{"i": 25550, "pos": "n", "topic": "kt", "t": "他最近投資了一個基金。", "s": "他最近投资了一个基金。", "p": "Tā Zuìjìn Tóuzīle Yīgè Jījīn。", "v": "Anh ấy vừa đầu tư vào một quỹ."}
+{"i": 31956, "pos": "n", "topic": "kh", "t": "這一定理是數學家發現的。", "s": "这一定理是数学家发现的。", "p": "Zhè Yī Dìnglǐ Shì Shùxuéjiā Fāxiàn De。", "v": "Định lý này được các nhà toán học phát hiện."}
+{"i": 33816, "pos": "n", "topic": "gt", "t": "導彈擊中了目標。", "s": "导弹击中了目标。", "p": "Dǎodàn Jīzhòngle Mùbiāo。", "v": "Tên lửa đã trúng mục tiêu."}
+{"i": 51489, "pos": "n", "topic": "dl", "t": "他們計劃去國外旅遊。", "s": "他们计划去国外旅游。", "p": "Tāmen Jihua Qù Guówài Lǚyóu。", "v": "Họ dự định đi du lịch nước ngoài."}
+{"i": 52293, "pos": "n", "topic": "tg2", "t": "星雲象徵著無限的可能。", "s": "星云象征着无限的可能。", "p": "Xīngyún Xiàngzhēng Zhe Wúxiàn De Kěnéng。", "v": "Tinh vân tượng trưng cho vô hạn khả năng."}
+{"i": 60406, "pos": "n", "topic": "yh", "t": "這種毒素對身體有害。", "s": "这种毒素对身体有害。", "p": "Zhè Zhǒng Dúsù Duì Shēntǐ Yǒu Hài。", "v": "Loại độc tố này có hại cho sức khỏe."}
+{"i": 68509, "pos": "adj", "topic": "nguoi", "t": "這是一個無人的公園。", "s": "这是一个无人的公园。", "p": "Zhè shì yīgè wúrén de gōngyuán。", "v": "Đây là một công viên không người."}
+{"i": 73521, "pos": "n", "topic": "nguoi", "t": "他是男的。", "s": "他是男的。", "p": "Tā shì nán de。", "v": "Anh ta là nam giới."}
+{"i": 59060, "pos": "n", "topic": "dv", "t": "這款車很便宜。", "s": "这款车很便宜。", "p": "Zhè kuǎn chē hěn piányi。", "v": "Dòng xe này rất rẻ."}
+{"i": 61418, "pos": "adv", "topic": "tg", "t": "他永遠不會離開。", "s": "他永远不会离开。", "p": "Tā yǒngyuǎn bù huì líkāi。", "v": "Anh ta sẽ mãi mãi không rời đi."}
+{"i": 76022, "pos": "adv", "topic": "hd", "t": "他盡力幫助我。", "s": "他尽力帮助我。", "p": "Tā jìn lì bāngzhù wǒ。", "v": "Anh ấy đã cố gắng hết sức để giúp tôi."}
+{"i": 90993, "pos": "adj", "topic": "mota", "t": "這是一份良作業。", "s": "这是一份良作业。", "p": "Zhè shì yī fèn Liáng zuòyè。", "v": "Đây là một bài tập tốt."}
+{"i": 3816, "pos": "n", "topic": "yh", "t": "這顆丹是治感冒的。", "s": "这颗丹是治感冒的。", "p": "Zhè kē Dān shì zhì gǎn mào de。", "v": "Viên thuốc này chữa cảm lạnh."}
+{"i": 92783, "pos": "n", "topic": "dv", "t": "這是一種野草，稱為萊。", "s": "这是一种野草，称为莱。", "p": "Zhè shì yī zhǒng yě cǎo, chēng wéi Lái。", "v": "Đây là một loại cỏ dại, gọi là cỏ chenopodium."}
+{"i": 100840, "pos": "n", "topic": "kh", "t": "古代貝是用來交易的。", "s": "古代贝是用来交易的。", "p": "Gǔdài Bèi shì yòng lái jiāoyì de。", "v": "Trong thời cổ đại, ốc sò được sử dụng để giao dịch."}
+{"i": 4323, "pos": "n", "topic": "yh", "t": "媽媽在給寶寶喂乳。", "s": "妈妈在给宝宝喂乳。", "p": "Māma zài gěi Bǎobao wèi Rǔ。", "v": "Mẹ đang cho bé bú sữa."}
+{"i": 15463, "pos": "v", "topic": "cv", "t": "我們的隊伍在比賽中勝出。", "s": "我们的队伍在比赛中胜出。", "p": "Wǒmen de duìwǔ zài bǐsài zhōng Shèng chū。", "v": "Đội của chúng tôi đã thắng trong trận đấu."}
+{"i": 37772, "pos": "n", "topic": "nha", "t": "我們在庫房裡找到了舊書。", "s": "我们在库房里找到了旧书。", "p": "Wǒmen zài Kùfáng lǐ zhǎodào le jiùshū。", "v": "Chúng tôi đã tìm thấy những cuốn sách cũ trong kho."}
+{"i": 75659, "pos": "n", "topic": "tg2", "t": "他是皇室的成員。", "s": "他是皇室的成员。", "p": "Tā shì Huángshì de chéngyuán。", "v": "Anh ấy là thành viên của hoàng gia."}
+{"i": 76673, "pos": "n", "topic": "than", "t": "她的眉很美。", "s": "她的眉很美。", "p": "Tā de méi hěn měi。", "v": "Lông mày của cô ấy rất đẹp."}
+{"i": 81058, "pos": "n", "topic": "cv", "t": "他端來了一杯茶。", "s": "他端来了一杯茶。", "p": "Tā duān lái le yì bēi chá。", "v": "Anh ta đã mang đến một tách trà."}
+{"i": 81132, "pos": "n", "topic": "dv", "t": "竹子是很好的建築材料。", "s": "竹子是很好的建筑材料。", "p": "Zhúzǐ shì hěn hǎo de jiànzhù cái liào。", "v": "Tre là vật liệu xây dựng rất tốt."}
+{"i": 96960, "pos": "v", "topic": "cv", "t": "我們正在製造新的產品。", "s": "我们正在制造新的产品。", "p": "Wǒmen zhèngzài zhìzhào xīn de chǎnpǐn。", "v": "Chúng tôi đang sản xuất sản phẩm mới."}
+{"i": 15553, "pos": "n", "topic": "tg", "t": "這股勢力很強大。", "s": "这股势力很强。", "p": "Zhè gǔ shìlì hěn qiáng dà。", "v": "Đội ngũ này rất mạnh mẽ."}
+{"i": 9489, "pos": "v", "topic": "cv", "t": "我們應該備足資金。", "s": "我们应该备足资金。", "p": "Wǒmen yīnggāi bèi zú zījīn。", "v": "Chúng ta nên chuẩn bị đầy đủ vốn."}
+{"i": 45651, "pos": "v", "topic": "cv", "t": "公司招了一批新員工。", "s": "公司招了一批新员工。", "p": "Gōngsī zhāo le yībāi xīn yuángōng。", "v": "Công ty đã tuyển dụng một nhóm nhân viên mới."}
+{"i": 80167, "pos": "v", "topic": "mota", "t": "這件衣服很稱身。", "s": "这件衣服很称身。", "p": "Zhè jiàn yīfú hěn chēngshēn。", "v": "Chiếc áo này rất vừa người."}
+{"i": 80168, "pos": "v", "topic": "cv", "t": "他稱自己為工程師。", "s": "他称自己为工程师。", "p": "Tā Chēng Zìjǐ Wèi Gōngchéngshī。", "v": "Anh ấy tự giới thiệu mình là một kỹ sư."}
+{"i": 118758, "pos": "v", "topic": "than", "t": "他驚呆了。", "s": "他惊呆了。", "p": "Tā Jīng Dāi Le。", "v": "Anh ta bị sốc và ngây người."}
+{"i": 35301, "pos": "n", "topic": "dv", "t": "這座山的岩石很堅硬。", "s": "这座山的岩石很坚硬。", "p": "Zhèzuò Shān De Yánshí Hěn Jiānyìng。", "v": "Đá vách núi này rất cứng."}
+{"i": 43356, "pos": "n", "topic": "vh", "t": "這是一齣好戲。", "s": "这是一出好戏。", "p": "Zhè Shì Yīchū Hǎo Xì。", "v": "Đây là một vở kịch hay."}
+{"i": 88308, "pos": "v", "topic": "cv", "t": "他們育有三個孩子。", "s": "他们育有三个孩子。", "p": "Tāmen Yù Yǒu Sān Gè Háizǐ。", "v": "Họ có ba đứa con."}
+{"i": 94859, "pos": "adj", "topic": "khac", "t": "這是一個虛擬的世界。", "s": "这是一个虚拟的世界。", "p": "Zhè Shì Yīgè Xūnǐ De Shìjiè。", "v": "Đây là một thế giới ảo."}
+{"i": 5508, "pos": "n", "topic": "ct", "t": "北京是中华人民共和国的首都。", "s": "北京是中华人民共和国的首都。", "p": "Běijīng shì Zhōnghuá Rénmín Gònghéguó de shǒudū.", "v": "Beijing là thủ đô của Cộng hòa Nhân dân Trung Hoa."}
+{"i": 58190, "pos": "n", "topic": "mota", "t": "他的行为像模像样。", "s": "他的行为像模像样。", "p": "Tā de xíngwéi xiàngmó xiàngyàng.", "v": "Hành vi của anh ta rất đúng mực."}
+{"i": 58191, "pos": "n", "topic": "dv", "t": "我有一套模具。", "s": "我有一套模具。", "p": "Wǒ yǒu yītào mójù.", "v": "Tôi có một bộ khuôn."}
+{"i": 74716, "pos": "v", "topic": "tg2", "t": "这本书登上了畅销书排行榜。", "s": "这本书登上了畅销书排行榜。", "p": "Zhè běn shū dēngshàngle shāochéngshū pángbǎn.", "v": "Cuốn sách này đã xuất hiện trong bảng xếp hạng sách bán chạy."}
+{"i": 90540, "pos": "v", "topic": "hd", "t": "他舉起手來。", "s": "他举起来手。", "p": "Tā Jǔqǐ shǒu lái.", "v": "Anh ấy giơ tay lên."}
+{"i": 90752, "pos": "v", "topic": "vh", "t": "她在台上跳舞。", "s": "她在台上跳舞。", "p": "Tā zài tái shàng tiào wǔ.", "v": "Cô ấy đang nhảy múa trên sân khấu."}
+{"i": 100113, "pos": "n", "topic": "pl", "t": "警察在場維持秩序。", "s": "警察在现场维持秩序。", "p": "Jǐngchá zài chǎng wéichí zhìxù.", "v": "Cảnh sát có mặt để duy trì trật tự."}
+{"i": 120929, "pos": "adj", "topic": "mota", "t": "她非常美麗。", "s": "她非常美丽。", "p": "Tā fēicháng měilì.", "v": "Cô ấy rất đẹp."}
+{"i": 13279, "pos": "n", "topic": "cn", "t": "這是一種分子。", "s": "这是一种分子。", "p": "Zhè shì yīzhǒng fēnzǐ.", "v": "Đây là một phân tử."}
+{"i": 13280, "pos": "n", "topic": "tg2", "t": "他是這個團體的分子。", "s": "他是这个团体的分子。", "p": "Tā shì zhège tuántǐ de fènzǐ.", "v": "Anh ta là một phần tử của tổ chức này."}
+{"i": 24039, "pos": "n", "topic": "ct", "t": "他是國民黨的成員。", "s": "他是国民党的成员。", "p": "Tā shì Guómín Dǎng de chéngyuán。", "v": "Ông ấy là thành viên của Đảng Quốc dân."}
+{"i": 55348, "pos": "n", "topic": "dl", "t": "東方的國家。", "s": "东方的国家。", "p": "Dōngfāng de guójiā。", "v": "Các quốc gia ở phương Đông."}
+{"i": 56951, "pos": "n", "topic": "dv", "t": "兩國簽署條約。", "s": "两国签署条约。", "p": "Liǎng guó qiānshǔ tiáoyuē。", "v": "Hai nước ký kết hiệp ước."}
+{"i": 58498, "pos": "n", "topic": "dv", "t": "這個機關負責處理這件事。", "s": "这个机关负责处理这件事。", "p": "Zhè gè jīguān fùzu trách lǐ zhè jiàn shì。", "v": "Cơ quan này chịu trách nhiệm xử lý sự việc này."}
+{"i": 71811, "pos": "n", "topic": "dv", "t": "這是一塊玻璃。", "s": "这是一块玻璃。", "p": "Zhè shì yī kuài bōli。", "v": "Đây là một mảnh thủy tinh."}
+{"i": 75046, "pos": "n", "topic": "yh", "t": "他得了白喉病。", "s": "他得了白喉病。", "p": "Tā déle báihóu bìng。", "v": "Ông ấy mắc bệnh bạch hầu."}
+{"i": 80041, "pos": "n", "topic": "cn", "t": "這是一個電腦程序。", "s": "这是一个电脑程序。", "p": "Zhè shì yīgè diànnǎo chéngxù。", "v": "Đây là một chương trình máy tính."}
+{"i": 119066, "pos": "n", "topic": "st", "t": "他喜歡體育。", "s": "他喜欢体育。", "p": "Tā xǐhuān tǐyù。", "v": "Anh ấy thích thể thao."}
+{"i": 20796, "pos": "v", "topic": "hd", "t": "他呼我來。", "s": "他呼我来。", "p": "Tā hū wǒ lái。", "v": "Anh ấy gọi tôi đến."}
+{"i": 53173, "pos": "adj", "topic": "tg2", "t": "這天氣真暴烈。", "s": "这天气真暴烈。", "p": "Zhè tiānqì zhēn bào liè。", "v": "Đây là một ngày thời tiết thật là khắc nghiệt."}
+{"i": 63133, "pos": "adj", "topic": "tg", "t": "這天氣真泰。", "s": "这天气真泰。", "p": "Zhè tiānqì zhēn tài。", "v": "Đây là một ngày thời tiết thật yên bình."}
+{"i": 77083, "pos": "n", "topic": "dl", "t": "現場擠滿了眾人。", "s": "现场挤满了众人。", "p": "Xiàn Chǎng Jǐ Mǎn Le Zhòng Rén.", "v": "Hiện trường đông nghẹt người."}
+{"i": 87053, "pos": "v", "topic": "cv", "t": "他正在考試。", "s": "他正在考试。", "p": "Tā Zhèngzài Kǎo Shì.", "v": "Anh ấy đang tham gia kỳ thi."}
+{"i": 122214, "pos": "adj", "topic": "hd", "t": "他把書桌整理得齊齊整整。", "s": "他把书桌整理得整整齐齐。", "p": "Tā Bǎ Shū Zhuō Zhěnglǐ De Qí Qí Zhěngzhěng.", "v": "Anh ấy đã sắp xếp bàn học gọn gàng."}
+{"i": 32250, "pos": "v", "topic": "than", "t": "這種藥不會害人。", "s": "这种药不会害人。", "p": "Zhè Zhǒng Yào Bù Huì Hài Rén.", "v": "Loại thuốc này không gây hại cho người."}
+{"i": 41205, "pos": "n", "topic": "tg2", "t": "他對朋友很恩。", "s": "他对朋友很恩。", "p": "Tā Duì Péngyǒu Hěn ēn.", "v": "Anh ấy rất tốt với bạn bè."}
+{"i": 52836, "pos": "n", "topic": "dl", "t": "這座城市風景如畫。", "s": "这座城市风景如画。", "p": "Zhè Zuò Chéngshì Fēngjǐng Rú Huà.", "v": "这座城市的风景如画。"}
+{"i": 55517, "pos": "n", "topic": "dl", "t": "那棵松樹很高。", "s": "那棵松树很高。", "p": "Nà Kē Sōng Shù Hěn Gāo.", "v": "Cây thông đó rất cao."}
+{"i": 79640, "pos": "n", "topic": "tg", "t": "秋天是收穫的季節。", "s": "秋天是收获的季节。", "p": "Qiūtiān Shì Shōuhuò De Jìjié.", "v": "Mùa thu là mùa thu hoạch."}
+{"i": 88771, "pos": "n", "topic": "than", "t": "他的脈搏很強。", "s": "他的脉搏很强。", "p": "Tā De Mài Bó Hěn Qiáng.", "v": "Động mạch của anh ấy rất mạnh."}
+{"i": 88772, "pos": "v", "topic": "khac", "t": "他脈脈地看著她。", "s": "他脉脉地看着她。", "p": "Tā Mò Mò De Kàn Zhe Tā.", "v": "Anh ấy nhìn cô ấy với ánh mắt trìu mến."}
+{"i": 97712, "pos": "n", "topic": "cn", "t": "這是一本規範手冊。", "s": "这是一本规范手册。", "p": "Zhè Shì Yī Běn Guīfàn Shǒucè.", "v": "Đây là một cuốn sách hướng dẫn."}
+{"i": 107838, "pos": "v", "topic": "hd", "t": "我會配一些藥給他。", "s": "我会配一些药给他。", "p": "Wǒ Huì Pèi Yīxiē Yào Gěi Tā.", "v": "Tôi sẽ pha một số thuốc cho anh ấy."}
+{"i": 32808, "pos": "v", "topic": "hd", "t": "我會察看他是否健康。", "s": "我会察看是否健康。", "p": "Wǒ huì chá kàn shìfǒu jiànkang。", "v": "Tôi sẽ kiểm tra xem liệu anh ấy có khỏe không."}
+{"i": 55884, "pos": "n", "topic": "nha", "t": "這張桌子需要一個架子。", "s": "这张桌子需要一个架子。", "p": "Zhè zhāng zhuōzi xūyào yīgè jiàzi。", "v": "Cần một cái giá cho chiếc bàn này."}
+{"i": 81333, "pos": "mw", "topic": "so", "t": "這是第六個月。", "s": "这是第六个月。", "p": "Zhè shì dìliù gè yuè。", "v": "Đây là tháng thứ sáu."}
+{"i": 85807, "pos": "v", "topic": "nha", "t": "他把書置於書架上。", "s": "他把书置于书架上。", "p": "Tā bǎ shū zhì yú shūjià shàng。", "v": "Anh ấy đã đặt cuốn sách lên giá sách."}
+{"i": 99762, "pos": "v", "topic": "cv", "t": "他諾了要完成這個項目。", "s": "他诺了要完成这个项目。", "p": "Tā nuò le yào wánchéng zhège xiàngmù。", "v": "Anh ấy đã đồng ý hoàn thành dự án này."}
+{"i": 120972, "pos": "n", "topic": "an", "t": "他正在吃麥片。", "s": "他正在吃麦片。", "p": "Tā zhèngzài chī mài piàn。", "v": "Anh ấy đang ăn ngũ cốc."}
+{"i": 76619, "pos": "v", "topic": "kt", "t": "他決定省錢買車。", "s": "他决定省钱买车。", "p": "Tā juéđìng Shěngqián mǎichē。", "v": "Anh ấy quyết định tiết kiệm tiền để mua xe."}
+{"i": 76620, "pos": "v", "topic": "tg2", "t": "他省悟到自己的錯。", "s": "他省悟到自己的错。", "p": "Tā Xǐngwù dào zìjǐ de cuò。", "v": "Anh ấy chợt nhận ra lỗi lầm của mình."}
+{"i": 89401, "pos": "n", "topic": "yh", "t": "醫生用膠帶固定傷口。", "s": "医生用胶带固定伤口。", "p": "Yīshēng yòng Jiāo dài gùdìng shāngkǒu。", "v": "Bác sĩ dùng băng keo cố định vết thương."}
+{"i": 113247, "pos": "v", "topic": "kh", "t": "他隱藏了自己的研究。", "s": "他隐藏了自己的研究。", "p": "Tā Yǐncháng zìjǐ de yánjiū。", "v": "Anh ấy ẩn giấu nghiên cứu của mình."}
+{"i": 113248, "pos": "v", "topic": "kh", "t": "他隱身在人群之中。", "s": "他隐身在人群之中。", "p": "Tā Yìnshēn zài rénqún zhī zhōng。", "v": "Anh ấy ẩn mình trong đám đông."}
+{"i": 14690, "pos": "n", "topic": "dl", "t": "{word}場戲劇很精彩。", "s": "{word}场戏剧很精彩。", "p": "Jù chǎng xìjù hěn jīngcǎi。", "v": "Một vở kịch tại rạp hát rất tuyệt vời."}
+{"i": 88181, "pos": "n", "topic": "so", "t": "我買了兩{word}股票。", "s": "我买了两{word}股票。", "p": "Wǒ mǎile liǎng gǔ guǒpiào。", "v": "Tôi đã mua hai cổ phiếu."}
+{"i": 21452, "pos": "n", "topic": "nguoi", "t": "他是我的哥哥。", "s": "他是我的哥哥。", "p": "Tā shì wǒ de gēge。", "v": "Anh ấy là anh trai của tôi."}
+{"i": 31784, "pos": "n", "topic": "tg2", "t": "他是道教的宗。", "s": "他是道教的宗。", "p": "Tā shì Dàojiào de zōng。", "v": "Ông ấy là một nhân vật quan trọng trong Đạo giáo."}
+{"i": 37842, "pos": "adj", "topic": "than", "t": "他身体很康。", "s": "他身体很康。", "p": "Tā shēntǐ hěn kāng。", "v": "Cơ thể anh ấy rất khỏe mạnh."}
+{"i": 65513, "pos": "v", "topic": "hd", "t": "我會測他的溫度。", "s": "我會测他的温度。", "p": "Wǒ huì cè tā de wēndù。", "v": "Tôi sẽ đo nhiệt độ của anh ấy."}
+{"i": 33442, "pos": "adj", "topic": "cv", "t": "他是專門的醫生。", "s": "他是专业的医生。", "p": "Tā shì zhuānmen de yīshēng。", "v": "Anh ấy là một bác sĩ chuyên nghiệp."}
+{"i": 37691, "pos": "n", "topic": "nha", "t": "我昨晚去了那家店。", "s": "我昨晚去了那家店。", "p": "Wǒ zuówǎn qù le nà jiā diàn。", "v": "Tối qua tôi đã đi đến cửa hàng đó."}
+{"i": 71889, "pos": "n", "topic": "dv", "t": "這顆珍珠非常漂亮。", "s": "这颗珍珠非常漂亮。", "p": "Zhè kē zhūzhū fēicháng piàoliang。", "v": "Hạt trân châu này rất đẹp."}
+{"i": 8819, "pos": "n", "topic": "tg2", "t": "他講倫理學。", "s": "他讲伦理学。", "p": "Tā jiǎng lúnlí xué。", "v": "Anh ấy giảng về triết học đạo đức."}
+{"i": 86694, "pos": "v", "topic": "hd", "t": "他翻了那本書。", "s": "他翻了那本书。", "p": "Tā fān le nà běn shū。", "v": "Anh ta đã lật qua cuốn sách đó."}
+{"i": 106957, "pos": "v", "topic": "khac", "t": "這是他遺給我的。", "s": "这是他遗给我的。", "p": "Zhè shì tā yí gěi wǒ de。", "v": "Đây là món quà ông ấy để lại cho tôi."}
+{"i": 2104, "pos": "adv", "topic": "hd", "t": "他不住地說著。", "s": "他不住地说着。", "p": "Tā bùzhù de shuō zhe。", "v": "Anh ta liên tục nói."}
+{"i": 2775, "pos": "adv", "topic": "hd", "t": "這個工作不著。", "s": "这个工作不着。", "p": "Zhège gōngzuò Bùzháo。", "v": "这份工作不需要。"}
+{"i": 16347, "pos": "mw", "topic": "dd", "t": "我們在十字路口等他。", "s": "我们在十字路口等他。", "p": "Wǒmen zài shízì liúkǒu děng tā。", "v": "我们在十字路口等他。"}
+{"i": 27654, "pos": "n", "topic": "tg2", "t": "他被邀請參加大會。", "s": "他被邀请参加大会。", "p": "Tā bèi yāojìng cānjiā Dàhuì。", "v": "他被邀请参加大会。"}
+{"i": 28699, "pos": "n", "topic": "yh", "t": "太空旅行很貴。", "s": "太空旅行很贵。", "p": "Tàikōng lǚxíng hěn guì。", "v": "太空旅行很贵。"}
+{"i": 36747, "pos": "n", "topic": "ct", "t": "這是一個帝國時代。", "s": "这是一个帝国时代。", "p": "Zhè shì yīgè Dìguó shídài。", "v": "这是一个帝国时代。"}
+{"i": 40244, "pos": "n", "topic": "kh", "t": "他正在研究心理學。", "s": "他正在研究心理学。", "p": "Tā zhèngzài yánjiū xīnlǐ xué。", "v": "他正在研究心理学。"}
+{"i": 42701, "pos": "v", "topic": "cn", "t": "我們正在應用新技術。", "s": "我们正在应用新技术。", "p": "Wǒmen zhèngzài yìngyòng xīnjìshù。", "v": "Chúng tôi đang áp dụng công nghệ mới."}
+{"i": 51661, "pos": "n", "topic": "tt", "t": "他每天都看日報。", "s": "他每天都看日报。", "p": "Tā měitiān dōu kàn rìbào。", "v": "Ông ấy đọc báo hàng ngày mỗi ngày."}
+{"i": 56815, "pos": "n", "topic": "yh", "t": "這種桿菌是致病的。", "s": "这种杆菌是致病的。", "p": "Zhè zhǒng gǎnjūn shì zhìbìng de。", "v": "Loại khuẩn que này gây bệnh."}
+{"i": 69562, "pos": "n", "topic": "yh", "t": "燃料是汽車運行的必需品。", "s": "燃料是汽车运行的必需品。", "p": "Ránliào shì qìchē yùnxíng de bìxūpǐn。", "v": "Nhiên liệu là vật phẩm cần thiết để xe hơi hoạt động."}
+{"i": 71666, "pos": "n", "topic": "ls", "t": "唐朝是中國歷史上著名的王朝。", "s": "唐朝是中国历史上著名的王朝。", "p": "Tángcháo shì Zhōngguó lìshǐ shàng zhùmíng de wángcháo。", "v": "Thời đại nhà Đường là một triều đại nổi tiếng trong lịch sử Trung Quốc."}
+{"i": 94741, "pos": "n", "topic": "an", "t": "今天吃蘿蔔很健康。", "s": "今天吃萝卜很健康。", "p": "Jīntiān chī luóbo hěn jiànkāng。", "v": "Hôm nay ăn củ cải rất tốt cho sức khỏe."}
+{"i": 98343, "pos": "n", "topic": "cv", "t": "我們正在制定新的計劃。", "s": "我们正在制定新的计划。", "p": "Wǒmen zhèngzài zhìdìng xīn de jìhuà。", "v": "Chúng tôi đang xây dựng kế hoạch mới."}
+{"i": 101081, "pos": "n", "topic": "mua", "t": "這筆交易需要貨幣交換。", "s": "这笔交易需要货币交换。", "p": "Zhè bǐ jiāoyì xūyào huòbì jiāohuàn。", "v": "Giao dịch này cần trao đổi tiền tệ."}
+{"i": 108851, "pos": "n", "topic": "dv", "t": "這是一種貴重的金屬。", "s": "这是一种贵重的金属。", "p": "Zhè shì yīzhǒng guìzhòng de jīnshǔ。", "v": "Đây là một loại kim loại quý giá."}
+{"i": 118045, "pos": "n", "topic": "mua", "t": "這件商品的價格是五百馬克。", "s": "这件商品的价格是五百马克。", "p": "Zhè jiàn shāngpǐn de jiàgé shì wǔbǎi mǎkè。", "v": "Giá của món hàng này là 500 mark."}
+{"i": 49449, "pos": "n", "topic": "yh", "t": "這種放射性物質對人體有害。", "s": "这种放射性物质对人体有害。", "p": "Zhè zhǒng fàngshèxìng wùzhì duì réntǐ yǒu hài。", "v": "Loại vật chất phóng xạ này có hại cho cơ thể con người."}
+{"i": 40454, "pos": "n", "topic": "cx", "t": "他有成為科學家的志。", "s": "他有成为科学家的志。", "p": "Tā yǒu chéngwéi kēxuéjiā de zhì。", "v": "Anh ấy có khát vọng trở thành nhà khoa học."}
+{"i": 67998, "pos": "n", "topic": "than", "t": "他的身體有炎症。", "s": "他的身体有炎症。", "p": "Tā de shēntǐ yǒu yánzhèng.", "v": "Thân thể của anh ấy có viêm."}
+{"i": 24247, "pos": "n", "topic": "dl", "t": "我們去公園散步。", "s": "我们去公园散步。", "p": "Wǒmen qù gōngyuán sànbù.", "v": "Chúng tôi đi dạo trong công viên."}
+{"i": 58710, "pos": "v", "topic": "hd", "t": "他檢查了車子。", "s": "他检查了车子。", "p": "Tā jiǎnchále chēzi.", "v": "Anh ấy đã kiểm tra chiếc xe."}
+{"i": 98575, "pos": "v", "topic": "cv", "t": "他設立了一家公司。", "s": "他设立了一家公司。", "p": "Tā shèlìle yī jiā gōngsī.", "v": "Anh ấy đã thành lập một công ty."}
+{"i": 109576, "pos": "v", "topic": "cv", "t": "他把舊車銷掉了。", "s": "他把旧车销掉了。", "p": "Tā bǎ jiùchē xiāodiào le.", "v": "Anh ấy đã bán chiếc xe cũ."}
+{"i": 122285, "pos": "n", "topic": "than", "t": "他的大牙齒很痛。", "s": "他的大牙齿很痛。", "p": "Tā de dà chǐ tòng hěn tòng。", "v": "Căn răng lớn của anh ấy rất đau."}
+{"i": 34903, "pos": "v", "topic": "cv", "t": "公司正在展開新專案。", "s": "公司正在展开新专案。", "p": "Gōngsī zhèngzài zhǎn kāi xīn zhuānyàng。", "v": "Công ty đang triển khai dự án mới."}
+{"i": 79564, "pos": "adj", "topic": "cx", "t": "他很自私，從不考慮他人。", "s": "他很自私，从不考虑他人。", "p": "Tā hěn sī, cóng bù kǎolǜ tā rén。", "v": "Anh ấy rất ích kỷ, không bao giờ nghĩ đến người khác."}
+{"i": 88501, "pos": "n", "topic": "khac", "t": "我們是同卵雙胞胎。", "s": "我们是同卵双胞胎。", "p": "Wǒmen shì tóng luǎn shuāng bāo tāi。", "v": "Chúng tôi là song sinh cùng trứng."}
+{"i": 109781, "pos": "v", "topic": "hd", "t": "請把這段話錄下來。", "s": "请把这段话录下来。", "p": "Qǐng bǎ zhè duàn huà lù xiàlái。", "v": "Hãy ghi lại đoạn này."}
+{"i": 120367, "pos": "n", "topic": "vh", "t": "鳳凰花開得很漂亮。", "s": "凤凰花开得很漂亮。", "p": "Fènghuáng huā kāi de hěn piàoliàng。", "v": "Hoa phượng hoàng nở rất đẹp."}
+{"i": 8997, "pos": "adj", "topic": "mota", "t": "這本書的觀點有些偏。", "s": "这本书的观点有些偏。", "p": "Zhè běn shū de guān diǎn yǒu jiē piān.", "v": "Cuốn sách này có một số quan điểm thiên lệch."}
+{"i": 12090, "pos": "n", "topic": "dv", "t": "我們家裡有好多具。", "s": "我们家里有很多具。", "p": "Wǒmen jiā lǐ yǒu hěn duō jù.", "v": "Nhà tôi có rất nhiều dụng cụ."}
+{"i": 29535, "pos": "n", "topic": "an", "t": "她正在給小孩喂奶。", "s": "她正在给小孩喂奶。", "p": "Tā zhèngzài gěi xiǎohái wèi nǎi.", "v": "Cô ấy đang cho trẻ nhỏ bú sữa."}
+{"i": 30813, "pos": "n", "topic": "khac", "t": "這個孔很大。", "s": "这个孔很大。", "p": "Zhège kǒng hěn dà.", "v": "Lỗ này rất lớn."}
+{"i": 53543, "pos": "adj", "topic": "mota", "t": "這件衣服的款式很曼。", "s": "这件衣服的款式很曼。", "p": "Zhè jiàn yīfu de kǎishì hěn màn.", "v": "Chiếc áo này có kiểu dáng rất đẹp."}
+{"i": 84955, "pos": "v", "topic": "hd", "t": "他正在編一本書。", "s": "他正在编一本书。", "p": "Tā zhèngzài biān yī běn shū.", "v": "Anh ấy đang biên soạn một cuốn sách."}
+{"i": 93613, "pos": "n", "topic": "than", "t": "請把蓋子拿掉。", "s": "请把盖子拿掉。", "p": "Qǐng bǎ Gài zǐ ná diào。", "v": "Hãy bỏ nắp lại."}
+{"i": 113225, "pos": "adj", "topic": "tg", "t": "這條路很險。", "s": "这条路很险。", "p": "Zhè tiáo lù hěn Xiǎn。", "v": "Con đường này rất nguy hiểm."}
+{"i": 119527, "pos": "n", "topic": "than", "t": "他剪了新的髮型。", "s": "他剪了新的发型。", "p": "Tā jiǎn le xīn de Fà xíng。", "v": "Anh ta đã cắt kiểu tóc mới."}
+{"i": 12327, "pos": "v", "topic": "cv", "t": "他被選為冠軍。", "s": "他被选为冠军。", "p": "Tā bèi xuǎn wéi Guàn jūn。", "v": "Anh ấy đã được chọn làm nhà vô địch."}
+{"i": 20400, "pos": "v", "topic": "hd", "t": "他吸了一口煙。", "s": "他吸了一口烟。", "p": "Tā xī yī kǒu Yān。", "v": "Anh ta hít một hơi thuốc."}
+{"i": 30390, "pos": "n", "topic": "cv", "t": "他們決定今年春天結婚。", "s": "他们决定今年春天结婚。", "p": "Tāmen juéđìng jīnnián chūntiān jiéhūn。", "v": "Họ quyết định kết hôn vào mùa xuân năm nay."}
+{"i": 32211, "pos": "n", "topic": "vh", "t": "宮殿是皇室的住所。", "s": "宫殿是皇室的住所。", "p": "Gōngdiàn shì huángshì de zhùsuo。", "v": "Cung điện là nơi ở của hoàng gia."}
+{"i": 51965, "pos": "n", "topic": "mota", "t": "公司正在昌盛。", "s": "公司正在昌盛。", "p": "Gōngsī zhèngzài chāngshèng。", "v": "Công ty đang thịnh vượng."}
+{"i": 70748, "pos": "v", "topic": "kh", "t": "他犯了一個嚴重的錯誤。", "s": "他犯了一个严重的错误。", "p": "Tā fàn le yīgè yánzhòng de cuòwù。", "v": "Anh ta đã mắc một lỗi nghiêm trọng."}
+{"i": 72621, "pos": "n", "topic": "dv", "t": "這是一種甜瓜。", "s": "这是一种甜瓜。", "p": "Zhè shì yīzhǒng tián guā。", "v": "Đây là một loại dưa hấu."}
+{"i": 100589, "pos": "n", "topic": "mota", "t": "這是一個豐收的年份。", "s": "这是一个丰收的年份。", "p": "Zhè shì yīgè fēngshōu de niánfèn。", "v": "Đây là một năm bội thu."}
+{"i": 102507, "pos": "adv", "topic": "mota", "t": "這本書越看越有趣。", "s": "这本书越看越有趣。", "p": "Zhè běn shū Yuè kàn Yuè yǒu qù.", "v": "Cuốn sách này càng đọc càng thú vị."}
+{"i": 14035, "pos": "intj", "topic": "khac", "t": "風吹得刺刺的。", "s": "风吹得刺刺的。", "p": "Fēng chuī de Cī cī de.", "v": "Đó là tiếng gió thổi vù vù."}
+{"i": 14036, "pos": "v", "topic": "khac", "t": "他用刀刺傷了她。", "s": "他用刀刺伤了她。", "p": "Tā yòng dāo Cì shāng le tā.", "v": "Anh ta đã dùng dao đâm làm thương cô ấy."}
+{"i": 15139, "pos": "v", "topic": "khac", "t": "他來幫助我們。", "s": "他来帮助我们。", "p": "Tā lái zhùbāng wǒmen.", "v": "Anh ấy đến giúp đỡ chúng tôi."}
+{"i": 23849, "pos": "v", "topic": "khac", "t": "他把犯人圈起來。", "s": "他把犯人圈起来。", "p": "Tā bǎ fàn rén Juān qǐlái.", "v": "Anh ta đã nhốt tù nhân lại."}
+{"i": 23850, "pos": "n", "topic": "nha", "t": "農場裡有許多圈。", "s": "农场里有许多圈。", "p": "Nóngchǎng lǐ yǒu xǔ duō Juàn.", "v": "Trong nông trại có nhiều chuồng gia súc."}
+{"i": 23851, "pos": "n", "topic": "mota", "t": "這本書的封面有一個大圈。", "s": "这本书的封面有一个大圈。", "p": "Zhè běn shū de fēngmiàn yǒu yí gè dà quān.", "v": "Cuốn sách này có một vòng tròn lớn trên bìa."}
+{"i": 39057, "pos": "n", "topic": "mota", "t": "她的表演非常精彩。", "s": "她的表演非常精彩。", "p": "Tā de biǎoyǎn fēicháng jīngcǎi.", "v": "Cô ấy biểu diễn rất tuyệt vời."}
+{"i": 49701, "pos": "n", "topic": "khac", "t": "這項措施非常有效。", "s": "这项措施非常有效。", "p": "Zhè xiàng cuòshī fēicháng xiào.", "v": "Biện pháp này rất hiệu quả."}
+{"i": 66215, "pos": "v", "topic": "khac", "t": "這條路很滑，小心滑倒。", "s": "这条路很滑，小心滑倒。", "p": "Zhè tiáo lù hěn huá, xiǎoxīn huá dǎo.", "v": "Con đường này rất trơn, cẩn thận kẻo trượt ngã."}
+{"i": 51378, "pos": "v", "topic": "cv", "t": "他施了一些規則。", "s": "他施了一些规则。", "p": "Tā Shī le yīxiē guīzé.", "v": "Ông ta đã thực hiện một số quy tắc."}
+{"i": 86569, "pos": "n", "topic": "khac", "t": "鳥的翅很長。", "s": "鸟的翅很長。", "p": "Niǎo de chì hěn cháng.", "v": "Cánh của chim rất dài."}
+{"i": 118728, "pos": "v", "topic": "hd", "t": "他去驗血。", "s": "他去验血。", "p": "Tā qù yànxiě.", "v": "Ông ấy đi kiểm tra máu."}
+{"i": 16749, "pos": "v", "topic": "cv", "t": "我們協力完成任務。", "s": "我们协力完成任务。", "p": "Wǒmen xiélì wánchéng rènwù.", "v": "Chúng tôi hợp tác để hoàn thành nhiệm vụ."}
+{"i": 26101, "pos": "n", "topic": "tg2", "t": "他處在困境中。", "s": "他处在困境中。", "p": "Tā chǔzài jìngjìng zhōng.", "v": "Ông ta đang ở trong tình trạng khó khăn."}
+{"i": 39297, "pos": "v", "topic": "hd", "t": "他待在家裡。", "s": "他待在家里。", "p": "Tā dāi zài jiālǐ.", "v": "Ông ấy ở lại nhà."}
+{"i": 39298, "pos": "v", "topic": "hd", "t": "我現在正{待}在咖啡廳。", "s": "我现在正{待}在咖啡厅。", "p": "Wǒ xiànzài zhèng dài zài kāfēi tíng.", "v": "我现在正待在咖啡厅。"}
+{"i": 44864, "pos": "v", "topic": "kh", "t": "這根木頭很脆，一{折}就斷了。", "s": "这根木头很脆，一{折}就断了。", "p": "Zhè gēn mùtóu hěn cuì, yī shé jiù duàn le.", "v": "这根木头很脆，一折就断了。"}
+{"i": 44865, "pos": "v", "topic": "kh", "t": "他把紙張{折}了幾次，然後才開始寫。", "s": "他把纸张{折}了几次，然后才开始写。", "p": "Tā bǎ zhǐ zhāng zhē le jǐ cì, ránhòu cái kāishǐ xiě.", "v": "他把纸张折了几次，然后才开始写。"}
+{"i": 44866, "pos": "v", "topic": "kh", "t": "這條木棍很脆，一碰就{折}。", "s": "这条木棍很脆，一碰就{折}。", "p": "Zhè tiáo mùgùn hěn cuì, yī pèng jiù zhé.", "v": "这条木棍很脆，一碰就折。"}
+{"i": 49792, "pos": "v", "topic": "tg2", "t": "他在比賽中被對手{敗}了。", "s": "他在比赛中被对手{败}了。", "p": "Tā zài bǐsài zhōng bèi duìshǒu bài le.", "v": "他在比赛中被对手败了。"}
+{"i": 63454, "pos": "n", "topic": "dl", "t": "山上有個很大的{洞}。", "s": "山上有個很大的{洞}。", "p": "Shān shàng yǒu gè hěn dà de dòng.", "v": "山上有個很大的洞。"}
+{"i": 69697, "pos": "n", "topic": "dl", "t": "燕子在春天飛回。", "s": "燕子在春天飞回。", "p": "Yàn zǐ zài chūn tiān fēi huí。", "v": "Chim én bay về vào mùa xuân."}
+{"i": 101995, "pos": "adj", "topic": "mota", "t": "赤色的玫瑰很漂亮。", "s": "赤色的玫瑰很漂亮。", "p": "Chì sè de mèi guī hěn piào liàng。", "v": "Hoa hồng màu đỏ rất đẹp."}
+{"i": 113152, "pos": "adv", "topic": "hd", "t": "隨風搖曳。", "s": "随风摇曳。", "p": "Suí fēng yáo yè。", "v": "Theo gió mà lay động."}
+{"i": 116675, "pos": "n", "topic": "cv", "t": "題目很難。", "s": "题目很难。", "p": "Tí mù hěn nán。", "v": "Đề bài rất khó."}
+{"i": 667, "pos": "num", "topic": "tg", "t": "一次只能買一件。", "s": "一次只能买一件。", "p": "Yī cì zhǐ néng mǎi yī jiàn。", "v": "Mỗi lần chỉ có thể mua một món."}
+{"i": 6596, "pos": "n", "topic": "cv", "t": "份子錢要多少？", "s": "份子钱要多少？", "p": "Fènzi qián yào duō shǎo？", "v": "Phần tiền mừng cần bao nhiêu?"}
+{"i": 11155, "pos": "adj", "topic": "tg2", "t": "他是全國知名的作家。", "s": "他是全国知名的作家。", "p": "Tā shì Quánguó jīngmíng de zuòjiā。", "v": "Ông ấy là một nhà văn nổi tiếng toàn quốc."}
+{"i": 17321, "pos": "v", "topic": "dv", "t": "這本書是印刷的。", "s": "这本书是印刷的。", "p": "Zhè běn shū shì Yìnshuā de。", "v": "Cuốn sách này được in ấn."}
+{"i": 30897, "pos": "n", "topic": "mota", "t": "字母表有26個字母。", "s": "字母表有26个字母。", "p": "Zìmǔbiǎo yǒu 26 gè zìmǔ。", "v": "Bảng chữ cái có 26 chữ cái."}
+{"i": 50422, "pos": "n", "topic": "vh", "t": "他是文學愛好者。", "s": "他是文学爱好者。", "p": "Tā shì Wénxué àihào zhě。", "v": "Ông ấy là một người yêu thích văn học."}
+{"i": 87758, "pos": "n", "topic": "ct", "t": "這個國家是聯邦制。", "s": "这个国家是联邦制。", "p": "Zhège guójiā shì Liánbāng zhì。", "v": "Nước này có chế độ liên bang."}
+{"i": 98093, "pos": "v", "topic": "tg2", "t": "解放了被佔領的土地。", "s": "解放了被占领的土地。", "p": "Jiěfàng le bèi zhànqíng de dìtè。", "v": "Giải phóng vùng đất bị chiếm đóng."}
+{"i": 104532, "pos": "v", "topic": "cv", "t": "他在辦公室裡辦公。", "s": "他在办公室里办公。", "p": "Tā zài bàngōngshì lǐ bàngōng。", "v": "Ông ấy đang làm việc trong phòng làm việc."}
+{"i": 105465, "pos": "v", "topic": "hd", "t": "我們通過電子郵件通信。", "s": "我们通过电子邮件通信。", "p": "Wǒmen tōngguò diànzǐ yóujiàn tōngxìn。", "v": "Chúng tôi giao tiếp thông qua email."}
+{"i": 116480, "pos": "n", "topic": "cv", "t": "他是這個公司的頭兒。", "s": "他是这个公司的头儿。", "p": "Tā shì zhège gōngsī de tóur。", "v": "Ông ấy là người lãnh đạo của công ty này."}
+{"i": 17961, "pos": "conj", "topic": "np", "t": "他及時趕到了。", "s": "他及时赶到了。", "p": "Tā jíshí gǎndào le。", "v": "Ông ấy đã kịp thời đến nơi."}
+{"i": 51506, "pos": "v", "topic": "vh", "t": "他旋轉了舞臺上的燈光。", "s": "他旋转了舞台上的灯光。", "p": "Tā xuánzhuǎn le wǔtái shàng de dēngguāng。", "v": "Ông ấy đã quay vòng đèn trên sân khấu."}
+{"i": 51507, "pos": "v", "topic": "hd", "t": "他旋即離開了。", "s": "他旋即离开了。", "p": "Tā xuànjí líkāi le。", "v": "Ông ấy đã ngay lập tức rời đi."}
+{"i": 63977, "pos": "adj", "topic": "tt", "t": "這朵花在水中浮著。", "s": "这朵花在水中浮着。", "p": "Zhè duǒ huā zài shuǐ zhōng fú zhe。", "v": "Đóa hoa này đang nổi trên mặt nước."}
+{"i": 65895, "pos": "adj", "topic": "cv", "t": "他準備好要出發了。", "s": "他准备好了要出发了。", "p": "Tā zhǔnbèi hǎo le yào chūfā le。", "v": "Anh ấy đã chuẩn bị xong và sắp xuất phát."}
+{"i": 72380, "pos": "n", "topic": "dv", "t": "這是一塊瑪瑙。", "s": "这是一块玛瑙。", "p": "Zhè shì yī kuài mǎnǎo。", "v": "Đây là một viên mã não."}
+{"i": 78566, "pos": "v", "topic": "hd", "t": "他每天都要磨刀。", "s": "他每天都要磨刀。", "p": "Tā měitiān dōu yào mó dāo。", "v": "Anh ấy phải mài dao mỗi ngày."}
+{"i": 78567, "pos": "v", "topic": "hd", "t": "他用磨來磨平石頭。", "s": "他用磨来磨平石头。", "p": "Tā yòng mó lái mó píng shítóu。", "v": "Anh ấy dùng đá mài để làm phẳng hòn đá."}
+{"i": 122155, "pos": "n", "topic": "than", "t": "他的鼻很長。", "s": "他的鼻很长。", "p": "Tā de bí hěn cháng.", "v": "Mũi của anh ấy rất dài."}
+{"i": 17860, "pos": "num", "topic": "so", "t": "這張支票的金額是參百元。", "s": "这张支票的金额是叁百元。", "p": "Zhè zhāng zhīpiào de jīn'é shì sān bǎi yuán.", "v": "Số tiền trên tấm séc này là 300 đô la."}
+{"i": 17861, "pos": "v", "topic": "cv", "t": "他參加了會議。", "s": "他参加了会议。", "p": "Tā cānjiāle huìyì.", "v": "Anh ấy đã tham gia cuộc họp."}
+{"i": 17862, "pos": "v", "topic": "khac", "t": "這兩種花參差不齊。", "s": "这两种花参差不齐。", "p": "Zhè liǎng zhǒng huā cēncī bù qí.", "v": "Hai loại hoa này không đồng đều."}
+{"i": 17863, "pos": "n", "topic": "yh", "t": "他吃了人參。", "s": "他吃了人参。", "p": "Tā chīle rénshēn.", "v": "Anh ấy đã ăn nhân sâm."}
+{"i": 22195, "pos": "n", "topic": "than", "t": "他感到喉嚨痛。", "s": "他感到喉咙痛。", "p": "Tā gǎndào hóulóng tòng.", "v": "Anh ấy cảm thấy cổ họng đau."}
+{"i": 35418, "pos": "n", "topic": "dl", "t": "我們站在山峰頂端。", "s": "我们站在山峰顶端。", "p": "Wǒmen zhàn zài shānfēng dǐngduān。", "v": "Chúng tôi đứng ở đỉnh núi."}
+{"i": 36737, "pos": "n", "topic": "tg2", "t": "他是古代的皇帝。", "s": "他是古代的皇帝。", "p": "Tā shì gǔdài de huángdì。", "v": "Ông ấy là hoàng đế thời cổ đại."}
+{"i": 61005, "pos": "n", "topic": "yh", "t": "這是一瓶氧氣。", "s": "这是一瓶氧气。", "p": "Zhè shì yì píng yǎngqì。", "v": "Đây là một bình ôxy."}
+{"i": 91669, "pos": "adv", "topic": "cx", "t": "若不是他提醒我，我可能忘了。", "s": "若不是他提醒我，我可能忘了。", "p": "Ruò bù shì tā tíxǐng wǒ, wǒ kěnéng wàng le。", "v": "Nếu không phải anh ấy nhắc nhở tôi, tôi có thể đã quên."}
+{"i": 104948, "pos": "v", "topic": "khac", "t": "他被這首歌迷住了。", "s": "他被这首歌迷住了。", "p": "Tā bèi zhè gè gē mí zhù le。", "v": "Anh ấy bị cuốn hút bởi bài hát này."}
+{"i": 112873, "pos": "num", "topic": "so", "t": "陸上運動員。", "s": "陆上运动员。", "p": "Liù shàng yùndòngyuán。", "v": "Vận động viên chạy bộ"}
+{"i": 112874, "pos": "n", "topic": "dl", "t": "這片陸地非常美麗。", "s": "这片陆地非常美丽。", "p": "Zhè piàn Lù dì fēi cháng měilì。", "v": "Địa hạt này rất đẹp."}
+{"i": 40999, "pos": "adj", "topic": "khac", "t": "這件事真怪。", "s": "这件事真怪。", "p": "Zhè jiàn shì zhēn guài。", "v": "Chuyện này thật kỳ quái."}
+{"i": 44468, "pos": "v", "topic": "hd", "t": "他承擔了這個責任。", "s": "他承担了这个责任。", "p": "Tā chéngdān le zhège zérèn。", "v": "Ông ấy đã nhận trách nhiệm này."}
+{"i": 69828, "pos": "v", "topic": "an", "t": "這道菜爆炒得很香。", "s": "这道菜爆炒得很香。", "p": "Zhè dào cài bào chǎo de hěn xiāng。", "v": "Món này xào rất thơm."}
+{"i": 72788, "pos": "adj", "topic": "an", "t": "這道菜很甘甜。", "s": "这道菜很甘甜。", "p": "Zhè dào cài hěn gān tián。", "v": "Món này rất ngọt."}
+{"i": 73789, "pos": "adv", "topic": "mota", "t": "他略懂一些法語。", "s": "他略懂一些法语。", "p": "Tā lüè dǒng yīxiē fǎyǔ。", "v": "Ông ấy biết một chút tiếng Pháp."}
+{"i": 5090, "pos": "n", "topic": "dd", "t": "這口井很乾淨。", "s": "这口井很干净。", "p": "Zhè kǒu jǐng hěn gānjìng.", "v": "Cái giếng này rất sạch sẽ."}
+{"i": 87569, "pos": "v", "topic": "tg2", "t": "信徒們聚集在廟宇。", "s": "信徒们聚集在庙宇。", "p": "Fó徒 men jù jí zài 庙宇。", "v": "Các tín đồ tụ tập ở ngôi đền."}
+{"i": 112745, "pos": "v", "topic": "mota", "t": "他陳述得很清楚。", "s": "他陈述得很清楚。", "p": "Tā chén shù de hěn qīngchǔ.", "v": "Anh ấy trình bày rất rõ ràng."}
+{"i": 13670, "pos": "adj", "topic": "tg", "t": "這是初冬。", "s": "这是初冬。", "p": "Zhè shì chū dōng.", "v": "Đây là đầu mùa đông."}
+{"i": 65066, "pos": "v", "topic": "cx", "t": "他混日子。", "s": "他混日子。", "p": "Tā hùn rìzǐ.", "v": "Anh ta trôi qua ngày tháng một cách vô nghĩa."}
+{"i": 65067, "pos": "v", "topic": "hd", "t": "他把紅茶和牛奶混在一起。", "s": "他把红茶和牛奶混在一起。", "p": "Tā bǎ hóngchá hé niúnǎi hùn zài yìqǐ.", "v": "Anh ta trộn trà đỏ với sữa."}
+{"i": 79941, "pos": "v", "topic": "hd", "t": "我把花移到了陽台上。", "s": "我把花移到了阳台上。", "p": "Wǒ bǎ huā yí dào le yángtái shàng le.", "v": "Tôi đã di chuyển hoa đến ban công."}
+{"i": 82785, "pos": "n", "topic": "ls", "t": "這本書紀念過去的時代。", "s": "这本书纪念过去的時代。", "p": "Zhè běn shū jìniàn guòqù de shídài.", "v": "Cuốn sách này kỷ niệm thời đại đã qua."}
+{"i": 105011, "pos": "v", "topic": "khac", "t": "他用石頭追雕了一個雕像。", "s": "他用石头追雕了一个雕像。", "p": "Tā yòng shítou zhuī diāo le yīgè diàoniàng.", "v": "Ông ta đã điêu khắc một bức tượng bằng đá."}
+{"i": 105012, "pos": "v", "topic": "hd", "t": "警察正在追查這起案件。", "s": "警察正在追查这起案件。", "p": "Jǐngchá zhèngzài zhuīchá zhè qǐ ànjiàn.", "v": "Cảnh sát đang điều tra vụ án này."}
+{"i": 42812, "pos": "v", "topic": "than", "t": "他懷念過去的朋友。", "s": "他怀念过去的朋友。", "p": "Tā huáiniàn guòqù de péngyǒu.", "v": "Ông ấy nhớ đến bạn bè trong quá khứ."}
+{"i": 116854, "pos": "v", "topic": "mota", "t": "這本書顯得很新。", "s": "这本书显得很新。", "p": "Zhè běn shū xiǎn de hěn xīn.", "v": "Cuốn sách này trông rất mới."}
+{"i": 44798, "pos": "v", "topic": "kh", "t": "他正在抗議政府的政策。", "s": "他正在抗议政府的政策。", "p": "Tā zhèngzài kàngyì zhèngfǔ de zhèngcè.", "v": "Anh ấy đang phản đối chính sách của chính phủ."}
+{"i": 47113, "pos": "v", "topic": "kh", "t": "警察控制了示威人群。", "s": "警察控制了示威人群。", "p": "Jǐngchá kòngzhì le shìwēi rénqún.", "v": "Cảnh sát đã kiểm soát đám đông biểu tình."}
+{"i": 67658, "pos": "n", "topic": "dl", "t": "香港維多利亞港是一個美麗的海灣。", "s": "香港维多利亚港是一个美丽的海湾。", "p": "Xiānggǎng Wéiduōlìyà Gǎng shì yīgè měilì de hǎiwān.", "v": "Vịnh Victoria ở Hong Kong là một vịnh đẹp."}
+{"i": 83524, "pos": "n", "topic": "mota", "t": "她穿了一件紫色的衣服。", "s": "她穿了一件紫色的衣服。", "p": "Tā chuān le yī jiàn zǐsè de yīfu.", "v": "Cô ấy mặc một chiếc áo màu tím."}
+{"i": 113390, "pos": "adj", "topic": "khac", "t": "這是一隻雄鷹。", "s": "这是一只雄鹰。", "p": "Zhè shì yī zhǐ xióng yīng.", "v": "Đây là một con ưng đực."}
+{"i": 47499, "pos": "v", "topic": "khac", "t": "他揚起頭來。", "s": "他扬起头来。", "p": "Tā yáng qǐ tóu lái.", "v": "Ông ta ngẩng đầu lên."}
+{"i": 54663, "pos": "n", "topic": "khac", "t": "這件事的末尾。", "s": "这件事的末尾。", "p": "Zhè jiàn shì de mò wěi.", "v": "Cuối cùng của sự việc này."}
+{"i": 59513, "pos": "pron", "topic": "khac", "t": "此事不能更改。", "s": "此事不能更改。", "p": "Cǐ shì bù néng gǎi gèng.", "v": "Việc này không thể thay đổi."}
+{"i": 61847, "pos": "v", "topic": "khac", "t": "他決心離開。", "s": "他决心离开。", "p": "Tā jué xīn lí kāi.", "v": "Ông ta quyết định rời đi."}
+{"i": 61986, "pos": "v", "topic": "khac", "t": "他沉入水中。", "s": "他沉入水中。", "p": "Tā chén rùn shuǐ zhōng.", "v": "Ông ta chìm vào nước."}
+{"i": 65976, "pos": "n", "topic": "dl", "t": "我們常去溪邊散步。", "s": "我们常去溪边散步。", "p": "Wǒmen Cháng Qù Xībiān Sǎndù。", "v": "Chúng tôi thường đi dạo bên bờ suối."}
+{"i": 80989, "pos": "n", "topic": "st", "t": "他正在看一本新書的首章。", "s": "他正在看一本新书的首章。", "p": "Tā Zhèngzài Kàn Yīběn Xīnshū De Shǒuzhāng。", "v": "Anh ấy đang đọc chương đầu tiên của một cuốn sách mới."}
+{"i": 114813, "pos": "v", "topic": "tt", "t": "地震時請保持冷靜。", "s": "地震时请保持冷静。", "p": "Dìzhèn Shí Qǐng Bǎochí Lěngjìng。", "v": "Khi xảy ra động đất, hãy giữ bình tĩnh."}
+{"i": 63048, "pos": "n", "topic": "khac", "t": "泥巴弄脏了我的鞋子。", "s": "泥巴弄脏了我的鞋子。", "p": "Níbā Nòngzāng Le Wǒde Xiézi。", "v": "Bùn làm bẩn đôi giày của tôi."}
+{"i": 90309, "pos": "v", "topic": "cn", "t": "致電給我，我們可以討論這個問題。", "s": "致電给我，我们可以讨论这个问题。", "p": "Zhìdiàn Gěi Wǒ, Wǒmen Kěyǐ Tǎolùn Zhège Wèntí。", "v": "Gọi điện cho tôi, chúng ta có thể thảo luận về vấn đề này."}
+{"i": 2201, "pos": "adj", "topic": "khac", "t": "這棟大樓是不動產。", "s": "这栋大楼是不动产。", "p": "Zhè dǒng dàlóu shì bùdòngcài。", "v": "Căn nhà này là bất động sản."}
+{"i": 2398, "pos": "adj", "topic": "khac", "t": "他認為這是不平的。", "s": "他認為這是不平的。", "p": "Tā rènwéi zhè shì bùpíng de。", "v": "Anh ấy cho rằng điều này không công bằng."}
+{"i": 8505, "pos": "n", "topic": "nguoi", "t": "這是他的個人意見。", "s": "这是他的个人意见。", "p": "Zhè shì tā de gèrén yìjiàn。", "v": "Đây là ý kiến cá nhân của anh ấy."}
+{"i": 9990, "pos": "n", "topic": "khac", "t": "這件商品的價值很高。", "s": "这件商品的价值很高。", "p": "Zhè jiàn shāngpǐn de jiàzhí hěn gāo。", "v": "Giá trị của món hàng này rất cao."}
+{"i": 14916, "pos": "n", "topic": "khac", "t": "這個應用程式有什麼功能？", "s": "这个应用程序有什么功能？", "p": "Zhège yìngyòng chéngxì yǒu shénme gōngnéng?", "v": "Ứng dụng này có chức năng gì?"}
+{"i": 23405, "pos": "n", "topic": "khac", "t": "佛教的四大元素是什麼？", "s": "佛教的四大元素是什么？", "p": "Fójiào de sìdà yuánsù shì shénme?", "v": "Bốn nguyên tố trong Phật giáo là gì?"}
+{"i": 26646, "pos": "n", "topic": "ct", "t": "他處理了外交事務。", "s": "他处理了外交事务。", "p": "Tā chǔlǐ le wàijiāo shìwù。", "v": "Ngài đã xử lý các công việc ngoại giao."}
+{"i": 35813, "pos": "n", "topic": "cv", "t": "他是工人的領袖。", "s": "他是工人的领袖。", "p": "Tā shì gōngrén de lǐngxiù。", "v": "Ông là lãnh đạo của công nhân."}
+{"i": 51220, "pos": "n", "topic": "kh", "t": "這地區有斷層。", "s": "这地区有断层。", "p": "Zhè dìqū yǒu duàncéng。", "v": "Khu vực này có đứt gãy địa chất."}
+{"i": 52359, "pos": "n", "topic": "tg", "t": "他今年春秋正好。", "s": "他今年春秋正好。", "p": "Tā jīnnián chūnqiū zhèng hǎo。", "v": "Ông ấy năm nay đúng độ tuổi."}
+{"i": 58197, "pos": "n", "topic": "dv", "t": "這是個模型。", "s": "这是个模型。", "p": "Zhè shì gè móxíng。", "v": "Đây là một mô hình."}
+{"i": 58458, "pos": "n", "topic": "kh", "t": "這是一種機械。", "s": "这是一种机械。", "p": "Zhè shì yīzhǒng jīxiè。", "v": "Đây là một loại máy móc."}
+{"i": 58471, "pos": "n", "topic": "ct", "t": "該公司是一個大型機構。", "s": "该公司是一个大型机构。", "p": "Gāi Gōngsī Shì Yīgè Dàxíng Jīgòu。", "v": "Công ty này là một tổ chức lớn."}
+{"i": 68116, "pos": "n", "topic": "kh", "t": "這枚炸彈威力強大。", "s": "这枚炸弹威力强大。", "p": "Zhè Méi Zhàdàn Wēilì Qiángdà。", "v": "Cụm bom này có sức công phá mạnh."}
+{"i": 91884, "pos": "n", "topic": "tg2", "t": "他是我們的英雄。", "s": "他是我们的英雄。", "p": "Tā Shì Wǒmen De Yīngxióng。", "v": "Ông ấy là anh hùng của chúng tôi."}
+{"i": 96241, "pos": "n", "topic": "kh", "t": "衛星可以傳送資料。", "s": "卫星可以传送资料。", "p": "Wèixīng Kěyǐ Chuan Sòng Zīliào。", "v": "Vệ tinh có thể truyền tải dữ liệu."}
+{"i": 105790, "pos": "v", "topic": "cn", "t": "這兩台電腦互相連接。", "s": "这两台电脑互相连接。", "p": "Zhè Liǎng Tái Diànnǎo Hùxiāng Liánjiē。", "v": "Hai chiếc máy tính này được kết nối với nhau."}
+{"i": 110459, "pos": "n", "topic": "tg", "t": "鐵路沿著山脈延伸。", "s": "铁路沿着山脉延伸。", "p": "Tiělù Yánzhe Shānmài Yánshēn。", "v": "Đường sắt chạy dọc theo dãy núi."}
+{"i": 111288, "pos": "v", "topic": "st", "t": "他正在開發新的手機遊戲。", "s": "他正在开发新的手机游戏。", "p": "Tā zhèngzài Kāifā xīn de shǒujī yóuxì。", "v": "Anh ấy đang phát triển một trò chơi điện thoại di động mới."}
+{"i": 98375, "pos": "n", "topic": "hd", "t": "我每天都使用計算機。", "s": "我每天都使用计算机。", "p": "Wǒ měitiān dōu shǐyòng Jìsuànjī。", "v": "Tôi sử dụng máy tính mỗi ngày."}
+{"i": 21629, "pos": "adj", "topic": "mota", "t": "他的行為很唐。", "s": "他的行为很唐。", "p": "Tā de xíngwéi hěn Táng。", "v": "Hành vi của anh ấy rất khoa trương."}
+{"i": 26585, "pos": "n", "topic": "tg", "t": "現在是夏天。", "s": "现在是夏天。", "p": "Xiànzài shì Xiàtiān。", "v": "Hiện tại là mùa hè."}
+{"i": 57286, "pos": "adj", "topic": "dv", "t": "這是一片森林。", "s": "这是一片森林。", "p": "Zhè shì yīpiàn Sēnlín。", "v": "Đây là một khu rừng."}
+{"i": 61764, "pos": "n", "topic": "dv", "t": "公園裡有個小池。", "s": "公园里有个小池。", "p": "Gōngyuán lǐ yǒu gè xiǎo Chí。", "v": "Trong công viên có một cái ao nhỏ."}
+{"i": 67254, "pos": "v", "topic": "hd", "t": "這件事激起了他的興趣。", "s": "这件事激起了他的兴趣。", "p": "Zhè jiàn shì Jī Qǐle Tāde xìngqù。", "v": "Sự việc này đã khơi dậy sự quan tâm của anh ấy."}
+{"i": 69642, "pos": "v", "topic": "an", "t": "他正在燒晚餐。", "s": "他正在烧晚餐。", "p": "Tā zhèngzài Shāo wǎn cān。", "v": "Anh ấy đang nấu bữa tối."}
+{"i": 103036, "pos": "v", "topic": "hd", "t": "她跳過了這個障礙。", "s": "她跳过了这个障碍。", "p": "Tā tiào guò le zhè gè zhàng ài。", "v": "Cô ấy đã nhảy qua được rào cản này."}
+{"i": 103913, "pos": "v", "topic": "dv", "t": "這本書載有他的文章。", "s": "这本书载有他的文章。", "p": "Zhè běn shū zǎi yǒu tā de wénzhāng。", "v": "Cuốn sách này đăng tải bài viết của anh ấy."}
+{"i": 103914, "pos": "v", "topic": "cv", "t": "他載我去公園。", "s": "他载我去公园。", "p": "Tā zài wǒ qù gōngyuán。", "v": "Anh ấy chở tôi đến công viên."}
+{"i": 5947, "pos": "pron", "topic": "khac", "t": "你要什樣的咖啡？", "s": "你要什么样的咖啡？", "p": "Nǐ yào shén yàng de kāfēi?", "v": "Bạn muốn loại cà phê nào?"}
+{"i": 13577, "pos": "n", "topic": "kh", "t": "他被判處五年徒刑。", "s": "他被判處五年徒刑。", "p": "Tā bèi pànfǔ wǔnián túxíng.", "v": "他被判了五年徒刑。"}
+{"i": 25190, "pos": "n", "topic": "yh", "t": "這是一種細菌，稱為埃氏立克體。", "s": "这是一种细菌，称为埃氏立克体。", "p": "Zhè shì yīzhǒng xìjūn, chēng wéi āi shì lìkètǐ.", "v": "这是一种细菌，称为埃氏立克体。"}
+{"i": 26322, "pos": "n", "topic": "nha", "t": "這面牆壁很厚。", "s": "这面牆壁很厚。", "p": "Zhè miàn qiángbì hěn hòu.", "v": "这面墙很厚。"}
+{"i": 35943, "pos": "adj", "topic": "ct", "t": "他是左翼政黨的成員。", "s": "他是左翼政党的成员。", "p": "Tā shì zuǒyì zhèngdǎng de chéngyuán.", "v": "他是左翼政党的成员。"}
+{"i": 45736, "pos": "v", "topic": "chao", "t": "我今天去拜一下老師。", "s": "我今天去拜一下老师。", "p": "Wǒ jīntiān qù BÀI yīxià lǎoshī.", "v": "Hôm nay tôi sẽ đến thăm thầy giáo."}
+{"i": 75904, "pos": "n", "topic": "kt", "t": "這項投資帶來了巨大的利益。", "s": "这项投资带来了巨大的利益。", "p": "Zhè xiàng tóuzī dàoliǎo jùdà DE YÌlì.", "v": "Đầu tư này mang lại lợi ích lớn."}
+{"i": 78900, "pos": "n", "topic": "khac", "t": "我們應該尊重祖輩的教誨。", "s": "我们应该尊重祖辈的教诲。", "p": "Wǒmen yīnggāi zūnzhòng Zǔbèi DE jiàohuì.", "v": "Chúng ta nên tôn trọng lời dạy của tổ tiên."}
+{"i": 96668, "pos": "v", "topic": "kh", "t": "這條裂縫很深。", "s": "这条裂縫很深。", "p": "Zhè tiáo LIÈfèng hěn shēn.", "v": "Chiếc khe nứt này rất sâu."}
+{"i": 113002, "pos": "adj", "topic": "tg2", "t": "隆冬時節。", "s": "隆冬时节。", "p": "LŌNGdōng shíjié.", "v": "Mùa đông khắc nghiệt."}
+{"i": 113003, "pos": "adj", "topic": "mota", "t": "這個活動非常隆盛。", "s": "这个活动非常隆盛。", "p": "Zhè gè huódòng fēicháng Lóngshèng.", "v": "Hoạt động này rất hoành tráng."}
+{"i": 122112, "pos": "n", "topic": "khac", "t": "這是一隻大鼠。", "s": "这是一只大鼠。", "p": "Zhè shì yī zhī dà Shǔ.", "v": "Đây là một con chuột lớn."}
+{"i": 32752, "pos": "adj", "topic": "tt", "t": "今天很寒。", "s": "今天很寒。", "p": "Jīntiān hěn Hán.", "v": "Hôm nay rất lạnh."}
+{"i": 45976, "pos": "v", "topic": "hd", "t": "他持著那本書。", "s": "他持著那本书。", "p": "Tā chízhe nàběn shū.", "v": "Anh ấy đang cầm cuốn sách đó."}
+{"i": 76060, "pos": "n", "topic": "dv", "t": "監獄是監禁罪犯的地方。", "s": "监狱是监禁罪犯的地方。", "p": "Jiānyù shì jiānjī zuìfàn de dìfāng.", "v": "Nhà tù là nơi giam giữ tội phạm."}
+{"i": 76061, "pos": "n", "topic": "dv", "t": "他是監督員。", "s": "他是监督员。", "p": "Tā shì jiàndūyuán.", "v": "Anh ấy là người giám sát."}
+{"i": 82001, "pos": "adj", "topic": "mota", "t": "這本書很簡潔。", "s": "这本书很简洁。", "p": "Zhè běn shū hěn Jiǎnjié。", "v": "Cuốn sách này rất简洁。"}
+{"i": 102085, "pos": "n", "topic": "kh", "t": "電腦的頻率以赫茲為單位。", "s": "电脑的频率以赫兹为单位。", "p": "Diànnǎo de pínliǜ yǐ Hèzī wèi dūnwi.", "v": "Tần số của máy tính được tính bằng hertz."}
+{"i": 117684, "pos": "n", "topic": "nha", "t": "我們在旅館休息。", "s": "我们在旅馆休息。", "p": "Wǒmen zài lǚguǎn xiūxi。", "v": "Chúng tôi đang nghỉ ngơi tại khách sạn."}
+{"i": 10018, "pos": "n", "topic": "khac", "t": "他送了我一儀式。", "s": "他送了我一仪式。", "p": "Tā sòng le wǒ yī Yíshì。", "v": "Ông ấy đã tặng tôi một món quà."}
+{"i": 36622, "pos": "v", "topic": "cx", "t": "我希望明天會晴天。", "s": "我希望明天会晴天。", "p": "Wǒ xīwàng míngtiān huì qíngtiān。", "v": "Tôi hy vọng trời sẽ nắng vào ngày mai."}
+{"i": 48619, "pos": "v", "topic": "cv", "t": "他每天早上操縱股票。", "s": "他每天早上操纵股票。", "p": "Tā měitiān zǎochǎng cāozòng guǎpgǔ。", "v": "Ông ấy điều khiển cổ phiếu mỗi buổi sáng."}
+{"i": 90667, "pos": "n", "topic": "than", "t": "他說我喇舌[ji]。", "s": "他说我喇舌[ji]。", "p": "Tā shuō wǒ Lǎjī.", "v": "Anh ấy nói tôi nói lưỡi."}
+{"i": 90668, "pos": "n", "topic": "than", "t": "他用舌[shé]頭說。", "s": "他用舌头说。", "p": "Tā yòng shé tou shuō.", "v": "Anh ấy dùng lưỡi để nói."}
+{"i": 112456, "pos": "v", "topic": "tg", "t": "天氣降[jiàng]溫。", "s": "天气降温。", "p": "Tiānqì jiàng wēn.", "v": "Thời tiết giảm nhiệt độ."}
+{"i": 112457, "pos": "v", "topic": "khac", "t": "敵軍降[xiáng]。", "s": "敌军投降。", "p": "Díjūn xiáng.", "v": "Địch quân đầu hàng."}
+{"i": 112505, "pos": "v", "topic": "kt", "t": "政府限[xiàn]制了消費。", "s": "政府限制了消费。", "p": "Zhèngfǔ xiàn zhì le xiāofèi.", "v": "Chính phủ đã hạn chế tiêu dùng."}
+{"i": 115361, "pos": "adj", "topic": "vh", "t": "她很靜[jìng]。", "s": "她很静。", "p": "Tā hěn jìng.", "v": "Cô ấy rất yên tĩnh."}
+{"i": 6773, "pos": "v", "topic": "hd", "t": "他低下頭伏在地上。", "s": "他低下头伏在地上。", "p": "Tā dīxià tóu fú zài dìshàng.", "v": "Anh ta cúi đầu xuống đất."}
+{"i": 14581, "pos": "n", "topic": "yh", "t": "他受了創傷。", "s": "他受了创伤。", "p": "Tā shòu le chuāngshāng.", "v": "Anh ta bị thương."}
+{"i": 14582, "pos": "v", "topic": "tg", "t": "他創立了新公司。", "s": "他创立了新公司。", "p": "Tā chuànglì le xīn gōngsī.", "v": "Anh ta đã thành lập một công ty mới."}
+{"i": 37711, "pos": "n", "topic": "nha", "t": "他住在官府。", "s": "他住在官府。", "p": "Tā zhù zài guānfǔ.", "v": "Anh ta sống trong phủ quan."}
+{"i": 40376, "pos": "adv", "topic": "np", "t": "他必須去。", "s": "他必须去。", "p": "Tā bìxū qù.", "v": "Anh ta phải đi."}
+{"i": 46640, "pos": "v", "topic": "hd", "t": "他掉了錢包。", "s": "他掉了钱包。", "p": "Tā diào le qiánbāo.", "v": "Anh ta đã làm rơi ví tiền."}
+{"i": 62868, "pos": "n", "topic": "than", "t": "他的眼睛泡腫了。", "s": "他的眼睛泡肿了。", "p": "Tā de yǎnjing Pāo zhǒng le.", "v": "Mắt anh ấy sưng húm."}
+{"i": 62869, "pos": "v", "topic": "hd", "t": "他喜歡泡茶。", "s": "他喜欢泡茶。", "p": "Tā xǐhuān Pào chá.", "v": "Anh ấy thích pha trà."}
+{"i": 79532, "pos": "adj", "topic": "mota", "t": "這件衣服很秀氣。", "s": "这件衣服很秀气。", "p": "Zhè jiàn yīfú hěn Xiù qì.", "v": "Chiếc áo này rất tinh tế."}
+{"i": 89160, "pos": "n", "topic": "than", "t": "他的腰很痛。", "s": "他的腰很痛。", "p": "Tā de yāo hěn tòng.", "v": "Eo lưng anh ấy rất đau."}
+{"i": 25042, "pos": "adj", "topic": "mota", "t": "這條路很坦。", "s": "这条路很坦。", "p": "Zhè tiáo lù hěn Tǎn.", "v": "Con đường này rất bằng phẳng."}
+{"i": 26238, "pos": "n", "topic": "vh", "t": "他正在寫墨寶。", "s": "他正在写墨宝。", "p": "Tā zhèngzài xiě Mòbǎo.", "v": "Anh ấy đang viết chữ đẹp."}
+{"i": 33044, "pos": "v", "topic": "tg", "t": "我們正在審這個案子。", "s": "我们正在审这个案子。", "p": "Wǒmen zhèngzài Shěn zhège ànzi。", "v": "Chúng tôi đang xem xét vụ án này."}
+{"i": 48240, "pos": "v", "topic": "hd", "t": "他撒了一些鹽在菜上。", "s": "他撒了一些盐在菜上。", "p": "Tā Sā le yīxiē yán zài cài shàng。", "v": "Anh ấy đã rắc một chút muối lên món ăn."}
+{"i": 48241, "pos": "v", "topic": "hd", "t": "她撒了些糖在咖啡裡。", "s": "她撒了些糖在咖啡里。", "p": "Tā Sǎ le xiē táng zài kāfēi lǐ。", "v": "Cô ấy đã rắc một ít đường vào cà phê."}
+{"i": 48703, "pos": "v", "topic": "mota", "t": "這據說是個很美的地方。", "s": "这据说是很漂亮的地方。", "p": "Zhè Jù shuō shì gè hěn měi de dìfāng。", "v": "Người ta nói đây là một nơi rất đẹp."}
+{"i": 57150, "pos": "n", "topic": "mota", "t": "這件衣服是棕色的。", "s": "这件衣服是棕色的。", "p": "Zhè jiàn yīfú shì Zōngsè de。", "v": "Chiếc áo này có màu nâu."}
+{"i": 59293, "pos": "v", "topic": "tg", "t": "我們現在停止工作。", "s": "我们现在停止工作。", "p": "Wǒmen xiànzài Zhǐ tíng gōngzuò。", "v": "Chúng tôi hiện đang dừng công việc."}
+{"i": 63948, "pos": "n", "topic": "tt", "t": "海浪拍打着海岸。", "s": "海浪拍打着海岸。", "p": "Hǎi Làng Pāidázhě Hǎi'àn。", "v": "Dòng sóng biển đập vào bờ biển."}
+{"i": 85682, "pos": "n", "topic": "np", "t": "缺少一個字。", "s": "缺少一个字。", "p": "Qiāokuī Yīgè Zì。", "v": "Thiếu một chữ."}
+{"i": 89472, "pos": "n", "topic": "yh", "t": "他割除了膽囊。", "s": "他割除了胆囊。", "p": "Tā Gēchuóle Dǎn Náng。", "v": "Ông ấy đã cắt bỏ túi mật."}
+{"i": 100910, "pos": "v", "topic": "cv", "t": "他負了一個大項目。", "s": "他负了一个大项目。", "p": "Tā Fùle Yīgè Dà Xiàngmù。", "v": "Ông ấy đã nhận một dự án lớn."}
+{"i": 101584, "pos": "n", "topic": "vh", "t": "他是我們的貴賓。", "s": "他是我们的贵宾。", "p": "Tā Shì Wǒmen De Guìbīn。", "v": "Ông ấy là khách quý của chúng tôi."}
+{"i": 112826, "pos": "n", "topic": "dl", "t": "我們去參觀秦始皇陵。", "s": "我们去参观秦始皇陵。", "p": "Wǒmen Qù Cānguān Qín Shǐhuáng Líng。", "v": "Chúng tôi đi tham quan lăng mộ của Hoàng đế Thanh Shi Huang."}
+{"i": 116253, "pos": "v", "topic": "hd", "t": "我們預先準備了所有東西。", "s": "我们预先准备了所有东西。", "p": "Wǒmen Yùxiān zhǔnbèi le suǒyǒu dōngxi。", "v": "Chúng tôi đã chuẩn bị tất cả mọi thứ trước."}
+{"i": 12107, "pos": "n", "topic": "kb", "t": "這本書是經典。", "s": "这本书是经典。", "p": "Zhè běn shū shì jīngdiǎn。", "v": "Cuốn sách này là kinh điển."}
+{"i": 32459, "pos": "n", "topic": "dd", "t": "這家旅館的住宿費用很高。", "s": "这家旅馆的住宿费用很高。", "p": "Zhè jiā lǚguǎn de zhùsù fèiyòng hěn gāo。", "v": "Chi phí ở khách sạn này rất cao."}
+{"i": 32460, "pos": "n", "topic": "ct", "t": "這兩顆星星屬於同一個宿。", "s": "这两颗星星属于同一个宿。", "p": "Zhè liǎng kē xīngxīng shǔyú tóngyīgè xiù。", "v": "Hai ngôi sao này thuộc về cùng một chòm sao."}
+{"i": 50639, "pos": "n", "topic": "so", "t": "這袋米有五斗。", "s": "这袋米有五斗。", "p": "Zhè dài mǐ yǒu wǔ dǒu。", "v": "Hộp gạo này có năm đấu."}
+{"i": 59763, "pos": "v", "topic": "tg", "t": "他歷了許多困難。", "s": "他历了许多困难。", "p": "Tā Lì le xǔ duō kùn nán。", "v": "Ông đã trải qua nhiều khó khăn."}
+{"i": 80766, "pos": "adj", "topic": "mua", "t": "他很窮，沒有錢買食物。", "s": "他很穷，没有钱买食物。", "p": "Tā hěn qióng, méi yǒu qián mǎi shí wù。", "v": "Ông rất nghèo, không có tiền mua thức ăn."}
+{"i": 89257, "pos": "n", "topic": "dv", "t": "他的腸子很長。", "s": "他的肠子很长。", "p": "Tā de cháng zǐ hěn cháng。", "v": "Ruột của ông rất dài."}
+{"i": 99794, "pos": "v", "topic": "cv", "t": "他正在謀劃一項新計劃。", "s": "他正在谋划一项新计划。", "p": "Tā zhèngzài móu huà yī xiàng xīn jìhuà。", "v": "Ông đang lên kế hoạch cho một dự án mới."}
+{"i": 105308, "pos": "v", "topic": "hd", "t": "這本書透徹地解釋了問題。", "s": "这本书透彻地解释了问题。", "p": "Zhè běn shū tòu chè dì jiě shì le wèntí。", "v": "Cuốn sách này giải thích vấn đề một cách rõ ràng."}
+{"i": 119648, "pos": "v", "topic": "tg2", "t": "兩國為了爭奪資源而鬥。", "s": "两国为了争夺资源而斗。", "p": "Liǎng Guó Wèi Le Zhēng Duó Zīyuán Ér Dòu。", "v": "两国为了争夺资源而斗争。"}
+{"i": 52903, "pos": "adj", "topic": "cx", "t": "他很智，總是能想出好主意。", "s": "他很智，总是能想出好主意。", "p": "Tā Hěn Zhì, Zǒng Shì Néng Xiǎng Chū Hǎo Yìjīu。", "v": "他很聪明，总是能想出好主意。"}
+{"i": 55977, "pos": "v", "topic": "yh", "t": "他染上了重病。", "s": "他染上了重病。", "p": "Tā Rǎn Shàng Lǎng Zhòngbìng。", "v": "他染上了重病。"}
+{"i": 78462, "pos": "adj", "topic": "dv", "t": "這是一種磁鐵。", "s": "这是一种磁铁。", "p": "Zhè Shì Yī Zhǒng Cítiě。", "v": "这是一种磁铁。"}
+{"i": 2361, "pos": "adj", "topic": "khac", "t": "他的計劃不定。", "s": "他的计划不定。", "p": "Tā De Jìhuà Bùdìng。", "v": "他的计划不确定。"}
+{"i": 2533, "pos": "v", "topic": "khac", "t": "他不是醫生。", "s": "他不是医生。", "p": "Tā Bù Shì Yīshēng。", "v": "他不是医生。"}
+{"i": 2534, "pos": "v", "topic": "khac", "t": "他不是故意的。", "s": "他不是故意的。", "p": "Tā Bùshì gùjì de.", "v": "Anh ta không phải cố ý."}
+{"i": 11475, "pos": "n", "topic": "dl", "t": "八字不好，一生多難。", "s": "八字不好，一生多难。", "p": "Bāzì bù hǎo, yīshēng duō nán.", "v": "Nếu ngày sinh không tốt, cả đời sẽ gặp nhiều khó khăn."}
+{"i": 36253, "pos": "adv", "topic": "cx", "t": "他很巴巴地等著。", "s": "他很巴巴地等著。", "p": "Tā hěn Bābā de děng zhe.", "v": "Anh ấy chờ rất mệt mỏi."}
+{"i": 40265, "pos": "v", "topic": "kh", "t": "他心眼好，不會殺人。", "s": "他心眼好，不会杀人。", "p": "Tā xīnyǎn hǎo, bù huì Shārén.", "v": "Tấm lòng của anh ấy tốt, không thể làm hại người khác."}
+{"i": 53993, "pos": "adv", "topic": "khac", "t": "他有所不知。", "s": "他有所不知。", "p": "Tā Yǒusuǒ bù zhī.", "v": "Anh ta không biết điều gì đó."}
+{"i": 60174, "pos": "v", "topic": "tg", "t": "殺人犯被逮捕了。", "s": "杀人犯被逮捕了。", "p": "Shārén fàn bèi dǎbǔ le.", "v": "Tên sát nhân đã bị bắt."}
+{"i": 62778, "pos": "n", "topic": "khac", "t": "這是一種法蘭。", "s": "这是一种法兰。", "p": "Zhè shì yīzhǒng Fǎlán。", "v": "Đây là một mặt bích."}
+{"i": 67289, "pos": "n", "topic": "yh", "t": "他正在服用激素。", "s": "他正在服用激素。", "p": "Tā zhèngzài shòufú jīsù。", "v": "Anh ấy đang dùng hormone."}
+{"i": 69057, "pos": "n", "topic": "dl", "t": "煙花在夜空中綻放。", "s": "烟花在夜空中绽放。", "p": "Yānhuā zài yèkōng zhōng zhàn fàng。", "v": "Pháo hoa nở rộ trong đêm tối."}
+{"i": 70794, "pos": "n", "topic": "khac", "t": "他的狀態良好。", "s": "他的状态良好。", "p": "Tā de zhuàngtài liánghǎo。", "v": "Tình trạng của anh ấy tốt."}
+{"i": 73273, "pos": "n", "topic": "khac", "t": "他是我們的用戶。", "s": "他是我们的用户。", "p": "Tā shì wǒmen de yònghù。", "v": "Anh ấy là khách hàng của chúng tôi."}
+{"i": 74993, "pos": "v", "topic": "khac", "t": "電廠正在發電。", "s": "电厂正在发电。", "p": "Diànchǎng zhèngzài fādiàn。", "v": "Nhà máy điện đang phát điện."}
+{"i": 77721, "pos": "n", "topic": "kh", "t": "我們正在研究石油的化學性質。", "s": "我们正在研究石油的化学性质。", "p": "Wǒmen zhèngzài yánjiū shíyóu de huàxué xìngzhì。", "v": "Chúng tôi đang nghiên cứu về tính chất hóa học của dầu mỏ."}
+{"i": 82795, "pos": "v", "topic": "khac", "t": "這座公園裡有一個紀念雕像。", "s": "这座公园里有一个纪念雕像。", "p": "Zhè zuò gōngyuán lǐ yǒu yīgè jìniàn diāoqiāng。", "v": "Công viên này có một bức tượng kỷ niệm."}
+{"i": 96851, "pos": "n", "topic": "dv", "t": "這座建築裝置了最新的安全系統。", "s": "这座建筑装置了最新的安全系统。", "p": "Zhè zuò jiànzhù zhuāngzhì le zuì xīn de ānquán xìtong。", "v": "Công trình này đã lắp đặt hệ thống an ninh mới nhất."}
+{"i": 98895, "pos": "v", "topic": "khac", "t": "我們將對新產品進行試驗。", "s": "我们将对新产品进行试验。", "p": "Wǒmen jiāng duì xīn chǎnpǐn jìnxíng shìyàn。", "v": "Chúng tôi sẽ thử nghiệm sản phẩm mới."}
+{"i": 105840, "pos": "adj", "topic": "tg", "t": "連續三天的大雨。", "s": "连续三天的大雨。", "p": "Liánxù sān tiān de dà yǔ。", "v": "Mưa lớn kéo dài ba ngày."}
+{"i": 113137, "pos": "n", "topic": "khac", "t": "這條路有很多障礙。", "s": "这条路有很多障碍。", "p": "Zhè tiáo lù yǒu hěnduō zhàng'ài。", "v": "Con đường này có nhiều chướng ngại."}
+{"i": 15224, "pos": "adj", "topic": "than", "t": "他很有勁。", "s": "他很有劲。", "p": "Tā hěn yǒu Jìn。", "v": "Anh ấy rất có sức mạnh."}
+{"i": 15225, "pos": "adj", "topic": "than", "t": "他身壯如牛，非常勁。", "s": "他身壮如牛，非常劲。", "p": "Tā shēn zhuàng rú niú, fēicháng Jìng。", "v": "Anh ta khỏe như trâu, rất mạnh mẽ."}
+{"i": 37445, "pos": "n", "topic": "dv", "t": "這棵樹的幹很粗。", "s": "这棵树的干很粗。", "p": "Zhè kē shù de gàn hěn cū。", "v": "Cây này có thân cây rất to."}
+{"i": 67049, "pos": "n", "topic": "tt", "t": "這裏的潮濕度很高。", "s": "这里的潮湿度很高。", "p": "Zhèlǐ de cháo shī dù hěn gāo。", "v": "Độ ẩm ở đây rất cao."}
+{"i": 70136, "pos": "n", "topic": "dv", "t": "這是新版的書。", "s": "这是新版的书。", "p": "Zhè shì xīn bǎn de shū。", "v": "Đây là phiên bản mới của cuốn sách."}
+{"i": 71202, "pos": "n", "topic": "hd", "t": "他贏得了獎。", "s": "他赢得了奖。", "p": "Tā yíng dé le jiǎng。", "v": "Anh ấy đã giành được giải thưởng."}
+{"i": 78743, "pos": "v", "topic": "mota", "t": "這本書示範了如何做菜。", "s": "这本书示範了如何做菜。", "p": "Zhè běn shū shìfàn le rúhé zuò cài。", "v": "Cuốn sách này cho thấy cách làm món ăn."}
+{"i": 79225, "pos": "v", "topic": "than", "t": "他禁得住痛苦。", "s": "他禁得住痛苦。", "p": "Tā jīn zhùdé tòngtòng。", "v": "Ông ấy chịu đựng được đau khổ."}
+{"i": 79226, "pos": "v", "topic": "cv", "t": "公司禁止员工在工作时间玩手机。", "s": "公司禁止员工在工作时间玩手机。", "p": "Gōngsī jìnzhǐ yuángōng zài gōngzuò shíjiān wán shǒujī。", "v": "Công ty cấm nhân viên chơi điện thoại trong giờ làm việc."}
+{"i": 84056, "pos": "n", "topic": "dv", "t": "蜘蛛用絡網捕蟲。", "s": "蜘蛛用络网捕虫。", "p": "Zhīzhū yòng lào wǎng bǔ chóng。", "v": "Con nhện dùng lưới nhỏ để bắt côn trùng."}
+{"i": 84057, "pos": "v", "topic": "mota", "t": "這件衣服用絡繹不絕的線織成。", "s": "这件衣服用络绎不绝的线织成。", "p": "Zhè jiàn yīfú yòng luò yì bù jué de xiàn zhī chéng。", "v": "Chiếc áo này được dệt bằng những sợi dây quấn quanh liên tục."}
+{"i": 88224, "pos": "adj", "topic": "than", "t": "這個人很肥。", "s": "这个人很肥。", "p": "Zhè gè rén hěn féi。", "v": "Người này rất mập."}
+{"i": 110000, "pos": "n", "topic": "an", "t": "我用鍋煮飯。", "s": "我用锅煮饭。", "p": "Wǒ yòng guō zhǔ fàn。", "v": "Tôi dùng nồi nấu cơm."}
+{"i": 23243, "pos": "adj", "topic": "than", "t": "他態度很嚴。", "s": "他态度很严。", "p": "Tā tàidù hěn yán。", "v": "Anh ta có thái độ rất nghiêm khắc."}
+{"i": 30427, "pos": "n", "topic": "cv", "t": "婦女節快到了。", "s": "妇女节快到了。", "p": "Fùnǚ jié kuài dào le。", "v": "Ngày Quốc tế Phụ nữ sắp đến."}
+{"i": 38331, "pos": "v", "topic": "hd", "t": "他弄壞了這本書。", "s": "他弄坏了这本书。", "p": "Tā lòng huài le zhè běn shū。", "v": "Anh ta đã làm hỏng cuốn sách này."}
+{"i": 48455, "pos": "v", "topic": "hd", "t": "我正在播新聞。", "s": "我正在播新闻。", "p": "Wǒ zhèngzài Bō xīnwén.", "v": "Tôi đang phát sóng tin tức."}
+{"i": 50183, "pos": "n", "topic": "tg2", "t": "他是我的敵人。", "s": "他是我的敌人。", "p": "Tā shì wǒ de Dí rén.", "v": "Ông ta là kẻ thù của tôi."}
+{"i": 45400, "pos": "v", "topic": "hd", "t": "我們一起拍照片。", "s": "我们一起拍照。", "p": "Wǒmen yìqǐ Pāi zhàopiàn.", "v": "Chúng tôi cùng chụp ảnh."}
+{"i": 57747, "pos": "adj", "topic": "mota", "t": "他得到了榮譽。", "s": "他得到了荣誉。", "p": "Tā dédào le Róngyù.", "v": "Ông ta đã đạt được vinh quang."}
+{"i": 67186, "pos": "n", "topic": "dl", "t": "湖澤很美麗。", "s": "湖泽很美丽。", "p": "Hú Zé Hěn Měilì。", "v": "Hồ泽很美丽。"}
+{"i": 85149, "pos": "v", "topic": "hd", "t": "衣服縮水了。", "s": "衣服缩水了。", "p": "Yīfú Suōshuǐle。", "v": "Quần áo bị co lại."}
+{"i": 86584, "pos": "v", "topic": "cv", "t": "他每天都在習練。", "s": "他每天都在习练。", "p": "Tā Měitiān Dōu Zài Xíliàn。", "v": "Anh ấy mỗi ngày đều luyện tập."}
+{"i": 91137, "pos": "n", "topic": "yh", "t": "他得了艾滋病。", "s": "他得了艾滋病。", "p": "Tā Děi Le Àizībìng。", "v": "Anh ấy mắc bệnh AIDS."}
+{"i": 115668, "pos": "n", "topic": "dv", "t": "這件皮衣是用革製成的。", "s": "这件皮衣是用革制成的。", "p": "Zhè Jiàn Píyī Shì Yòng Gé Zhìchéng De。", "v": "Chiếc áo da này được làm từ da động vật."}
+{"i": 36804, "pos": "n", "topic": "nha", "t": "他坐在席上。", "s": "他坐在席上。", "p": "Tā zuò zài xí shàng.", "v": "Ông ta ngồi trên chiếu."}
+{"i": 56644, "pos": "n", "topic": "an", "t": "我喜欢吃桃。", "s": "我喜欢吃桃。", "p": "Wǒ xǐhuān chī táo.", "v": "Tôi thích ăn quả đào."}
+{"i": 70030, "pos": "n", "topic": "nguoi", "t": "我的父亲是一位医生。", "s": "我的父亲是一位医生。", "p": "Wǒ de fùqīn shì yī wèi yīshēng.", "v": "Cha tôi là một bác sĩ."}
+{"i": 70801, "pos": "adj", "topic": "cx", "t": "他很狂。", "s": "他很狂。", "p": "Tā hěn kuáng.", "v": "Ông ta rất cuồng."}
+{"i": 72254, "pos": "n", "topic": "vh", "t": "她正在弹琴。", "s": "她正在弹琴。", "p": "Tā zhèngzài dàn qín.", "v": "Cô ấy đang chơi đàn."}
+{"i": 104566, "pos": "v", "topic": "cv", "t": "他辭了職，開始創業。", "s": "他辞了职，开始创业。", "p": "Tā Cíle Zhí, Kāishǐ Chūyè。", "v": "Anh ta đã từ chức và bắt đầu khởi nghiệp."}
+{"i": 7788, "pos": "v", "topic": "than", "t": "他依賴他的朋友。", "s": "他依赖他的朋友。", "p": "Tā Yīlài Tāde Péngyǒu。", "v": "Anh ta dựa vào bạn bè của mình."}
+{"i": 8685, "pos": "v", "topic": "tg", "t": "我們等著看天候。", "s": "我们等着看天候。", "p": "Wǒmen Děngzhe Kàn Tiānhòu。", "v": "Chúng tôi chờ đợi để quan sát thời tiết."}
+{"i": 17430, "pos": "adj", "topic": "than", "t": "他現在很危險。", "s": "他现在很危险。", "p": "Tā Xiànzài Hěn Wēixiǎn。", "v": "Anh ta hiện đang ở trong tình trạng nguy hiểm."}
+{"i": 26538, "pos": "n", "topic": "tg2", "t": "祝你壽命長長。", "s": "祝你寿命长长。", "p": "Zhù Nǐ Shòumìng Zhǎnghǎng。", "v": "Chúc bạn sống lâu trăm tuổi."}
+ 
