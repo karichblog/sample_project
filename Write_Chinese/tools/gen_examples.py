@@ -3,7 +3,7 @@
 Tạo câu ví dụ + từ loại + chủ đề cho các từ CVDICT bằng Ollama chạy trên máy bạn.
 
 Cách dùng (chạy trong thư mục gốc của repo):
-    ollama pull qwen2.5:7b
+    ollama pull qwen2.5:14b
     python3 tools/gen_examples.py                      # chạy toàn bộ, tiếp tục từ chỗ dừng
     python3 tools/gen_examples.py --limit 2000         # chỉ làm 2000 từ thông dụng nhất tiếp theo
     python3 tools/gen_examples.py --model qwen2.5:14b  # model khác (chậm hơn, tốt hơn)
