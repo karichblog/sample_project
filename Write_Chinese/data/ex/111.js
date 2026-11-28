@@ -1,0 +1,1 @@
+window.__EX&&__EX(111,{"111862":["我們要防止病毒。","我们要防止病毒。","Wǒmen yào fángzhǐ bìngduì.","Chúng tôi phải đề phòng virus."],"111288":["他正在開發新的手機遊戲。","他正在开发新的手机游戏。","Tā zhèngzài Kāifā xīn de shǒujī yóuxì。","Anh ấy đang phát triển một trò chơi điện thoại di động mới."]});

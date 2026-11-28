@@ -1,1 +1,1 @@
-window.__EX&&__EX(68,{"68498":["他無工作。","他无工作。","Tā wú gōngzuò.","Ông ấy không có công việc."]});
+window.__EX&&__EX(68,{"68498":["他無工作。","他无工作。","Tā wú gōngzuò.","Ông ấy không có công việc."],"68948":["他说得果然很好。","他说得果然很好。","Tā shuō de guǒrán hěnhǎo。","Anh ấy nói đúng là rất tốt."],"68205":["那是一隻烏鴉。","那是一只乌鸦。","Nà shì yī zhǐ Wū yā.","Đó là một con quạ."],"68509":["這是一個無人的公園。","这是一个无人的公园。","Zhè shì yīgè wúrén de gōngyuán。","Đây là một công viên không người."],"68116":["這枚炸彈威力強大。","这枚炸弹威力强大。","Zhè Méi Zhàdàn Wēilì Qiángdà。","Cụm bom này có sức công phá mạnh."]});

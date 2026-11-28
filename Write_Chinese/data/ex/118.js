@@ -1,0 +1,1 @@
+window.__EX&&__EX(118,{"118871":["他斷了腿骨。","他断了腿骨。","Tā duànle tuǐgǔ。","Ông ấy đã gãy xương đùi."],"118758":["他驚呆了。","他惊呆了。","Tā Jīng Dāi Le。","Anh ta bị sốc và ngây người."],"118045":["這件商品的價格是五百馬克。","这件商品的价格是五百马克。","Zhè jiàn shāngpǐn de jiàgé shì wǔbǎi mǎkè。","Giá của món hàng này là 500 mark."],"118728":["他去驗血。","他去验血。","Tā qù yànxiě.","Ông ấy đi kiểm tra máu."]});

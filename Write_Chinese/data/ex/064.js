@@ -1,0 +1,1 @@
+window.__EX&&__EX(64,{"64152":["台灣與大陸之間有著著名的台灣海峽。","台湾与大陆之间有着著名的台湾海峡。","Tái wān yǔ dàlù zhī jiān yǒu zhe zhùmíng de Tái wān hǎixiá。","Đài Loan và lục địa Trung Quốc có eo biển nổi tiếng là eo biển Đài Loan."],"64430":["他消磨了整個下午。","他消磨了整个下午。","Tā xiāo mó le zhěnggè xiàwǔ。","Anh ta đã tiêu phí cả buổi chiều."]});

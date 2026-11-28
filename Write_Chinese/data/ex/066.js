@@ -1,0 +1,1 @@
+window.__EX&&__EX(66,{"66678":["漢字很難學。","汉字很难学。","Hàn zì hěn nán xué。","Hán字很難學。"],"66215":["這條路很滑，小心滑倒。","这条路很滑，小心滑倒。","Zhè tiáo lù hěn huá, xiǎoxīn huá dǎo.","Con đường này rất trơn, cẩn thận kẻo trượt ngã."]});

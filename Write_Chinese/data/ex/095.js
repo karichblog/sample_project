@@ -1,0 +1,1 @@
+window.__EX&&__EX(95,{"95142":["這道菜含有蛋白。","这道菜含有蛋白。","Zhè dào cài hán yǒu dànbái。","Món ăn này chứa lòng trắng trứng."],"95127":["他吃了一個雞蛋。","他吃了一个鸡蛋。","Tā Chīle Yīgè Jīdàn。","Ông ta đã ăn một quả trứng gà."]});
