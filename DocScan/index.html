@@ -1,1 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công Cụ Scan Giấy Tờ Hồ Sơ Chuẩn (Web App)</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Thư viện jsPDF và JSZip qua CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- OpenCV.js hỗ trợ phát hiện 4 góc & duỗi thẳng phối cảnh -->
+  <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady()"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📄</span>
+      <div>
+        <h1>DocScan Pro Web</h1>
+        <p>Scan giấy tờ theo mẫu quy định • Tự động 4 góc OpenCV • Ghép 2 mặt A4 • Xuất PDF/ZIP</p>
+      </div>
+    </div>
+    <div class="status-badge" id="cvStatus">⏳ Đang tải OpenCV.js...</div>
+  </header>
 
+  <main class="container">
+    <!-- Cột trái: Thiết lập mẫu & Xử lý -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>1. Chọn chế độ & Mẫu giấy tờ</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-mode="single">📄 Scan 1 trang / Ảnh</button>
+          <button class="tab-btn" data-mode="duplex">🪪 Ghép 2 mặt lên A4</button>
+        </div>
+
+        <div id="singleTemplateBox" class="form-group">
+          <label for="templateSelect">Mẫu kích thước quy định:</label>
+          <select id="templateSelect">
+            <option value="passport" data-w="125" data-h="88">Hộ chiếu / Passport (125 x 88 mm)</option>
+            <option value="id_card" data-w="85.6" data-h="53.98">CCCD / Bằng lái xe ID-1 (85.6 x 53.98 mm)</option>
+            <option value="photo_4x6" data-w="40" data-h="60">Ảnh chân dung 4x6 cm (40 x 60 mm)</option>
+            <option value="photo_3x4" data-w="30" data-h="40">Ảnh chân dung 3x4 cm (30 x 40 mm)</option>
+            <option value="a4_portrait" data-w="210" data-h="297">Hồ sơ A4 Dọc (210 x 297 mm)</option>
+            <option value="a4_landscape" data-w="297" data-h="210">Hồ sơ A4 Ngang (297 x 210 mm)</option>
+            <option value="free" data-w="0" data-h="0">Tự do (Theo 4 góc đã chọn)</option>
+          </select>
+        </div>
+
+        <div id="duplexOptionsBox" class="form-group hidden">
+          <label for="duplexLayout">Bố cục ghép 2 mặt trên trang A4:</label>
+          <select id="duplexLayout">
+            <option value="vertical">Xếp dọc trên / dưới (Căn giữa chuẩn hành chính)</option>
+            <option value="horizontal">Xếp ngang trái / phải</option>
+          </select>
+          <label class="checkbox-row">
+            <input type="checkbox" id="drawCardBorder" checked />
+            <span>Vẽ viền mảnh quanh thẻ để dễ cắt</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Tải ảnh & Căn chỉnh 4 góc</h2>
+        <div id="singleUploadGroup">
+          <label class="file-drop" for="fileSingle">
+            <span>📁 Chọn ảnh giấy tờ (JPG, PNG, WEBP)</span>
+            <input type="file" id="fileSingle" accept="image/*" />
+          </label>
+        </div>
+
+        <div id="duplexUploadGroup" class="hidden">
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-side="front">Mặt trước</button>
+            <button class="sub-tab" data-side="back">Mặt sau</button>
+          </div>
+          <label class="file-drop" id="dropFront" for="fileFront">
+            <span>🪪 Tải ảnh MẶT TRƯỚC</span>
+            <input type="file" id="fileFront" accept="image/*" />
+          </label>
+          <label class="file-drop hidden" id="dropBack" for="fileBack">
+            <span>🪪 Tải ảnh MẶT SAU</span>
+            <input type="file" id="fileBack" accept="image/*" />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn secondary" id="btnAutoDetect">✨ Tự tìm 4 góc</button>
+          <button class="btn secondary" id="btnRotate90">🔄 Xoay 90°</button>
+          <button class="btn secondary" id="btnResetCorners">↺ Đặt lại góc</button>
+        </div>
+        <p class="hint">Mẹo: Kéo 4 điểm tròn màu xanh trên ảnh bên phải để khớp chính xác 4 góc giấy tờ.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Bộ lọc & Chất lượng Scan</h2>
+        <div class="form-group">
+          <label for="filterMode">Chế độ màu:</label>
+          <select id="filterMode">
+            <option value="original">Ảnh gốc (Giữ màu tự nhiên)</option>
+            <option value="magic" selected>Magic Color (Tăng nét, sáng nền)</option>
+            <option value="bw">Tài liệu Trắng Đen (B&W Scan)</option>
+            <option value="gray">Thang xám (Grayscale)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Độ sáng: <span id="brightnessVal">10</span></label>
+          <input type="range" id="brightnessRange" min="-60" max="60" value="10" />
+        </div>
+        <div class="form-group">
+          <label>Độ tương phản: <span id="contrastVal">20</span></label>
+          <input type="range" id="contrastRange" min="-50" max="80" value="20" />
+        </div>
+
+        <button class="btn primary full" id="btnAddToBatch">➕ Thêm vào danh sách hồ sơ</button>
+      </section>
+    </aside>
+
+    <!-- Cột giữa & phải: Khu vực chỉnh góc + Xem trước kết quả -->
+    <section class="workspace">
+      <div class="canvas-grid">
+        <div class="card canvas-card">
+          <div class="card-header">
+            <h3 id="editorTitle">Ảnh gốc & Khung 4 góc</h3>
+            <span class="badge">Kéo 4 góc để căn chỉnh</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="sourceCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card canvas-card">
+          <div class="card-header">
+            <h3>Kết quả sau khi duỗi thẳng & xử lý</h3>
+            <span class="badge success" id="outputDimBadge">Chưa có ảnh</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách trang hồ sơ đã scan -->
+      <div class="card batch-card">
+        <div class="batch-header">
+          <div>
+            <h2>4. Bộ hồ sơ đã scan (<span id="batchCount">0</span> trang)</h2>
+            <p class="hint">Sắp xếp, kiểm tra các trang trước khi xuất file PDF hoặc đóng gói ZIP.</p>
+          </div>
+          <div class="export-actions">
+            <button class="btn secondary" id="btnClearBatch">🗑️ Xóa tất cả</button>
+            <button class="btn primary" id="btnExportPdf">📕 Xuất 1 file PDF</button>
+            <button class="btn accent" id="btnExportZip">📦 Tải trọn bộ .ZIP</button>
+          </div>
+        </div>
+        <div id="batchList" class="batch-list">
+          <div class="empty-state">Chưa có trang nào trong bộ hồ sơ. Hãy tải ảnh lên và nhấn <strong>"Thêm vào danh sách hồ sơ"</strong>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
