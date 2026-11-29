@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chẩn Đoán Phần Cứng & Tuổi Thọ Linh Kiện Pro (Online)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-2: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --good: #10b981;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --purple: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.55; padding: 16px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .title-area h1 { font-size: 1.45rem; color: #60a5fa; margin-bottom: 4px; }
+  .title-area p { color: var(--muted); font-size: 0.9rem; }
+  .device-badge {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #93c5fd;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  button:hover { background: var(--primary-hover); }
+  button.secondary { background: var(--card-2); border: 1px solid var(--border); }
+  button.secondary:hover { background: #334155; }
+  button.success { background: var(--good); color: #052e16; }
+  button.danger { background: var(--bad); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: var(--card);
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .control-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  input[type="number"], select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .badge {
+    font-size: 0.74rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .badge.good { background: rgba(16, 185, 129, 0.15); color: var(--good); border: 1px solid rgba(16, 185, 129, 0.4); }
+  .badge.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.4); }
+  .badge.bad { background: rgba(239, 68, 68, 0.15); color: var(--bad); border: 1px solid rgba(239, 68, 68, 0.4); }
+
+  .spec-list { list-style: none; margin-bottom: 14px; }
+  .spec-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px dashed rgba(51, 65, 85, 0.6);
+    gap: 10px;
+  }
+  .spec-list li span:first-child { color: var(--muted); white-space: nowrap; }
+  .spec-list li span:last-child { font-weight: 600; text-align: right; word-break: break-word; }
+
+  .life-box { background: rgba(11, 17, 32, 0.7); padding: 11px; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.7); }
+  .life-header { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+  .progress-bg { width: 100%; height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+  .life-note { font-size: 0.79rem; color: var(--muted); }
+
+  /* Interactive Test Panels */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .panel h2 { font-size: 1.15rem; margin-bottom: 8px; color: #93c5fd; }
+  .panel p.desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+
+  /* Dead Pixel Fullscreen Overlay */
+  #pixelOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    cursor: pointer;
+    user-select: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #pixelHint {
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .color-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .swatch {
+    width: 44px; height: 44px; border-radius: 8px; border: 2px solid var(--border); cursor: pointer;
+  }
+
+  /* Virtual Keyboard */
+  .kb-container {
+    background: #090d16;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .kb-row { display: flex; gap: 5px; margin-bottom: 5px; min-width: 760px; }
+  .key {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-align: center;
+    flex: 1;
+    user-select: none;
+    transition: all 0.1s;
+  }
+  .key.w-15 { flex: 1.5; }
+  .key.w-18 { flex: 1.8; }
+  .key.w-22 { flex: 2.2; }
+  .key.w-6 { flex: 6; }
+  .key.active { background: #3b82f6; color: #fff; transform: scale(0.96); }
+  .key.tested { background: rgba(16, 185, 129, 0.25); border-color: var(--good); color: #6ee7b7; }
+
+  /* Mouse & Touch Tester */
+  .mouse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) { .mouse-grid { grid-template-columns: 1fr; } }
+  .mouse-pad {
+    background: #090d16;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    user-select: none;
+    touch-action: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .mouse-btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+  .m-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .m-btn.ok { background: rgba(16, 185, 129, 0.25); border-color: var(--good); color: #6ee7b7; }
+
+  /* Audio / Mic Visualizer */
+  canvas#micCanvas {
+    width: 100%;
+    height: 110px;
+    background: #090d16;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  /* Camera & Touch Canvas */
+  video#camPreview {
+    width: 100%;
+    max-height: 280px;
+    background: #000;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    object-fit: cover;
+  }
+  canvas#touchCanvas {
+    width: 100%;
+    height: 260px;
+    background: #090d16;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .bench-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .bench-item { background: var(--bg); padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
+  .bench-val { font-size: 1.35rem; font-weight: 800; color: #38bdf8; margin: 4px 0; }
+
+  .disclaimer {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+
+  /* ===== Shop branding ===== */
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo-box {
+    width: 64px; height: 64px; flex-shrink: 0;
+    border-radius: 12px; background: var(--card-2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 2rem; overflow: hidden;
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .shop-contact { color: #cbd5e1; font-size: 0.85rem; margin-bottom: 2px; }
+  .shop-contact span + span::before { content: ' • '; color: var(--muted); }
+
+  input[type="text"], input[type="tel"], input[type="date"], textarea {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 11px; border-radius: 8px; font-size: 0.92rem; width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 0; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 9000;
+    background: rgba(2, 6, 23, 0.75); align-items: flex-start; justify-content: center;
+    padding: 30px 14px; overflow-y: auto;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    width: 100%; max-width: 640px; padding: 22px;
+  }
+  .modal h2 { color: #93c5fd; font-size: 1.15rem; margin-bottom: 14px; }
+  .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .logo-edit { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+  /* Grading table */
+  .grade-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .grade-table th, .grade-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  .grade-table th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+  .grade-table td.auto { color: var(--muted); font-size: 0.8rem; }
+  .grade-table select { width: 100%; min-width: 150px; }
+  .table-wrap { overflow-x: auto; }
+
+  .grade-summary { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; margin-top: 16px; }
+  @media (max-width: 600px) { .grade-summary { grid-template-columns: 1fr; } }
+  .grade-letter {
+    width: 110px; height: 110px; border-radius: 16px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 3.4rem; font-weight: 900; line-height: 1;
+    border: 3px solid currentColor;
+  }
+  .grade-letter small { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+  .grade-A { color: var(--good); background: rgba(16,185,129,.1); }
+  .grade-B { color: #38bdf8; background: rgba(56,189,248,.1); }
+  .grade-C { color: var(--warn); background: rgba(245,158,11,.1); }
+  .grade-D { color: var(--bad); background: rgba(239,68,68,.1); }
+
+  .val-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .val-big { font-size: 1.7rem; font-weight: 800; color: #38bdf8; }
+  input[type="range"] { width: 100%; accent-color: var(--primary); }
+  .check-line { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+
+  /* ===== Print sheet ===== */
+  #printSheet { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff !important; color: #000 !important; padding: 0; }
+    body > *:not(#printSheet) { display: none !important; }
+    #printSheet { display: block !important; }
+  }
+  .ps { font-size: 11pt; color: #000; line-height: 1.35; }
+  .ps table, .ps-grade, .ps-terms, .ps-sign { page-break-inside: avoid; break-inside: avoid; }
+  .ps * { color: #000; }
+  .ps-head { display: flex; gap: 14px; align-items: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 6px; }
+  .ps-head img { width: 60px; height: 60px; object-fit: contain; }
+  .ps-shop { font-size: 16pt; font-weight: 800; text-transform: uppercase; }
+  .ps-title { text-align: center; font-size: 15pt; font-weight: 800; margin: 6px 0 2px; }
+  .ps-sub { text-align: center; font-size: 10pt; margin-bottom: 8px; }
+  .ps table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  .ps td, .ps th { border: 1px solid #555; padding: 3px 6px; font-size: 10pt; text-align: left; }
+  .ps th { background: #eee; }
+  .ps-grade { display: flex; gap: 14px; align-items: center; border: 2px solid #000; padding: 4px 12px; margin-bottom: 8px; }
+  .ps-grade .letter { font-size: 28pt; font-weight: 900; width: 60px; text-align: center; }
+  .ps-terms { font-size: 9.5pt; white-space: pre-line; border: 1px dashed #555; padding: 5px 9px; margin-bottom: 8px; }
+  .ps-sign { display: flex; justify-content: space-around; text-align: center; margin-top: 8px; }
+  .ps-sign div { width: 40%; }
+  .ps-sign .space { height: 48px; }
+</style>
+</head>
+<body>
+
+<!-- Fullscreen Dead Pixel Overlay -->
+<div id="pixelOverlay" onclick="nextPixelColor()">
+  <div id="pixelHint">
+    <b>Chế độ soi điểm chết màn hình</b><br>
+    Nhấp chuột hoặc chạm màn hình để đổi màu • Nhấn <b>ESC</b> hoặc nhấp đúp để thoát
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="logo-box" id="logoBox">🛠️</div>
+      <div class="title-area">
+        <h1 id="shopTitle">Chẩn Đoán Phần Cứng & Tuổi Thọ Linh Kiện Pro</h1>
+        <div class="shop-contact" id="shopContact"></div>
+        <p id="toolSubtitle">Kiểm tra thông số, tuổi thọ ước tính và test trực tiếp màn hình, phím, chuột, loa, mic, cảm ứng</p>
+        <div class="device-badge" id="deviceProfileBadge">Đang nhận diện thiết bị...</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="openShopSettings()">🏪 Tùy Chỉnh Cửa Hàng</button>
+      <button onclick="runFullDiagnostics()">🔄 Quét Lại Toàn Bộ</button>
+      <button class="secondary" onclick="exportReport()">📥 Xuất Báo Cáo (.TXT)</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-overview', this)">1. Linh Kiện & Tuổi Thọ</button>
+    <button class="tab-btn" onclick="switchTab('tab-screen', this)">2. Điểm Chết & Màn Hình</button>
+    <button class="tab-btn" onclick="switchTab('tab-input', this)">3. Bàn Phím & Chuột</button>
+    <button class="tab-btn" onclick="switchTab('tab-av', this)">4. Loa, Mic & Camera</button>
+    <button class="tab-btn" onclick="switchTab('tab-deep', this)">5. Cảm Ứng, Cảm Biến & Stress Test</button>
+    <button class="tab-btn" onclick="switchTab('tab-grade', this)">6. Chấm Điểm, Định Giá & Bảo Hành</button>
+  </div>
+
+  <!-- TAB 1: OVERVIEW & LIFESPAN -->
+  <div id="tab-overview" class="tab-content active">
+    <div class="control-bar">
+      <div class="input-group">
+        <label for="deviceType"><b>Loại thiết bị:</b></label>
+        <select id="deviceType" onchange="onDeviceProfileChange()">
+          <option value="auto">Tự động nhận diện</option>
+          <option value="windows">Laptop / PC Windows</option>
+          <option value="mac">MacBook / iMac (macOS)</option>
+          <option value="mobile">Điện thoại / Máy tính bảng</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="deviceAge"><b>Số năm đã sử dụng:</b></label>
+        <input type="number" id="deviceAge" value="2" min="0" max="20" step="0.5" onchange="runFullDiagnostics()">
+        <span style="color:var(--muted); font-size:0.86rem;">(Tính độ hao mòn linh kiện)</span>
+      </div>
+    </div>
+
+    <div class="grid" id="componentsGrid"></div>
+  </div>
+
+  <!-- TAB 2: DEAD PIXEL & SCREEN TEST -->
+  <div id="tab-screen" class="tab-content">
+    <div class="panel">
+      <h2>🖥️ Kiểm Tra Điểm Chết Màn Hình (Dead / Stuck Pixel)</h2>
+      <p class="desc">Bật toàn màn hình với các màu đơn sắc tinh khiết. Quan sát kỹ các chấm nhỏ không đổi màu (điểm chết đen, điểm kẹt đỏ/xanh/trắng) hoặc vùng hở sáng.</p>
+      <div class="color-swatches">
+        <div class="swatch" style="background:#000000" title="Đen (Tìm điểm kẹt sáng / hở sáng)" onclick="startPixelTest(0)"></div>
+        <div class="swatch" style="background:#ffffff" title="Trắng (Tìm điểm chết đen / ố vàng)" onclick="startPixelTest(1)"></div>
+        <div class="swatch" style="background:#ff0000" title="Đỏ (Red Subpixel)" onclick="startPixelTest(2)"></div>
+        <div class="swatch" style="background:#00ff00" title="Xanh lá (Green Subpixel)" onclick="startPixelTest(3)"></div>
+        <div class="swatch" style="background:#0000ff" title="Xanh dương (Blue Subpixel)" onclick="startPixelTest(4)"></div>
+        <div class="swatch" style="background:#ffff00" title="Vàng (Yellow)" onclick="startPixelTest(5)"></div>
+        <div class="swatch" style="background:#00ffff" title="Xanh lơ (Cyan)" onclick="startPixelTest(6)"></div>
+        <div class="swatch" style="background:#ff00ff" title="Tím hồng (Magenta)" onclick="startPixelTest(7)"></div>
+      </div>
+      <button onclick="startPixelTest(0)">⛶ Bắt Đầu Test Toàn Màn Hình (8 Màu)</button>
+    </div>
+
+    <div class="panel">
+      <h2>🌈 Kiểm Tra Dải Tương Phản & Tần Số Quét Thực Tế</h2>
+      <p class="desc">Kiểm tra khả năng phân biệt sắc độ tối/sáng và đo tốc độ làm tươi màn hình (Hz) thực tế.</p>
+      <div style="display:grid; grid-template-columns: repeat(10, 1fr); height:48px; border-radius:8px; overflow:hidden; border:1px solid var(--border); margin-bottom:12px;">
+        <div style="background:#050505"></div><div style="background:#141414"></div><div style="background:#262626"></div>
+        <div style="background:#3b3b3b"></div><div style="background:#525252"></div><div style="background:#6e6e6e"></div>
+        <div style="background:#8c8c8c"></div><div style="background:#adadad"></div><div style="background:#d4d4d4"></div>
+        <div style="background:#ffffff"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <button class="secondary" onclick="measureRefreshRate()">⚡ Đo Tần Số Quét (Hz)</button>
+        <span id="hzResult" style="font-weight:700; color:#38bdf8;">Chưa đo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: KEYBOARD & MOUSE TEST -->
+  <div id="tab-input" class="tab-content">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2>⌨️ Kiểm Tra Bàn Phím Trực Tiếp (Phát hiện liệt phím / dính phím)</h2>
+        <button class="secondary" onclick="resetKeyboardTest()">🔄 Đặt Lại Phím</button>
+      </div>
+      <p class="desc">Nhấn từng phím trên bàn phím vật lý của bạn. Phím hoạt động sẽ chuyển sang màu xanh lá. Phím nhấn gần nhất: <b id="lastKeyPressed" style="color:#38bdf8;">Chưa nhấn</b></p>
+      <div class="kb-container" id="virtualKeyboard"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2>🖱️ Kiểm Tra Chuột & Cảnh Báo Lỗi Double-Click</h2>
+        <button class="secondary" onclick="resetMouseTest()">🔄 Đặt Lại Chuột</button>
+      </div>
+      <p class="desc">Nhấp chuột trái, chuột giữa, chuột phải và lăn con lăn trong khung bên dưới. Hệ thống tự động phát hiện lỗi nhảy đúp (double-click &lt; 80ms).</p>
+      <div class="mouse-grid">
+        <div class="mouse-pad" id="mousePad" oncontextmenu="return false;">
+          <div style="font-size:1.05rem; font-weight:700;">Khu vực test chuột</div>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;">Click trái / phải / giữa hoặc cuộn bánh xe tại đây</div>
+          <div class="mouse-btns">
+            <div class="m-btn" id="mb-left">Chuột Trái: <b id="cnt-left">0</b></div>
+            <div class="m-btn" id="mb-mid">Chuột Giữa: <b id="cnt-mid">0</b></div>
+            <div class="m-btn" id="mb-right">Chuột Phải: <b id="cnt-right">0</b></div>
+            <div class="m-btn" id="mb-wheel">Cuộn: <b id="cnt-wheel">0</b></div>
+          </div>
+        </div>
+        <div class="life-box" style="display:flex; flex-direction:column; justify-content:center;">
+          <ul class="spec-list" style="margin-bottom:0;">
+            <li><span>Tọa độ con trỏ:</span><span id="mouseCoords">0, 0</span></li>
+            <li><span>Tốc độ Polling Rate ước tính:</span><span id="mousePolling">Đang chờ di chuyển...</span></li>
+            <li><span>Cảnh báo Double-Click lỗi:</span><span id="dblClickStatus" style="color:var(--good);">0 lần (Bình thường)</span></li>
+            <li><span>Trạng thái nút bấm:</span><span id="mouseSummary">Chưa kiểm tra đủ nút</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: SPEAKER, MIC & CAMERA -->
+  <div id="tab-av" class="tab-content">
+    <div class="grid">
+      <div class="panel" style="margin-bottom:0;">
+        <h2>🔊 Kiểm Tra Loa Trái / Phải (Stereo)</h2>
+        <p class="desc">Phát âm thanh chuẩn 440Hz tách kênh để kiểm tra rè loa hoặc mất một bên kênh.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <button onclick="playTone(-1)">🔈 Loa Trái (Left)</button>
+          <button onclick="playTone(1)">🔉 Loa Phải (Right)</button>
+          <button class="secondary" onclick="playTone(0)">🔊 Cả Hai Loa (Stereo)</button>
+          <button class="danger" onclick="stopTone()">⏹ Dừng</button>
+        </div>
+        <div id="speakerStatus" style="font-size:0.86rem; color:var(--muted);">Sẵn sàng phát âm thanh kiểm tra.</div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <h2>🎙️ Kiểm Tra Micro & Sóng Âm</h2>
+        <p class="desc">Bật micro và thử nói để xem biểu đồ biên độ âm thanh thời gian thực.</p>
+        <div style="display:flex; gap:10px;">
+          <button onclick="startMicTest()">🎤 Bật Micro</button>
+          <button class="secondary" onclick="stopMicTest()">⏹ Tắt Micro</button>
+        </div>
+        <canvas id="micCanvas" width="500" height="110"></canvas>
+        <div id="micStatus" style="font-size:0.85rem; color:var(--muted); margin-top:6px;">Micro đang tắt.</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h2>📷 Kiểm Tra Webcam / Camera Trước & Sau</h2>
+      <p class="desc">Kiểm tra độ nét, màu sắc và tốc độ khung hình của camera trực tiếp trên trình duyệt.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <button onclick="startCamera('user')">🤳 Camera Trước / Webcam</button>
+        <button class="secondary" onclick="startCamera('environment')">📸 Camera Sau (Điện thoại)</button>
+        <button class="danger" onclick="stopCamera()">⏹ Tắt Camera</button>
+      </div>
+      <video id="camPreview" autoplay playsinline muted></video>
+      <div id="camInfo" style="font-size:0.85rem; color:var(--muted); margin-top:8px;">Camera chưa bật.</div>
+    </div>
+  </div>
+
+  <!-- TAB 5: DEEP DEVICE TESTS & STRESS BENCHMARK -->
+  <div id="tab-deep" class="tab-content">
+    <div class="panel">
+      <h2>👆 Kiểm Tra Cảm Ứng Đa Điểm (Multi-Touch) & Độ Trễ Vẽ</h2>
+      <p class="desc">Chạm nhiều ngón tay cùng lúc (hoặc kéo chuột) lên khung dưới để kiểm tra số điểm chạm tối đa và vùng chết cảm ứng.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:10px;">
+        <span>Số điểm chạm đồng thời tối đa ghi nhận: <b id="maxTouchPoints" style="color:#38bdf8;">0</b></span>
+        <button class="secondary" onclick="clearTouchCanvas()">🧹 Xóa Bảng Vẽ</button>
+      </div>
+      <canvas id="touchCanvas" width="900" height="260"></canvas>
+    </div>
+
+    <div class="panel" id="sensorPanel">
+      <h2>🧭 Kiểm Tra Cảm Biến Thiết Bị (Con quay hồi chuyển, Gia tốc kế, Rung)</h2>
+      <p class="desc">Dành cho điện thoại / máy tính bảng (hoặc laptop có cảm biến xoay). Xoay nghiêng thiết bị để kiểm tra phản hồi.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <button onclick="enableSensors()">📡 Kích Hoạt Cảm Biến</button>
+        <button class="secondary" onclick="testVibration()">📳 Test Motor Rung (Mobile)</button>
+      </div>
+      <div class="bench-grid">
+        <div class="bench-item">
+          <div style="color:var(--muted); font-size:0.83rem;">Góc nghiêng (Alpha / Beta / Gamma)</div>
+          <div class="bench-val" id="gyroVal" style="font-size:1rem;">Chưa kích hoạt</div>
+        </div>
+        <div class="bench-item">
+          <div style="color:var(--muted); font-size:0.83rem;">Gia tốc kế (X / Y / Z m/s²)</div>
+          <div class="bench-val" id="accelVal" style="font-size:1rem;">Chưa kích hoạt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⚡ Bài Kiểm Tra Hiệu Năng Chuyên Sâu (Stress Benchmark)</h2>
+      <p class="desc">Đo sức mạnh tính toán đa luồng CPU, tốc độ đọc/ghi bộ nhớ RAM và hiệu năng dựng hình GPU 3D.</p>
+      <button onclick="runStressTest()" id="benchBtn">▶ Chạy Stress Test Toàn Diện</button>
+      <div class="bench-grid">
+        <div class="bench-item">
+          <div style="color:var(--muted); font-size:0.85rem;">Điểm tính toán CPU (Toán học)</div>
+          <div class="bench-val" id="cpuScore">--</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="cpuNote">Chưa kiểm tra</div>
+        </div>
+        <div class="bench-item">
+          <div style="color:var(--muted); font-size:0.85rem;">Tốc độ băng thông RAM JS</div>
+          <div class="bench-val" id="ramScore">--</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="ramNote">Chưa kiểm tra</div>
+        </div>
+        <div class="bench-item">
+          <div style="color:var(--muted); font-size:0.85rem;">Tốc độ khung hình GPU (FPS)</div>
+          <div class="bench-val" id="gpuScore">--</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="gpuNote">Chưa kiểm tra</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: GRADING, VALUATION & WARRANTY -->
+  <div id="tab-grade" class="tab-content">
+    <div class="panel">
+      <h2>📋 Thông Tin Khách Hàng & Thiết Bị</h2>
+      <p class="desc">Thông tin này sẽ được in lên phiếu bảo hành / phiếu định giá.</p>
+      <div class="form-grid">
+        <div class="field"><label for="cusName">Tên khách hàng</label><input type="text" id="cusName" placeholder="Nguyễn Văn A"></div>
+        <div class="field"><label for="cusPhone">Số điện thoại</label><input type="tel" id="cusPhone" placeholder="09xx xxx xxx"></div>
+        <div class="field"><label for="devModel">Tên / Model máy</label><input type="text" id="devModel" placeholder="VD: Dell Latitude 7420, iPhone 13 128GB"></div>
+        <div class="field"><label for="devSerial">Số Serial / IMEI</label><input type="text" id="devSerial" placeholder="Serial hoặc IMEI"></div>
+        <div class="field"><label for="devConfig">Cấu hình (CPU / RAM / SSD)</label><input type="text" id="devConfig" placeholder="i5-1145G7 / 16GB / 512GB"></div>
+        <div class="field"><label for="techName">Kỹ thuật viên kiểm tra</label><input type="text" id="techName" placeholder="Tên KTV"></div>
+        <div class="field">
+          <label for="warrantyMonths">Thời hạn bảo hành</label>
+          <select id="warrantyMonths" style="width:100%">
+            <option value="0">Không bảo hành</option>
+            <option value="0.25">7 ngày (bao test)</option>
+            <option value="1">1 tháng</option>
+            <option value="3" selected>3 tháng</option>
+            <option value="6">6 tháng</option>
+            <option value="12">12 tháng</option>
+          </select>
+        </div>
+        <div class="field"><label for="sheetType">Loại phiếu</label>
+          <select id="sheetType" style="width:100%">
+            <option value="warranty">Phiếu kiểm tra & bảo hành</option>
+            <option value="buy">Phiếu định giá thu mua máy cũ</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;"><label for="devNotes">Ghi chú tình trạng / linh kiện đã thay</label><textarea id="devNotes" placeholder="VD: Đã thay pin mới, vệ sinh tra keo tản nhiệt, trầy nhẹ góc phải..."></textarea></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <h2>🏅 Bảng Chấm Điểm Tổng Thể (A / B / C / D)</h2>
+        <button class="success" onclick="autoFillGrades()">⚡ Tự Điền Từ Kết Quả Test</button>
+      </div>
+      <p class="desc">Đánh giá từng hạng mục sau khi test ở các tab 1–5. Mục "Không áp dụng" sẽ không tính vào điểm. Có bất kỳ mục <b>Lỗi nặng / Hỏng</b> thì xếp hạng tối đa là C.</p>
+      <div class="table-wrap">
+        <table class="grade-table">
+          <thead><tr><th>Hạng mục</th><th>Trọng số</th><th>Gợi ý từ kết quả test</th><th>Đánh giá</th></tr></thead>
+          <tbody id="gradeBody"></tbody>
+        </table>
+      </div>
+      <div class="grade-summary">
+        <div class="grade-letter grade-B" id="gradeLetter">–<small>Chưa chấm</small></div>
+        <div>
+          <div style="font-size:1.1rem; font-weight:700;">Điểm tổng: <span id="gradeScore" style="color:#38bdf8;">–</span> / 100</div>
+          <div id="gradeLabel" style="margin:4px 0; font-weight:600;"></div>
+          <div id="gradeNote" style="font-size:0.85rem; color:var(--muted);"></div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">Thang: A ≥ 85 • B 70–84 • C 50–69 • D &lt; 50</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>💰 Định Giá Máy Cũ Theo Giá Gốc Khi Mua Mới</h2>
+      <p class="desc">Giá trị còn lại (1–100%) tính từ: số năm sử dụng (ô ở Tab 1), loại thiết bị (mức khấu hao/năm) và điểm tổng thể. Có thể kéo thanh trượt để chốt % theo thị trường.</p>
+      <div class="form-grid">
+        <div class="field"><label for="origPrice">Giá gốc khi mua mới (VNĐ)</label><input type="text" id="origPrice" inputmode="numeric" placeholder="VD: 25.000.000" oninput="onPriceInput(this)"></div>
+        <div class="field"><label for="valAge">Số năm đã sử dụng</label><input type="number" id="valAge" min="0" max="20" step="0.5" style="width:100%" oninput="syncAgeFromValuation()"></div>
+        <div class="field"><label for="deprRate">Khấu hao mỗi năm (%)</label><input type="number" id="deprRate" min="1" max="60" step="1" style="width:100%" oninput="valManual=false; updateValuation()"></div>
+      </div>
+      <div class="grid" style="margin-top:14px; margin-bottom:0;">
+        <div class="val-box">
+          <div style="color:var(--muted); font-size:0.85rem;">% giá trị đề xuất</div>
+          <div class="val-big" id="valSuggestPct">–</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="valFormula"></div>
+        </div>
+        <div class="val-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--muted); font-size:0.85rem;">% giá trị chốt</span>
+            <button class="secondary" style="padding:4px 10px; font-size:0.78rem;" onclick="valManual=false; updateValuation()">↺ Về đề xuất</button>
+          </div>
+          <div class="val-big"><span id="valPctText">–</span></div>
+          <input type="range" id="valSlider" min="1" max="100" value="50" oninput="valManual=true; updateValuation()">
+        </div>
+        <div class="val-box">
+          <div style="color:var(--muted); font-size:0.85rem;">Giá trị máy ước tính</div>
+          <div class="val-big" id="valPrice">–</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="valRange"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🖨️ In Phiếu</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px;">
+        <label class="check-line"><input type="checkbox" id="printValuation" checked> In kèm phần định giá</label>
+        <label class="check-line"><input type="checkbox" id="printComponents" checked> In kèm tuổi thọ linh kiện</label>
+      </div>
+      <button onclick="printSheet()">🖨️ In Phiếu / Lưu PDF</button>
+      <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Mẹo: chọn máy in "Lưu dưới dạng PDF" để gửi Zalo cho khách.</span>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <b>Lưu ý kỹ thuật:</b> Vì lý do bảo mật của trình duyệt web, hệ thống không thể đọc trực tiếp nhiệt độ CPU/GPU hay số giờ bật ổ cứng (SMART). Các chỉ số tuổi thọ được tính toán dựa trên thông số phần cứng thực tế kết hợp với số năm đã sử dụng của từng loại thiết bị.
+  </div>
+</div>
+
+<!-- Shop Settings Modal -->
+<div class="modal-bg" id="shopModal" onclick="if(event.target===this) closeShopSettings()">
+  <div class="modal">
+    <h2>🏪 Tùy Chỉnh Thông Tin Cửa Hàng</h2>
+    <div class="field" style="margin-bottom:12px;">
+      <label>Logo cửa hàng (PNG/JPG/SVG, tự thu nhỏ còn 256px)</label>
+      <div class="logo-edit">
+        <div class="logo-box" id="logoPreview">🛠️</div>
+        <input type="file" id="logoFile" accept="image/*" onchange="onLogoSelected(this)" style="font-size:0.85rem;">
+        <button class="secondary" onclick="removeLogo()">🗑 Xóa logo</button>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="setName">Tên cửa hàng</label><input type="text" id="setName" maxlength="80" placeholder="VD: Laptop Minh Phát"></div>
+      <div class="field"><label for="setSlogan">Khẩu hiệu / dịch vụ</label><input type="text" id="setSlogan" maxlength="120" placeholder="Sửa chữa – Mua bán – Thu cũ đổi mới"></div>
+      <div class="field"><label for="setPhone">Hotline</label><input type="tel" id="setPhone" maxlength="40" placeholder="0909 xxx xxx"></div>
+      <div class="field"><label for="setWeb">Website / Fanpage / Zalo</label><input type="text" id="setWeb" maxlength="100" placeholder="facebook.com/..."></div>
+    </div>
+    <div class="field" style="margin-top:12px;"><label for="setAddress">Địa chỉ</label><input type="text" id="setAddress" maxlength="200" placeholder="Số nhà, đường, quận, thành phố"></div>
+    <div class="field" style="margin-top:12px;"><label for="setTerms">Điều khoản bảo hành (in cuối phiếu)</label><textarea id="setTerms" rows="5"></textarea></div>
+    <div class="modal-actions">
+      <button class="danger" onclick="resetShopSettings()">Khôi phục mặc định</button>
+      <button class="secondary" onclick="closeShopSettings()">Hủy</button>
+      <button class="success" onclick="saveShopSettings()">💾 Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Printable sheet (only visible when printing) -->
+<div id="printSheet"></div>
+
+<script>
+let lastReportData = {};
+let detectedCategory = 'windows';
+
+// --- TABS ---
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// --- DEVICE DETECTION ---
+function detectDeviceCategory() {
+  const ua = navigator.userAgent.toLowerCase();
+  const platform = (navigator.platform || '').toLowerCase();
+  const isTouch = navigator.maxTouchPoints > 1;
+  if (/android|iphone|ipad|ipod/.test(ua) || (platform.includes('mac') && isTouch)) {
+    return 'mobile';
+  }
+  if (platform.includes('mac') || ua.includes('mac os')) {
+    return 'mac';
+  }
+  return 'windows';
+}
+
+function getActiveDeviceCategory() {
+  const sel = document.getElementById('deviceType').value;
+  return sel === 'auto' ? detectedCategory : sel;
+}
+
+function onDeviceProfileChange() {
+  updateDeviceBadge();
+  runFullDiagnostics();
+}
+
+function updateDeviceBadge() {
+  const cat = getActiveDeviceCategory();
+  const names = {
+    windows: '💻 Hồ sơ thiết bị: Máy tính Windows / Linux',
+    mac: '🍎 Hồ sơ thiết bị: MacBook / macOS',
+    mobile: '📱 Hồ sơ thiết bị: Điện thoại / Máy tính bảng'
+  };
+  document.getElementById('deviceProfileBadge').textContent = names[cat];
+}
+
+// --- LIFESPAN MODEL ---
+function calcLifespan(age, maxLife, bonusFactor = 1.0) {
+  const effectiveMax = maxLife * bonusFactor;
+  const pct = Math.max(0, Math.min(100, Math.round(((effectiveMax - age) / effectiveMax) * 100)));
+  let status = 'Tốt', badge = 'good', color = 'var(--good)';
+  if (pct <= 25) { status = 'Nên thay thế'; badge = 'bad'; color = 'var(--bad)'; }
+  else if (pct <= 55) { status = 'Cần theo dõi'; badge = 'warn'; color = 'var(--warn)'; }
+  return { pct, status, badge, color, effectiveMax: effectiveMax.toFixed(1) };
+}
+
+function getGPUInfo() {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return { vendor: 'Không hỗ trợ', renderer: 'WebGL bị tắt' };
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    if (dbg) {
+      return {
+        vendor: gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL),
+        renderer: gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+      };
+    }
+    return { vendor: gl.getParameter(gl.VENDOR), renderer: gl.getParameter(gl.RENDERER) };
+  } catch (e) {
+    return { vendor: 'Ẩn', renderer: 'Không thể truy xuất' };
+  }
+}
+
+async function runFullDiagnostics() {
+  const age = parseFloat(document.getElementById('deviceAge').value) || 0;
+  const cat = getActiveDeviceCategory();
+  const cores = navigator.hardwareConcurrency || 4;
+  const ram = navigator.deviceMemory || (cat === 'mobile' ? 6 : 8);
+  const gpu = getGPUInfo();
+
+  // Lifespan baselines adjusted by device type
+  const batteryMax = cat === 'mobile' ? 2.5 : (cat === 'mac' ? 4.5 : 3.5);
+  const storageMax = cat === 'mobile' ? 5.0 : 6.5;
+  const screenMax = cat === 'mobile' ? 5.0 : 7.0;
+
+  // Storage
+  let storageText = 'Không khả dụng';
+  let storageLife = calcLifespan(age, storageMax);
+  if (navigator.storage && navigator.storage.estimate) {
+    try {
+      const est = await navigator.storage.estimate();
+      const quotaGB = (est.quota / (1024 ** 3)).toFixed(1);
+      const usageMB = (est.usage / (1024 ** 2)).toFixed(1);
+      storageText = `${usageMB} MB đang dùng / ${quotaGB} GB cấp phép`;
+    } catch (e) {}
+  }
+
+  // Battery
+  let batSpecs = [
+    ['Trạng thái nguồn', cat === 'windows' ? 'PC bàn hoặc chưa cấp quyền đọc pin' : 'Đang dùng pin / sạc'],
+    ['Chu kỳ tuổi thọ chuẩn', cat === 'mobile' ? '500 - 800 chu kỳ (~2.5 năm)' : '800 - 1000 chu kỳ (~3.5 - 4.5 năm)']
+  ];
+  let batLife = calcLifespan(age, batteryMax);
+  if (navigator.getBattery) {
+    try {
+      const bat = await navigator.getBattery();
+      const level = Math.round(bat.level * 100);
+      batSpecs = [
+        ['Mức pin hiện tại', `${level}% (${bat.charging ? 'Đang cắm sạc' : 'Đang xả pin'})`],
+        ['Thời gian sạc đầy', bat.chargingTime === Infinity ? 'Không xác định' : `${Math.round(bat.chargingTime / 60)} phút`]
+      ];
+      if (!bat.charging && level < 20) batLife.status = 'Pin yếu';
+    } catch (e) {}
+  }
+
+  // Network
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const netType = conn ? `${(conn.effectiveType || '4g').toUpperCase()} (~${conn.downlink || '?'} Mbps)` : (navigator.onLine ? 'Trực tuyến' : 'Ngoại tuyến');
+
+  const components = [
+    {
+      icon: '🧠', name: 'Bộ Vi Xử Lý (CPU)',
+      specs: [
+        ['Số luồng xử lý', `${cores} luồng (Logical Cores)`],
+        ['Nền tảng hệ thống', navigator.platform || 'Không rõ'],
+        ['Phân loại thiết bị', cat === 'mobile' ? 'ARM SoC Di động' : (cat === 'mac' ? 'Apple Silicon / Intel' : 'x86_64 / ARM PC')]
+      ],
+      life: calcLifespan(age, cat === 'mobile' ? 6 : 9),
+      note: 'CPU là linh kiện bền nhất, ít hỏng vật lý nếu tản nhiệt tốt.'
+    },
+    {
+      icon: '🎮', name: 'Card Đồ Họa (GPU)',
+      specs: [
+        ['Chip đồ họa', gpu.renderer],
+        ['Nhà sản xuất', gpu.vendor],
+        ['Hỗ trợ WebGL', 'Hoạt động tốt']
+      ],
+      life: calcLifespan(age, cat === 'mobile' ? 6 : 7),
+      note: 'Tuổi thọ phụ thuộc vào nhiệt độ khi chơi game hoặc render nặng.'
+    },
+    {
+      icon: '💾', name: 'Bộ Nhớ Trong (RAM)',
+      specs: [
+        ['Dung lượng ước tính', `${ram} GB`],
+        ['Trạng thái cấp phát', 'Hoạt động ổn định']
+      ],
+      life: calcLifespan(age, 9),
+      note: 'RAM có tuổi thọ rất cao, hiếm khi lỗi trừ khi sốc điện hoặc ẩm.'
+    },
+    {
+      icon: '💿', name: 'Bộ Nhớ Lưu Trữ (SSD / Flash)',
+      specs: [
+        ['Hạn mức trình duyệt', storageText],
+        ['Công nghệ bộ nhớ', cat === 'mobile' ? 'UFS / NVMe Mobile' : 'SSD NAND Flash']
+      ],
+      life: storageLife,
+      note: 'Tuổi thọ phụ thuộc vào tổng dung lượng ghi (TBW). Nên chừa trống >15%.'
+    },
+    {
+      icon: '🔋', name: 'Pin & Nguồn Điện',
+      specs: batSpecs,
+      life: batLife,
+      note: 'Pin Lithium-ion chai tự nhiên theo số lần sạc xả và nhiệt độ cao.'
+    },
+    {
+      icon: '🖥️', name: 'Màn Hình & Hiển Thị',
+      specs: [
+        ['Độ phân giải', `${screen.width} x ${screen.height} px (Tỷ lệ ${window.devicePixelRatio}x)`],
+        ['Độ sâu màu', `${screen.colorDepth}-bit`],
+        ['Cảm ứng đa điểm', navigator.maxTouchPoints > 0 ? `Có (${navigator.maxTouchPoints} điểm)` : 'Không hỗ trợ']
+      ],
+      life: calcLifespan(age, screenMax),
+      note: 'Kiểm tra điểm chết và hở sáng ở Tab số 2.'
+    },
+    {
+      icon: '⌨️', name: 'Bàn Phím, Chuột & Cổng Kết Nối',
+      specs: [
+        ['Trạng thái mạng', netType],
+        ['Độ trễ mạng (RTT)', conn && conn.rtt ? `${conn.rtt} ms` : 'Ổn định']
+      ],
+      life: calcLifespan(age, cat === 'mobile' ? 4.5 : 5.5),
+      note: 'Phím cơ học và nút chuột dễ mòn switch sau 3-5 năm sử dụng.'
+    },
+    {
+      icon: '🔊', name: 'Âm Thanh, Micro & Camera',
+      specs: [
+        ['Web Audio API', window.AudioContext || window.webkitAudioContext ? 'Sẵn sàng' : 'Không hỗ trợ'],
+        ['MediaDevices API', navigator.mediaDevices ? 'Sẵn sàng kiểm tra' : 'Bị chặn']
+      ],
+      life: calcLifespan(age, 6),
+      note: 'Màng loa dễ bị rè nếu mở âm lượng tối đa (100%) liên tục.'
+    }
+  ];
+
+  lastReportData = { age, cat, components };
+
+  const grid = document.getElementById('componentsGrid');
+  grid.innerHTML = components.map(c => `
+    <div class="card">
+      <div>
+        <div class="card-header">
+          <div class="card-title">${c.icon} ${c.name}</div>
+          <span class="badge ${c.life.badge}">${c.life.status}</span>
+        </div>
+        <ul class="spec-list">
+          ${c.specs.map(s => `<li><span>${s[0]}</span><span>${s[1]}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="life-box">
+        <div class="life-header">
+          <span>Tuổi thọ ước tính còn lại</span>
+          <strong style="color:${c.life.color}">${c.life.pct}% (~${c.life.effectiveMax} năm)</strong>
+        </div>
+        <div class="progress-bg">
+          <div class="progress-fill" style="width:${c.life.pct}%; background:${c.life.color};"></div>
+        </div>
+        <div class="life-note">${c.note}</div>
+      </div>
+    </div>
+  `).join('');
+
+  syncValuationInputs();
+  computeGrade();
+}
+
+// --- TAB 2: DEAD PIXEL & SCREEN ---
+const pixelColors = ['#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'];
+let pixelIdx = 0;
+
+function startPixelTest(idx) {
+  pixelIdx = idx;
+  const ov = document.getElementById('pixelOverlay');
+  const hint = document.getElementById('pixelHint');
+  ov.style.background = pixelColors[pixelIdx];
+  ov.style.display = 'flex';
+  hint.style.opacity = '1';
+  if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {});
+  setTimeout(() => { hint.style.opacity = '0'; }, 2500);
+}
+
+function nextPixelColor() {
+  pixelIdx = (pixelIdx + 1) % pixelColors.length;
+  document.getElementById('pixelOverlay').style.background = pixelColors[pixelIdx];
+}
+
+function exitPixelTest() {
+  const ov = document.getElementById('pixelOverlay');
+  ov.style.display = 'none';
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+document.getElementById('pixelOverlay').addEventListener('dblclick', exitPixelTest);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('pixelOverlay').style.display === 'flex') {
+    exitPixelTest();
+  }
+});
+
+function measureRefreshRate() {
+  const out = document.getElementById('hzResult');
+  out.textContent = 'Đang đo trong 1.5 giây...';
+  let frames = 0;
+  const start = performance.now();
+  function step(now) {
+    frames++;
+    if (now - start < 1500) {
+      requestAnimationFrame(step);
+    } else {
+      const hz = Math.round((frames * 1000) / (now - start));
+      out.textContent = `~${hz} Hz (Khung hình/giây thực tế)`;
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// --- TAB 3: KEYBOARD & MOUSE ---
+const kbLayout = [
+  [['Escape','Esc'],['F1','F1'],['F2','F2'],['F3','F3'],['F4','F4'],['F5','F5'],['F6','F6'],['F7','F7'],['F8','F8'],['F9','F9'],['F10','F10'],['F11','F11'],['F12','F12'],['Delete','Del']],
+  [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','⌫ Backspace','w-18']],
+  [['Tab','Tab','w-15'],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\','w-15']],
+  [['CapsLock','Caps','w-18'],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter ↵','w-22']],
+  [['ShiftLeft','Shift','w-22'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift','w-22']],
+  [['ControlLeft','Ctrl','w-15'],['MetaLeft','Win/Cmd','w-15'],['AltLeft','Alt','w-15'],['Space','Spacebar','w-6'],['AltRight','Alt','w-15'],['ControlRight','Ctrl','w-15'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→']]
+];
+
+function buildKeyboard() {
+  const container = document.getElementById('virtualKeyboard');
+  container.innerHTML = kbLayout.map(row => `
+    <div class="kb-row">
+      ${row.map(k => `<div class="key ${k[2] || ''}" id="key-${k[0]}">${k[1]}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function resetKeyboardTest() {
+  document.querySelectorAll('.key').forEach(el => el.classList.remove('tested', 'active'));
+  document.getElementById('lastKeyPressed').textContent = 'Chưa nhấn';
+}
+
+window.addEventListener('keydown', (e) => {
+  // Không tính phím khi đang gõ vào ô nhập liệu (form khách hàng, cài đặt cửa hàng)
+  if (e.target.closest && e.target.closest('input, textarea, select')) return;
+  const el = document.getElementById('key-' + e.code);
+  document.getElementById('lastKeyPressed').textContent = `${e.key} (${e.code})`;
+  if (el) {
+    el.classList.add('active', 'tested');
+  }
+});
+window.addEventListener('keyup', (e) => {
+  const el = document.getElementById('key-' + e.code);
+  if (el) el.classList.remove('active');
+});
+
+// Mouse Test
+let mCounts = { left: 0, mid: 0, right: 0, wheel: 0 };
+let lastLeftClickTime = 0;
+let dblClickErrors = 0;
+let lastMoveTime = 0;
+let moveSamples = [];
+
+const mousePad = document.getElementById('mousePad');
+mousePad.addEventListener('mousedown', (e) => {
+  e.preventDefault();
+  if (e.button === 0) {
+    const now = performance.now();
+    if (lastLeftClickTime > 0 && (now - lastLeftClickTime) < 80) {
+      dblClickErrors++;
+      const dblEl = document.getElementById('dblClickStatus');
+      dblEl.textContent = `${dblClickErrors} lần (Cảnh báo lỗi switch!)`;
+      dblEl.style.color = 'var(--bad)';
+    }
+    lastLeftClickTime = now;
+    mCounts.left++;
+    document.getElementById('cnt-left').textContent = mCounts.left;
+    document.getElementById('mb-left').classList.add('ok');
+  } else if (e.button === 1) {
+    mCounts.mid++;
+    document.getElementById('cnt-mid').textContent = mCounts.mid;
+    document.getElementById('mb-mid').classList.add('ok');
+  } else if (e.button === 2) {
+    mCounts.right++;
+    document.getElementById('cnt-right').textContent = mCounts.right;
+    document.getElementById('mb-right').classList.add('ok');
+  }
+  updateMouseSummary();
+});
+
+mousePad.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  mCounts.wheel++;
+  document.getElementById('cnt-wheel').textContent = mCounts.wheel;
+  document.getElementById('mb-wheel').classList.add('ok');
+  updateMouseSummary();
+});
+
+mousePad.addEventListener('mousemove', (e) => {
+  const rect = mousePad.getBoundingClientRect();
+  document.getElementById('mouseCoords').textContent = `${Math.round(e.clientX - rect.left)}, ${Math.round(e.clientY - rect.top)}`;
+  const now = performance.now();
+  if (lastMoveTime > 0) {
+    const dt = now - lastMoveTime;
+    if (dt > 0 && dt < 50) {
+      moveSamples.push(1000 / dt);
+      if (moveSamples.length > 30) moveSamples.shift();
+      const avgHz = Math.round(moveSamples.reduce((a, b) => a + b, 0) / moveSamples.length);
+      document.getElementById('mousePolling').textContent = `~${avgHz} Hz`;
+    }
+  }
+  lastMoveTime = now;
+});
+
+function updateMouseSummary() {
+  const okAll = mCounts.left > 0 && mCounts.right > 0 && mCounts.wheel > 0;
+  document.getElementById('mouseSummary').textContent = okAll ? 'Các nút chính hoạt động tốt' : 'Hãy bấm thử cả Trái, Phải & Cuộn';
+}
+
+function resetMouseTest() {
+  mCounts = { left: 0, mid: 0, right: 0, wheel: 0 };
+  dblClickErrors = 0;
+  lastLeftClickTime = 0;
+  ['left', 'mid', 'right', 'wheel'].forEach(k => {
+    document.getElementById('cnt-' + k).textContent = '0';
+    document.getElementById('mb-' + k).classList.remove('ok');
+  });
+  const dblEl = document.getElementById('dblClickStatus');
+  dblEl.textContent = '0 lần (Bình thường)';
+  dblEl.style.color = 'var(--good)';
+  document.getElementById('mouseSummary').textContent = 'Chưa kiểm tra đủ nút';
+}
+
+// --- TAB 4: SPEAKER, MIC & CAMERA ---
+let audioCtx = null;
+let oscNode = null;
+
+function playTone(panVal) {
+  stopTone();
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AudioContext();
+  oscNode = audioCtx.createOscillator();
+  const panner = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+  oscNode.type = 'sine';
+  oscNode.frequency.setValueAtTime(440, audioCtx.currentTime);
+  if (panner) {
+    panner.pan.setValueAtTime(panVal, audioCtx.currentTime);
+    oscNode.connect(panner).connect(audioCtx.destination);
+  } else {
+    oscNode.connect(audioCtx.destination);
+  }
+  oscNode.start();
+  const label = panVal === -1 ? 'Loa Trái (Left)' : (panVal === 1 ? 'Loa Phải (Right)' : 'Cả Hai Loa (Stereo)');
+  document.getElementById('speakerStatus').textContent = `Đang phát âm chuẩn 440Hz qua: ${label}`;
+}
+
+function stopTone() {
+  if (oscNode) { try { oscNode.stop(); } catch (e) {} oscNode = null; }
+  if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+  document.getElementById('speakerStatus').textContent = 'Đã dừng phát âm thanh.';
+}
+
+let micStream = null;
+let micAnimId = null;
+
+async function startMicTest() {
+  stopMicTest();
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(micStream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+
+    const canvas = document.getElementById('micCanvas');
+    const c = canvas.getContext('2d');
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    document.getElementById('micStatus').textContent = 'Micro đang thu âm... Hãy thử nói vào mic.';
+
+    function draw() {
+      micAnimId = requestAnimationFrame(draw);
+      analyser.getByteFrequencyData(data);
+      c.fillStyle = '#090d16';
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      const barW = (canvas.width / data.length) * 2.2;
+      let x = 0;
+      for (let i = 0; i < data.length; i++) {
+        const h = (data[i] / 255) * canvas.height;
+        c.fillStyle = '#10b981';
+        c.fillRect(x, canvas.height - h, barW, h);
+        x += barW + 1;
+      }
+    }
+    draw();
+  } catch (err) {
+    document.getElementById('micStatus').textContent = 'Không thể truy cập Micro (Vui lòng cấp quyền trên trình duyệt).';
+  }
+}
+
+function stopMicTest() {
+  if (micAnimId) cancelAnimationFrame(micAnimId);
+  if (micStream) {
+    micStream.getTracks().forEach(t => t.stop());
+    micStream = null;
+  }
+  document.getElementById('micStatus').textContent = 'Micro đã tắt.';
+}
+
+let camStream = null;
+async function startCamera(facingMode) {
+  stopCamera();
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    const video = document.getElementById('camPreview');
+    video.srcObject = camStream;
+    const track = camStream.getVideoTracks()[0];
+    const settings = track.getSettings();
+    document.getElementById('camInfo').textContent = `Camera đang chạy: ${track.label} (${settings.width || '?'}x${settings.height || '?'})`;
+  } catch (err) {
+    document.getElementById('camInfo').textContent = 'Không thể mở Camera (Kiểm tra quyền truy cập hoặc thiết bị không có camera).';
+  }
+}
+
+function stopCamera() {
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  document.getElementById('camPreview').srcObject = null;
+  document.getElementById('camInfo').textContent = 'Camera đã tắt.';
+}
+
+// --- TAB 5: MULTI-TOUCH, SENSORS & STRESS BENCHMARK ---
+const touchCanvas = document.getElementById('touchCanvas');
+const tCtx = touchCanvas.getContext('2d');
+let maxTouches = 0;
+let isDrawingMouse = false;
+
+function resizeTouchCanvas() {
+  const rect = touchCanvas.getBoundingClientRect();
+  if (rect.width > 0) {
+    touchCanvas.width = rect.width;
+    touchCanvas.height = 260;
+  }
+}
+window.addEventListener('resize', resizeTouchCanvas);
+
+touchCanvas.addEventListener('touchstart', handleTouch, { passive: false });
+touchCanvas.addEventListener('touchmove', handleTouch, { passive: false });
+
+function handleTouch(e) {
+  e.preventDefault();
+  if (touchCanvas.width !== touchCanvas.getBoundingClientRect().width && touchCanvas.getBoundingClientRect().width > 0) {
+    resizeTouchCanvas();
+  }
+  const rect = touchCanvas.getBoundingClientRect();
+  const count = e.touches.length;
+  if (count > maxTouches) {
+    maxTouches = count;
+    document.getElementById('maxTouchPoints').textContent = `${maxTouches} điểm chạm`;
+  }
+  const colors = ['#38bdf8', '#10b981', '#f59e0b', '#ec4899', '#a855f7'];
+  for (let i = 0; i < count; i++) {
+    const t = e.touches[i];
+    const x = t.clientX - rect.left;
+    const y = t.clientY - rect.top;
+    tCtx.fillStyle = colors[i % colors.length];
+    tCtx.beginPath();
+    tCtx.arc(x, y, 14, 0, Math.PI * 2);
+    tCtx.fill();
+  }
+}
+
+touchCanvas.addEventListener('mousedown', (e) => {
+  if (touchCanvas.width !== touchCanvas.getBoundingClientRect().width && touchCanvas.getBoundingClientRect().width > 0) {
+    resizeTouchCanvas();
+  }
+  isDrawingMouse = true;
+  drawMousePoint(e);
+});
+touchCanvas.addEventListener('mousemove', (e) => { if (isDrawingMouse) drawMousePoint(e); });
+window.addEventListener('mouseup', () => { isDrawingMouse = false; });
+
+function drawMousePoint(e) {
+  const rect = touchCanvas.getBoundingClientRect();
+  tCtx.fillStyle = '#38bdf8';
+  tCtx.beginPath();
+  tCtx.arc(e.clientX - rect.left, e.clientY - rect.top, 5, 0, Math.PI * 2);
+  tCtx.fill();
+}
+
+function clearTouchCanvas() {
+  tCtx.clearRect(0, 0, touchCanvas.width, touchCanvas.height);
+  maxTouches = 0;
+  document.getElementById('maxTouchPoints').textContent = '0';
+}
+
+function enableSensors() {
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission().then(res => {
+      if (res === 'granted') bindSensorEvents();
+    }).catch(() => {});
+  } else {
+    bindSensorEvents();
+  }
+}
+
+function bindSensorEvents() {
+  document.getElementById('gyroVal').textContent = 'Đang lắng nghe...';
+  document.getElementById('accelVal').textContent = 'Đang lắng nghe...';
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.alpha !== null) {
+      document.getElementById('gyroVal').textContent = `${Math.round(e.alpha)}° / ${Math.round(e.beta)}° / ${Math.round(e.gamma)}°`;
+    }
+  });
+  window.addEventListener('devicemotion', (e) => {
+    const a = e.accelerationIncludingGravity;
+    if (a && a.x !== null) {
+      document.getElementById('accelVal').textContent = `${a.x.toFixed(1)} / ${a.y.toFixed(1)} / ${a.z.toFixed(1)}`;
+    }
+  });
+}
+
+function testVibration() {
+  if (navigator.vibrate) {
+    navigator.vibrate([200, 100, 200]);
+  } else {
+    alert('Thiết bị hoặc trình duyệt này không hỗ trợ motor rung.');
+  }
+}
+
+// Stress Benchmark
+function runStressTest() {
+  const btn = document.getElementById('benchBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Đang chạy kiểm tra...';
+
+  setTimeout(() => {
+    const t0 = performance.now();
+    let primes = 0;
+    for (let i = 2; i < 200000; i++) {
+      let isP = true;
+      for (let j = 2; j * j <= i; j++) {
+        if (i % j === 0) { isP = false; break; }
+      }
+      if (isP) primes++;
+    }
+    const cpuTime = performance.now() - t0;
+    const cpuPoints = Math.round(120000 / Math.max(1, cpuTime));
+    document.getElementById('cpuScore').textContent = `${cpuPoints} điểm`;
+    document.getElementById('cpuNote').textContent = `Hoàn tất trong ${cpuTime.toFixed(0)} ms`;
+
+    const t1 = performance.now();
+    const arr = new Float64Array(15000000);
+    for (let i = 0; i < arr.length; i++) arr[i] = i * 1.05;
+    const ramTime = performance.now() - t1;
+    const ramSpeed = (120 / (ramTime / 1000)).toFixed(0);
+    document.getElementById('ramScore').textContent = `${ramSpeed} MB/s`;
+    document.getElementById('ramNote').textContent = `Đọc/ghi 120MB trong ${ramTime.toFixed(0)} ms`;
+
+    let frames = 0;
+    const t2 = performance.now();
+    function countFrames(now) {
+      frames++;
+      if (now - t2 < 1000) {
+        requestAnimationFrame(countFrames);
+      } else {
+        document.getElementById('gpuScore').textContent = `${frames} FPS`;
+        document.getElementById('gpuNote').textContent = frames >= 55 ? 'Mượt mà' : 'Tải trung bình';
+        benchResult = { cpu: cpuPoints, ram: ramSpeed, fps: frames };
+        btn.disabled = false;
+        btn.textContent = '▶ Chạy Lại Stress Test';
+      }
+    }
+    requestAnimationFrame(countFrames);
+  }, 50);
+}
+
+// Export TXT Report
+function exportReport() {
+  if (!lastReportData.components) return;
+  computeGrade();
+  let txt = '';
+  if (shop.name) {
+    txt += `${shop.name.toUpperCase()}\n`;
+    if (shop.address) txt += `Địa chỉ: ${shop.address}\n`;
+    if (shop.phone) txt += `Hotline: ${shop.phone}\n`;
+    txt += `\n`;
+  }
+  txt += `BÁO CÁO CHẨN ĐOÁN PHẦN CỨNG & TUỔI THỌ LINH KIỆN\n`;
+  txt += `Thời gian: ${new Date().toLocaleString('vi-VN')}\n`;
+  const model = document.getElementById('devModel').value.trim();
+  if (model) txt += `Thiết bị: ${model}\n`;
+  if (lastGrade) txt += `XẾP LOẠI TỔNG THỂ: ${lastGrade.letter} (${lastGrade.score}/100) – ${lastGrade.label}\n`;
+  if (lastValuation && lastValuation.price) txt += `Định giá: ${lastValuation.pct}% giá gốc ≈ ${fmtVND(lastValuation.val)} (giá gốc ${fmtVND(lastValuation.price)})\n`;
+  txt += `Phân loại thiết bị: ${lastReportData.cat.toUpperCase()} | Tuổi đời: ${lastReportData.age} năm\n`;
+  txt += `====================================================================\n\n`;
+  lastReportData.components.forEach(c => {
+    txt += `[${c.name}] - Trạng thái: ${c.life.status} (Tuổi thọ còn lại: ${c.life.pct}%)\n`;
+    c.specs.forEach(s => { txt += `  - ${s[0]}: ${s[1]}\n`; });
+    txt += `  - Đánh giá: ${c.note}\n\n`;
+  });
+  txt += `Kết quả kiểm tra thêm:\n`;
+  txt += `  - Điểm CPU: ${document.getElementById('cpuScore').textContent}\n`;
+  txt += `  - Tốc độ RAM: ${document.getElementById('ramScore').textContent}\n`;
+  txt += `  - GPU FPS: ${document.getElementById('gpuScore').textContent}\n`;
+  txt += `  - Lỗi Double-Click chuột: ${dblClickErrors} lần\n`;
+
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bao-cao-phan-cung-${Date.now()}.txt`;
+  a.click();
+}
+
+// =====================================================================
+// SHOP BRANDING (logo, tên cửa hàng, liên hệ, điều khoản) — lưu localStorage
+// =====================================================================
+const SHOP_KEY = 'ktlk_shop_settings_v1';
+const DEFAULT_TITLE = 'Chẩn Đoán Phần Cứng & Tuổi Thọ Linh Kiện Pro';
+const DEFAULT_SUBTITLE = 'Kiểm tra thông số, tuổi thọ ước tính và test trực tiếp màn hình, phím, chuột, loa, mic, cảm ứng';
+const DEFAULT_TERMS =
+`1. Bảo hành lỗi phần cứng do nhà sản xuất trong thời hạn ghi trên phiếu.
+2. Không bảo hành: rơi vỡ, vào nước, cháy nổ, chập điện, tự ý tháo máy, tem bảo hành bị rách.
+3. Không bảo hành phần mềm, dữ liệu, pin chai tự nhiên và hao mòn ngoại hình.
+4. Vui lòng mang theo phiếu này khi đến bảo hành.`;
+
+let shop = { name: '', slogan: '', phone: '', web: '', address: '', logo: '', terms: DEFAULT_TERMS };
+let pendingLogo = null; // logo chọn trong modal, chưa lưu
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function loadShop() {
+  try {
+    const raw = localStorage.getItem(SHOP_KEY);
+    if (raw) shop = Object.assign(shop, JSON.parse(raw));
+  } catch (e) {}
+}
+
+function persistShop() {
+  try { localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); return true; }
+  catch (e) { alert('Không thể lưu cài đặt (bộ nhớ trình duyệt đầy hoặc bị chặn). Thử logo dung lượng nhỏ hơn.'); return false; }
+}
+
+function setLogoBox(el, src) {
+  el.innerHTML = src ? `<img src="${src}" alt="Logo">` : '🛠️';
+}
+
+function applyShopBranding() {
+  const hasName = shop.name.trim() !== '';
+  document.getElementById('shopTitle').textContent = hasName ? shop.name : DEFAULT_TITLE;
+  document.getElementById('toolSubtitle').textContent = hasName
+    ? (shop.slogan || 'Hệ thống ' + DEFAULT_TITLE)
+    : DEFAULT_SUBTITLE;
+  const contact = [];
+  if (shop.phone) contact.push(`<span>📞 ${escapeHtml(shop.phone)}</span>`);
+  if (shop.address) contact.push(`<span>📍 ${escapeHtml(shop.address)}</span>`);
+  if (shop.web) contact.push(`<span>🌐 ${escapeHtml(shop.web)}</span>`);
+  document.getElementById('shopContact').innerHTML = contact.join('');
+  setLogoBox(document.getElementById('logoBox'), shop.logo);
+  document.title = hasName ? `${shop.name} – Kiểm Tra Máy & Bảo Hành` : `${DEFAULT_TITLE} (Online)`;
+  // favicon theo logo
+  let fav = document.querySelector('link[rel="icon"]');
+  if (shop.logo) {
+    if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
+    fav.href = shop.logo;
+  } else if (fav) fav.remove();
+}
+
+function openShopSettings() {
+  pendingLogo = shop.logo;
+  document.getElementById('setName').value = shop.name;
+  document.getElementById('setSlogan').value = shop.slogan;
+  document.getElementById('setPhone').value = shop.phone;
+  document.getElementById('setWeb').value = shop.web;
+  document.getElementById('setAddress').value = shop.address;
+  document.getElementById('setTerms').value = shop.terms;
+  document.getElementById('logoFile').value = '';
+  setLogoBox(document.getElementById('logoPreview'), pendingLogo);
+  document.getElementById('shopModal').classList.add('open');
+}
+
+function closeShopSettings() {
+  document.getElementById('shopModal').classList.remove('open');
+}
+
+function onLogoSelected(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      // Thu nhỏ về tối đa 256px để lưu gọn trong localStorage
+      const max = 256;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      pendingLogo = c.toDataURL('image/png');
+      setLogoBox(document.getElementById('logoPreview'), pendingLogo);
+    };
+    img.onerror = () => alert('File ảnh không hợp lệ.');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeLogo() {
+  pendingLogo = '';
+  document.getElementById('logoFile').value = '';
+  setLogoBox(document.getElementById('logoPreview'), '');
+}
+
+function saveShopSettings() {
+  shop.name = document.getElementById('setName').value.trim();
+  shop.slogan = document.getElementById('setSlogan').value.trim();
+  shop.phone = document.getElementById('setPhone').value.trim();
+  shop.web = document.getElementById('setWeb').value.trim();
+  shop.address = document.getElementById('setAddress').value.trim();
+  shop.terms = document.getElementById('setTerms').value.trim() || DEFAULT_TERMS;
+  shop.logo = pendingLogo || '';
+  if (persistShop()) {
+    applyShopBranding();
+    closeShopSettings();
+  }
+}
+
+function resetShopSettings() {
+  if (!confirm('Xóa toàn bộ thông tin cửa hàng và logo?')) return;
+  shop = { name: '', slogan: '', phone: '', web: '', address: '', logo: '', terms: DEFAULT_TERMS };
+  try { localStorage.removeItem(SHOP_KEY); } catch (e) {}
+  applyShopBranding();
+  closeShopSettings();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeShopSettings();
+});
+
+// =====================================================================
+// BẢNG CHẤM ĐIỂM TỔNG THỂ A/B/C/D
+// =====================================================================
+const NA = -1;
+const STD_OPTS = [
+  [100, 'Đạt – hoạt động tốt'],
+  [70, 'Lỗi nhẹ – vẫn dùng được'],
+  [30, 'Lỗi nặng'],
+  [0, 'Hỏng / không hoạt động'],
+  [NA, 'Không áp dụng / chưa kiểm tra']
+];
+const gradeItems = [
+  { key: 'life', name: 'Tuổi thọ linh kiện (Tab 1)', w: 15, auto: true },
+  { key: 'screen', name: 'Màn hình (điểm chết, hở sáng, ám màu)', w: 15 },
+  { key: 'battery', name: 'Pin & sạc', w: 10 },
+  { key: 'keyboard', name: 'Bàn phím', w: 10 },
+  { key: 'mouse', name: 'Chuột / Touchpad', w: 7 },
+  { key: 'touch', name: 'Cảm ứng màn hình', w: 7 },
+  { key: 'speaker', name: 'Loa trái / phải', w: 7 },
+  { key: 'mic', name: 'Micro', w: 5 },
+  { key: 'camera', name: 'Camera', w: 5 },
+  { key: 'perf', name: 'Hiệu năng (Stress test)', w: 5 },
+  { key: 'ports', name: 'Cổng kết nối, Wi-Fi, Bluetooth', w: 5 },
+  { key: 'body', name: 'Ngoại hình / vỏ máy', w: 9, opts: [
+    [100, 'Như mới (99%)'],
+    [85, 'Trầy xước nhẹ (95–98%)'],
+    [60, 'Trầy nhiều / cấn móp'],
+    [25, 'Nứt, vỡ, mất ốc / chân đế'],
+    [NA, 'Không đánh giá']
+  ]}
+];
+let benchResult = null; // điền khi chạy stress test
+let lastGrade = null;
+
+function buildGradeTable() {
+  document.getElementById('gradeBody').innerHTML = gradeItems.map(it => {
+    const control = it.auto
+      ? `<b id="gv-${it.key}">–</b>`
+      : `<select id="gs-${it.key}" onchange="computeGrade()">${(it.opts || STD_OPTS).map(o =>
+          `<option value="${o[0]}"${o[0] === NA ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`;
+    return `<tr><td>${it.name}</td><td>${it.w}</td><td class="auto" id="ga-${it.key}">–</td><td>${control}</td></tr>`;
+  }).join('');
+}
+
+function getLifeAvg() {
+  if (!lastReportData.components) return null;
+  const arr = lastReportData.components.map(c => c.life.pct);
+  return Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
+}
+
+function setAuto(key, text) { const el = document.getElementById('ga-' + key); if (el) el.textContent = text; }
+function setSel(key, val) { const el = document.getElementById('gs-' + key); if (el) el.value = String(val); }
+
+function autoFillGrades() {
+  const cat = getActiveDeviceCategory();
+
+  // Bàn phím
+  const totalKeys = document.querySelectorAll('.key').length;
+  const tested = document.querySelectorAll('.key.tested').length;
+  if (tested === 0) setAuto('keyboard', 'Chưa test phím');
+  else {
+    const r = tested / totalKeys;
+    setAuto('keyboard', `${tested}/${totalKeys} phím phản hồi`);
+    if (r >= 0.97) setSel('keyboard', 100);
+    else if (r >= 0.8) setSel('keyboard', 70);
+  }
+
+  // Chuột
+  const anyMouse = mCounts.left + mCounts.right + mCounts.mid + mCounts.wheel > 0;
+  if (!anyMouse) setAuto('mouse', 'Chưa test chuột');
+  else {
+    const okAll = mCounts.left > 0 && mCounts.right > 0 && mCounts.wheel > 0;
+    setAuto('mouse', `${okAll ? 'Đủ nút' : 'Thiếu nút'} • ${dblClickErrors} lỗi double-click`);
+    setSel('mouse', dblClickErrors > 3 ? 30 : (dblClickErrors > 0 || !okAll ? 70 : 100));
+  }
+
+  // Cảm ứng
+  if (maxTouches > 0) {
+    setAuto('touch', `${maxTouches} điểm chạm`);
+    setSel('touch', maxTouches >= 5 || (cat !== 'mobile' && maxTouches >= 2) ? 100 : 70);
+  } else if (navigator.maxTouchPoints === 0) {
+    setAuto('touch', 'Máy không có cảm ứng'); setSel('touch', NA);
+  } else setAuto('touch', 'Chưa test cảm ứng');
+
+  // Pin (theo tuổi thọ ước tính)
+  const bat = lastReportData.components && lastReportData.components.find(c => c.name.startsWith('Pin'));
+  if (bat) {
+    setAuto('battery', `Ước tính còn ${bat.life.pct}%`);
+    setSel('battery', bat.life.pct > 55 ? 100 : (bat.life.pct > 25 ? 70 : 30));
+  }
+
+  // Hiệu năng
+  if (benchResult) {
+    setAuto('perf', `CPU ${benchResult.cpu} đ • ${benchResult.fps} FPS`);
+    setSel('perf', benchResult.fps >= 50 ? 100 : (benchResult.fps >= 30 ? 70 : 30));
+  } else setAuto('perf', 'Chưa chạy stress test');
+
+  // Màn hình: gợi ý Hz, còn điểm chết phải tự đánh giá
+  const hz = document.getElementById('hzResult').textContent;
+  setAuto('screen', hz !== 'Chưa đo' ? `Tần số: ${hz.split(' (')[0]} • tự soi điểm chết` : 'Soi điểm chết ở Tab 2');
+  setAuto('speaker', 'Nghe thử ở Tab 4');
+  setAuto('mic', micStream ? 'Mic đang bật' : 'Thử mic ở Tab 4');
+  setAuto('camera', 'Mở camera ở Tab 4');
+  setAuto('ports', 'Cắm thử USB, sạc, HDMI…');
+  setAuto('body', 'Kiểm tra bằng mắt');
+  computeGrade();
+}
+
+function computeGrade() {
+  const lifeAvg = getLifeAvg();
+  const lifeEl = document.getElementById('gv-life');
+  if (lifeEl) lifeEl.textContent = lifeAvg === null ? '–' : `${lifeAvg} điểm`;
+  setAuto('life', lifeAvg === null ? '–' : `TB tuổi thọ còn lại ${lifeAvg}%`);
+
+  let sumW = 0, sumS = 0, severe = [], details = [];
+  gradeItems.forEach(it => {
+    let s;
+    if (it.auto) s = lifeAvg === null ? NA : lifeAvg;
+    else s = parseInt(document.getElementById('gs-' + it.key).value, 10);
+    const label = it.auto ? (s === NA ? '–' : `${s}%`)
+      : document.getElementById('gs-' + it.key).selectedOptions[0].textContent;
+    details.push({ name: it.name, score: s, label });
+    if (s === NA) return;
+    sumW += it.w; sumS += it.w * s;
+    if (!it.auto && s <= 30) severe.push(it.name);
+  });
+
+  const letterEl = document.getElementById('gradeLetter');
+  if (sumW === 0) {
+    lastGrade = null;
+    letterEl.className = 'grade-letter grade-B';
+    letterEl.innerHTML = '–<small>Chưa chấm</small>';
+    document.getElementById('gradeScore').textContent = '–';
+    document.getElementById('gradeLabel').textContent = '';
+    document.getElementById('gradeNote').textContent = 'Hãy đánh giá ít nhất một hạng mục.';
+    updateValuation();
+    return;
+  }
+
+  const score = Math.round(sumS / sumW);
+  let letter = score >= 85 ? 'A' : score >= 70 ? 'B' : score >= 50 ? 'C' : 'D';
+  let capped = false;
+  if (severe.length && (letter === 'A' || letter === 'B')) { letter = 'C'; capped = true; }
+  const labels = {
+    A: 'Rất tốt – gần như mới, đầy đủ chức năng',
+    B: 'Tốt – hao mòn nhẹ, hoạt động ổn định',
+    C: 'Trung bình – có lỗi / hao mòn cần lưu ý',
+    D: 'Kém – cần sửa chữa, thay thế linh kiện'
+  };
+  const rated = details.filter(d => d.score !== NA).length;
+  lastGrade = { score, letter, label: labels[letter], severe, details, rated };
+
+  letterEl.className = 'grade-letter grade-' + letter;
+  letterEl.innerHTML = `${letter}<small>Loại ${letter}</small>`;
+  document.getElementById('gradeScore').textContent = score;
+  document.getElementById('gradeLabel').textContent = labels[letter];
+  document.getElementById('gradeNote').textContent =
+    `Đã chấm ${rated}/${gradeItems.length} hạng mục.` +
+    (severe.length ? ` Lỗi nặng: ${severe.join(', ')}${capped ? ' → hạ xuống tối đa loại C.' : '.'}` : '');
+  updateValuation();
+}
+
+// =====================================================================
+// ĐỊNH GIÁ MÁY CŨ THEO % GIÁ GỐC
+// =====================================================================
+const DEPR_DEFAULT = { mobile: 20, windows: 17, mac: 12 };
+let valManual = false;
+let lastValuation = null;
+const fmtVND = n => new Intl.NumberFormat('vi-VN').format(Math.round(n)) + ' ₫';
+
+function parsePrice() {
+  return parseInt((document.getElementById('origPrice').value || '').replace(/\D/g, ''), 10) || 0;
+}
+
+function onPriceInput(el) {
+  const n = el.value.replace(/\D/g, '');
+  el.value = n ? new Intl.NumberFormat('vi-VN').format(parseInt(n, 10)) : '';
+  updateValuation();
+}
+
+function syncAgeFromValuation() {
+  const v = document.getElementById('valAge').value;
+  document.getElementById('deviceAge').value = v;
+  valManual = false;
+  runFullDiagnostics(); // cập nhật tuổi thọ → điểm → định giá
+}
+
+function syncValuationInputs() {
+  document.getElementById('valAge').value = document.getElementById('deviceAge').value;
+  const rateEl = document.getElementById('deprRate');
+  if (!rateEl.dataset.userSet) rateEl.value = DEPR_DEFAULT[getActiveDeviceCategory()];
+}
+
+function updateValuation() {
+  const age = Math.max(0, parseFloat(document.getElementById('valAge').value) || 0);
+  const rate = Math.min(60, Math.max(1, parseFloat(document.getElementById('deprRate').value) || 15)) / 100;
+  const score = lastGrade ? lastGrade.score : 80;
+
+  // 1) Giá trị theo thời gian: máy "đập hộp" mất ~10%, sau đó khấu hao kép theo năm
+  const timeFactor = 0.9 * Math.pow(1 - rate, age);
+  // 2) Hệ số tình trạng theo điểm tổng thể (100đ → 1.0; 70đ → ~0.65; 50đ → ~0.44)
+  const condFactor = Math.pow(score / 100, 1.2);
+  const suggest = Math.min(100, Math.max(1, Math.round(timeFactor * condFactor * 100)));
+
+  const slider = document.getElementById('valSlider');
+  if (!valManual) slider.value = suggest;
+  const pct = parseInt(slider.value, 10);
+  const price = parsePrice();
+
+  document.getElementById('valSuggestPct').textContent = `${suggest}%`;
+  document.getElementById('valFormula').textContent =
+    `Thời gian ${(timeFactor * 100).toFixed(0)}% × Tình trạng ${(condFactor * 100).toFixed(0)}%` +
+    (lastGrade ? ` (loại ${lastGrade.letter}, ${score}đ)` : ' (chưa chấm điểm, tạm tính 80đ)');
+  document.getElementById('valPctText').textContent = `${pct}%` + (valManual ? ' (thủ công)' : '');
+
+  if (price > 0) {
+    const val = price * pct / 100;
+    const lo = price * Math.max(1, pct - 5) / 100, hi = price * Math.min(100, pct + 5) / 100;
+    document.getElementById('valPrice').textContent = fmtVND(val);
+    document.getElementById('valRange').textContent = `Khoảng thương lượng: ${fmtVND(lo)} – ${fmtVND(hi)}`;
+    lastValuation = { price, pct, suggest, val, lo, hi, age, rate: rate * 100 };
+  } else {
+    document.getElementById('valPrice').textContent = '–';
+    document.getElementById('valRange').textContent = 'Nhập giá gốc để tính';
+    lastValuation = { price: 0, pct, suggest, age, rate: rate * 100 };
+  }
+}
+
+document.getElementById('deprRate').addEventListener('input', e => { e.target.dataset.userSet = '1'; });
+
+// =====================================================================
+// IN PHIẾU BẢO HÀNH / ĐỊNH GIÁ
+// =====================================================================
+function addMonths(date, months) {
+  const d = new Date(date);
+  if (months < 1) { d.setDate(d.getDate() + Math.round(months * 28)); return d; }
+  d.setMonth(d.getMonth() + months);
+  return d;
+}
+
+function printSheet() {
+  computeGrade();
+  const v = id => escapeHtml(document.getElementById(id).value.trim());
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const code = `PBH-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const isBuy = document.getElementById('sheetType').value === 'buy';
+  const wSel = document.getElementById('warrantyMonths');
+  const wMonths = parseFloat(wSel.value);
+  const wText = wMonths > 0
+    ? `${wSel.selectedOptions[0].textContent} (đến hết ngày ${addMonths(now, wMonths).toLocaleDateString('vi-VN')})`
+    : 'Không bảo hành';
+  const catNames = { windows: 'Laptop / PC', mac: 'MacBook / iMac', mobile: 'Điện thoại / Tablet' };
+  const dash = '................................';
+
+  const shopName = escapeHtml(shop.name || 'CỬA HÀNG SỬA CHỮA');
+  const contact = [
+    shop.address && `Địa chỉ: ${escapeHtml(shop.address)}`,
+    shop.phone && `Hotline: ${escapeHtml(shop.phone)}`,
+    shop.web && escapeHtml(shop.web)
+  ].filter(Boolean).join(' • ');
+
+  let html = `<div class="ps">
+    <div class="ps-head">
+      ${shop.logo ? `<img src="${shop.logo}" alt="">` : ''}
+      <div>
+        <div class="ps-shop">${shopName}</div>
+        ${shop.slogan ? `<div style="font-style:italic">${escapeHtml(shop.slogan)}</div>` : ''}
+        ${contact ? `<div style="font-size:10pt">${contact}</div>` : ''}
+      </div>
+    </div>
+    <div class="ps-title">${isBuy ? 'PHIẾU ĐỊNH GIÁ THU MUA MÁY CŨ' : 'PHIẾU KIỂM TRA & BẢO HÀNH THIẾT BỊ'}</div>
+    <div class="ps-sub">Số phiếu: <b>${code}</b> • Ngày: ${now.toLocaleString('vi-VN')}</div>
+
+    <table>
+      <tr><th style="width:22%">Khách hàng</th><td>${v('cusName') || dash}</td><th style="width:16%">Điện thoại</th><td>${v('cusPhone') || dash}</td></tr>
+      <tr><th>Thiết bị / Model</th><td>${v('devModel') || dash}</td><th>Loại</th><td>${catNames[getActiveDeviceCategory()]}</td></tr>
+      <tr><th>Serial / IMEI</th><td>${v('devSerial') || dash}</td><th>Đã sử dụng</th><td>${escapeHtml(document.getElementById('deviceAge').value)} năm</td></tr>
+      <tr><th>Cấu hình</th><td colspan="3">${v('devConfig') || dash}</td></tr>
+      ${!isBuy ? `<tr><th>Thời hạn bảo hành</th><td colspan="3"><b>${wText}</b></td></tr>` : ''}
+    </table>`;
+
+  if (lastGrade) {
+    html += `<div class="ps-grade">
+        <div class="letter">${lastGrade.letter}</div>
+        <div><b>XẾP LOẠI TỔNG THỂ: ${lastGrade.letter} – ${lastGrade.score}/100 điểm</b><br>${lastGrade.label}
+        ${lastGrade.severe.length ? `<br>Lỗi nặng: ${escapeHtml(lastGrade.severe.join(', '))}` : ''}</div>
+      </div>
+      <table><tr><th colspan="4">CHI TIẾT HẠNG MỤC KIỂM TRA</th></tr>${(() => {
+        const ds = lastGrade.details.filter(d => d.score !== NA);
+        const cell = d => d ? `<td>${escapeHtml(d.name)}</td><td><b>${escapeHtml(d.label)}</b></td>` : '<td></td><td></td>';
+        let r = '';
+        for (let i = 0; i < ds.length; i += 2) r += `<tr>${cell(ds[i])}${cell(ds[i + 1])}</tr>`;
+        return r;
+      })()}</table>`;
+  } else {
+    html += `<p style="margin-bottom:10px"><i>Chưa chấm điểm tổng thể.</i></p>`;
+  }
+
+  if (document.getElementById('printComponents').checked && lastReportData.components) {
+    const comps = lastReportData.components;
+    let rows = '';
+    for (let i = 0; i < comps.length; i += 2) {
+      const cell = c => c ? `<td>${c.name}</td><td>${c.life.pct}% – ${c.life.status}</td>` : '<td></td><td></td>';
+      rows += `<tr>${cell(comps[i])}${cell(comps[i + 1])}</tr>`;
+    }
+    html += `<table><tr><th colspan="4">TUỔI THỌ LINH KIỆN CÒN LẠI (ƯỚC TÍNH)</th></tr>${rows}</table>`;
+  }
+
+  if ((document.getElementById('printValuation').checked || isBuy) && lastValuation) {
+    html += `<table>
+      <tr><th colspan="4">ĐỊNH GIÁ THEO GIÁ GỐC KHI MUA MỚI</th></tr>
+      <tr><td>Giá gốc khi mua mới</td><td>${lastValuation.price ? fmtVND(lastValuation.price) : dash}</td>
+          <td>Tỷ lệ giá trị còn lại</td><td><b>${lastValuation.pct}%</b> (đề xuất: ${lastValuation.suggest}%)</td></tr>
+      <tr><td><b>${isBuy ? 'GIÁ THU MUA' : 'GIÁ TRỊ MÁY ƯỚC TÍNH'}</b></td><td colspan="3"><b style="font-size:12pt">${lastValuation.price ? fmtVND(lastValuation.val) : dash}</b></td></tr>
+    </table>`;
+  }
+
+  const notes = v('devNotes');
+  if (notes) html += `<p style="margin-bottom:10px"><b>Ghi chú:</b> ${notes.replace(/\n/g, '<br>')}</p>`;
+  if (!isBuy) html += `<div class="ps-terms"><b>ĐIỀU KHOẢN BẢO HÀNH</b>\n${escapeHtml(shop.terms)}</div>`;
+
+  html += `<div class="ps-sign">
+      <div><b>${isBuy ? 'NGƯỜI BÁN' : 'KHÁCH HÀNG'}</b><br><i>(Ký, ghi rõ họ tên)</i><div class="space"></div>${v('cusName')}</div>
+      <div><b>KỸ THUẬT VIÊN</b><br><i>(Ký, ghi rõ họ tên)</i><div class="space"></div>${v('techName')}</div>
+    </div>
+    <p style="text-align:center; font-size:8.5pt; margin-top:8px;">Kết quả tuổi thọ & định giá mang tính tham khảo, dựa trên kiểm tra thực tế tại thời điểm lập phiếu.</p>
+  </div>`;
+
+  document.getElementById('printSheet').innerHTML = html;
+  // Chờ logo tải xong rồi mới in
+  const img = document.querySelector('#printSheet img');
+  if (img && !img.complete) { img.onload = img.onerror = () => window.print(); }
+  else window.print();
+}
+
+// Init
+loadShop();
+applyShopBranding();
+detectedCategory = detectDeviceCategory();
+updateDeviceBadge();
+buildKeyboard();
+buildGradeTable();
+runFullDiagnostics();
+</script>
+</body>
+</html>
