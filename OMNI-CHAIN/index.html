@@ -1,1 +1,2410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNI-CHAIN ERP | Hệ Thống Quản Lý Chuỗi Đa Ngành Toàn Diện</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <style>
+        :root { --primary-dark: #0f172a; --accent-blue: #2563eb; --bg-light: #f1f5f9; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        .sidebar { background: var(--primary-dark); min-height: 100vh; color: #fff; box-shadow: 4px 0 12px rgba(0,0,0,0.08); }
+        .sidebar .nav-link { color: #94a3b8; padding: 10px 14px; border-radius: 10px; margin-bottom: 4px; transition: all 0.2s; font-weight: 500; font-size: 0.93rem; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: var(--accent-blue); color: #fff; }
+        .sidebar .nav-section { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin: 14px 14px 6px; }
+        .user-box { background: #1e293b; border-radius: 12px; padding: 12px; }
+        .card-custom { border: none; border-radius: 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04); transition: transform 0.2s; }
+        .kpi-card:hover { transform: translateY(-3px); }
 
+        .slot-card { border-radius: 12px; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; position: relative; }
+        .slot-card:hover { transform: scale(1.02); }
+        .slot-available { background-color: #ecfdf5; border-color: #10b981; color: #065f46; }
+        .slot-occupied { background-color: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        .slot-warning { background-color: #fffbeb; border-color: #f59e0b; color: #92400e; }
+        .slot-actions { border-top: 1px dashed rgba(0,0,0,.15); margin-top: 8px; padding-top: 6px; display: flex; gap: 4px; justify-content: flex-end; }
+        .slot-actions .btn { padding: 1px 6px; font-size: .75rem; }
+
+        .is-hidden-item { opacity: .45; }
+        .badge-new { background: linear-gradient(135deg,#f43f5e,#f97316); color: #fff; font-size: .65rem; letter-spacing: .04em; }
+
+        .barcode-label-box { border: 1px dashed #64748b; border-radius: 6px; padding: 6px; background: #fff; text-align: center; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+        .barcode-label-box svg { max-width: 100%; height: auto; }
+
+        .shift-off { background-color: #fee2e2; color: #dc2626; font-weight: 600; border-radius: 6px; padding: 4px 10px; display: inline-block; }
+        .shift-work { background-color: #dcfce7; color: #16a34a; font-weight: 500; border-radius: 6px; padding: 4px 10px; display: inline-block; }
+        .shift-leave { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; border-radius: 6px; padding: 4px 10px; display: inline-block; }
+        .shift-none { color: #94a3b8; }
+        .schedule-table td.sched-cell { padding: 4px; }
+        .edit-mode td.sched-cell { cursor: pointer; }
+        .edit-mode td.sched-cell:hover { background: #f8fafc; }
+        td.pending-change { outline: 2px solid #f59e0b; outline-offset: -2px; background: #fffbeb !important; }
+        .month-table { font-size: .78rem; }
+        .month-table th, .month-table td { padding: 3px 2px !important; min-width: 30px; }
+        .month-table .shift-off, .month-table .shift-work, .month-table .shift-leave { padding: 2px 5px; border-radius: 4px; }
+        .month-table .sticky-col, .schedule-table .sticky-col { position: sticky; left: 0; background: #fff; z-index: 1; min-width: 170px; }
+        .month-table thead .sticky-col, .schedule-table thead .sticky-col { background: #212529; }
+        .sun-col { background: #fef2f2 !important; }
+        thead .sun-col { background: #7f1d1d !important; }
+        .today-col { box-shadow: inset 0 0 0 2px #2563eb; }
+
+        #reader { width: 100%; border-radius: 12px; overflow: hidden; border: 2px dashed #cbd5e1; }
+
+        .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 20% 20%, #1e3a8a 0, #0f172a 55%); padding: 24px; }
+        .auth-card { width: 100%; max-width: 460px; }
+        .demo-acc { cursor: pointer; }
+        .demo-acc:hover { background: #eff6ff; }
+        .perm-table td, .perm-table th { vertical-align: middle; }
+        .perm-table .form-switch .form-check-input { width: 2.6em; height: 1.3em; cursor: pointer; }
+
+        @media print { .sidebar, .no-print { display: none !important; } }
+        @media (max-width: 767.98px) { .sidebar { min-height: auto; } }
+    </style>
+</head>
+<body>
+
+<!-- ================== MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ ================== -->
+<div id="authScreen" class="auth-screen d-none">
+    <div class="auth-card card card-custom p-4">
+        <div class="text-center mb-3">
+            <i class="bi bi-layers-half fs-1 text-primary"></i>
+            <h4 class="fw-bold mb-0">OMNI-CHAIN ERP</h4>
+            <small class="text-muted">Hệ thống quản trị chuỗi đa ngành</small>
+        </div>
+        <div class="btn-group w-100 mb-3" role="group">
+            <button type="button" class="btn btn-primary" id="btnShowLogin" onclick="showAuthForm('login')">Đăng nhập</button>
+            <button type="button" class="btn btn-outline-primary" id="btnShowRegister" onclick="showAuthForm('register')">Đăng ký</button>
+        </div>
+        <div id="cookieWarning" class="alert alert-warning small py-2 d-none">
+            <i class="bi bi-exclamation-triangle me-1"></i>Trình duyệt đang chặn cookie (thường do mở file trực tiếp <code>file://</code> trên Chrome/Edge). Hệ thống tạm lưu phiên trong bộ nhớ trình duyệt. Để dùng cookie, hãy chạy qua <code>localhost</code> hoặc hosting.
+        </div>
+        <div id="authMessage" class="small mb-2"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="on">
+            <div class="mb-2">
+                <label class="form-label fw-semibold">Tên đăng nhập</label>
+                <input type="text" id="loginUsername" class="form-control" required autocomplete="username">
+            </div>
+            <div class="mb-2">
+                <label class="form-label fw-semibold">Mật khẩu</label>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" class="form-control" required autocomplete="current-password">
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePwd('loginPassword', this)"><i class="bi bi-eye"></i></button>
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="loginRemember" checked>
+                <label class="form-check-label small" for="loginRemember">Ghi nhớ đăng nhập 7 ngày</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2"><i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập</button>
+        </form>
+
+        <form id="registerForm" class="d-none" onsubmit="handleRegister(event)" autocomplete="off">
+            <div class="mb-2">
+                <label class="form-label fw-semibold">Họ và tên</label>
+                <input type="text" id="regFullname" class="form-control" required>
+            </div>
+            <div class="row g-2 mb-2">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Tên đăng nhập</label>
+                    <input type="text" id="regUsername" class="form-control" required pattern="[A-Za-z0-9_.]{3,30}" title="3-30 ký tự: chữ không dấu, số, _ hoặc .">
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Số điện thoại</label>
+                    <input type="tel" id="regPhone" class="form-control">
+                </div>
+            </div>
+            <div class="mb-2">
+                <label class="form-label fw-semibold">Chi nhánh làm việc</label>
+                <select id="regBranch" class="form-select branch-select"></select>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Mật khẩu</label>
+                    <input type="password" id="regPassword" class="form-control" required minlength="6" autocomplete="new-password">
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Nhập lại</label>
+                    <input type="password" id="regPassword2" class="form-control" required minlength="6" autocomplete="new-password">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success w-100 fw-bold py-2"><i class="bi bi-person-plus me-1"></i> Tạo tài khoản</button>
+            <small class="text-muted d-block mt-2">Tài khoản mới có vai trò <b>Thu ngân / Nhân viên</b> và cần chủ doanh nghiệp duyệt trước khi đăng nhập.</small>
+        </form>
+
+        <div class="mt-4">
+            <div class="small fw-bold text-secondary mb-1">Tài khoản mặc định (bấm để điền nhanh):</div>
+            <table class="table table-sm small mb-0 border">
+                <thead class="table-light"><tr><th>Vai trò</th><th>Tài khoản</th><th>Mật khẩu</th></tr></thead>
+                <tbody>
+                    <tr class="demo-acc" onclick="fillDemo('owner','owner123')"><td>👑 Chủ Doanh Nghiệp</td><td><code>owner</code></td><td><code>owner123</code></td></tr>
+                    <tr class="demo-acc" onclick="fillDemo('manager','manager123')"><td>👔 Quản Lý Chi Nhánh</td><td><code>manager</code></td><td><code>manager123</code></td></tr>
+                    <tr class="demo-acc" onclick="fillDemo('ketoan','ketoan123')"><td>📊 Kế Toán Chuỗi</td><td><code>ketoan</code></td><td><code>ketoan123</code></td></tr>
+                    <tr class="demo-acc" onclick="fillDemo('thungan','thungan123')"><td>🧾 Thu Ngân / Nhân Viên</td><td><code>thungan</code></td><td><code>thungan123</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ================== ỨNG DỤNG CHÍNH ================== -->
+<div id="appRoot" class="container-fluid d-none">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar p-3">
+            <div class="d-flex align-items-center mb-3 px-2">
+                <i class="bi bi-layers-half fs-3 text-primary me-2"></i>
+                <span class="fs-5 fw-bold">OMNI-CHAIN</span>
+            </div>
+
+            <div class="user-box mb-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-2 fw-bold" style="width:38px;height:38px;" id="userAvatar">?</div>
+                    <div class="overflow-hidden">
+                        <div class="fw-semibold text-truncate" id="userName">—</div>
+                        <span class="badge" id="userRoleBadge">—</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-1 mt-2">
+                    <button class="btn btn-sm btn-outline-light flex-fill" onclick="openChangePassword()" title="Đổi mật khẩu"><i class="bi bi-key"></i> Mật khẩu</button>
+                    <button class="btn btn-sm btn-danger flex-fill" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Đăng xuất</button>
+                </div>
+            </div>
+
+            <ul class="nav flex-column" id="mainTab" role="tablist">
+                <li class="nav-item" data-perm="dashboard"><a class="nav-link" data-bs-toggle="tab" href="#dashboardTab"><i class="bi bi-speedometer2 me-2"></i> Tổng Quan & Báo Cáo</a></li>
+                <li class="nav-item" data-perm="products"><a class="nav-link" data-bs-toggle="tab" href="#productsTab"><i class="bi bi-box-seam me-2"></i> Danh Mục Hàng Hóa</a></li>
+                <li class="nav-item" data-perm="pos"><a class="nav-link" data-bs-toggle="tab" href="#posInventoryTab"><i class="bi bi-upc-scan me-2"></i> Quét Mã & Kho POS</a></li>
+                <li class="nav-item" data-perm="maps"><a class="nav-link" data-bs-toggle="tab" href="#visualMapTab"><i class="bi bi-grid-3x3-gap me-2"></i> Sơ Đồ Bàn & Phòng</a></li>
+                <li class="nav-item" data-perm="barcode"><a class="nav-link" data-bs-toggle="tab" href="#barcodeGenTab"><i class="bi bi-printer me-2"></i> Tạo & In Tem Mã Vạch</a></li>
+                <li class="nav-item" data-perm="schedule"><a class="nav-link" data-bs-toggle="tab" href="#hrScheduleTab"><i class="bi bi-calendar-check me-2"></i> Xếp Lịch Công Bằng</a></li>
+                <li class="nav-item" data-perm="audit"><a class="nav-link" data-bs-toggle="tab" href="#auditLogTab"><i class="bi bi-shield-lock me-2"></i> Nhật Ký Hệ Thống</a></li>
+                <li data-owner-only><div class="nav-section">Quản trị chủ doanh nghiệp</div></li>
+                <li class="nav-item" data-owner-only><a class="nav-link" data-bs-toggle="tab" href="#staffTab"><i class="bi bi-people me-2"></i> Quản Lý Nhân Viên <span class="badge bg-danger ms-1 d-none" id="pendingBadge">0</span></a></li>
+                <li class="nav-item" data-owner-only><a class="nav-link" data-bs-toggle="tab" href="#permissionTab"><i class="bi bi-toggles me-2"></i> Phân Quyền Truy Cập</a></li>
+            </ul>
+            <div data-owner-only>
+                <hr class="border-secondary my-3">
+                <div class="px-2">
+                    <button class="btn btn-outline-danger btn-sm w-100" onclick="resetDemoData()">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Khôi phục dữ liệu mẫu
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="d-flex justify-content-between flex-wrap align-items-center pb-3 mb-4 border-bottom gap-2">
+                <div>
+                    <h4 class="fw-bold mb-0">Hệ Thống Quản Trị Chuỗi Đa Ngành</h4>
+                    <small class="text-muted">F&B • May Mặc • Gia Công SX • Cho Thuê Nhà • Bán Online</small>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-success btn-sm fw-semibold" data-perm="finance" onclick="exportDailyReportCSV()">
+                        <i class="bi bi-file-earmark-excel me-1"></i> Xuất Báo Cáo Excel (.CSV)
+                    </button>
+                    <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-2 d-flex align-items-center" id="sessionBadge">
+                        <i class="bi bi-shield-check me-1"></i> Phiên đăng nhập
+                    </span>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <!-- ===== TỔNG QUAN ===== -->
+                <div class="tab-pane fade" id="dashboardTab">
+                    <h5 class="fw-bold mb-3" id="greeting">Xin chào!</h5>
+                    <div class="row g-3 mb-4" id="summaryCards"></div>
+                    <div id="alertContainer" class="mb-4"></div>
+                    <div data-perm="finance">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold text-uppercase text-secondary mb-0">Doanh Thu Theo Chi Nhánh & Mô Hình</h6>
+                            <select id="periodFilter" class="form-select form-select-sm w-auto" onchange="renderDashboard()">
+                                <option value="day">Hôm nay</option>
+                                <option value="week">Tuần này</option>
+                                <option value="month">Tháng này</option>
+                            </select>
+                        </div>
+                        <div class="row g-3 mb-4" id="branchCards"></div>
+                    </div>
+                </div>
+
+                <!-- ===== DANH MỤC HÀNG HÓA ===== -->
+                <div class="tab-pane fade" id="productsTab">
+                    <div class="card card-custom p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-box-seam me-2 text-primary"></i>Danh Mục Hàng Hóa & Nguyên Liệu Toàn Chuỗi</h6>
+                            <button class="btn btn-sm btn-primary" data-perm="products_edit" onclick="openProductModal()">
+                                <i class="bi bi-plus-lg me-1"></i> Thêm Sản Phẩm Mới
+                            </button>
+                        </div>
+                        <div class="row g-2 mb-3 align-items-center">
+                            <div class="col-md-4"><input type="search" id="productSearch" class="form-control form-control-sm" placeholder="Tìm theo mã vạch hoặc tên..." oninput="renderProducts()"></div>
+                            <div class="col-md-3"><select id="productBranchFilter" class="form-select form-select-sm" onchange="renderProducts()"></select></div>
+                            <div class="col-md-5 d-flex gap-3 flex-wrap">
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="productShowHidden" onchange="renderProducts()"><label class="form-check-label small" for="productShowHidden">Hiện mục đã ẩn</label></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="productOnlyNew" onchange="renderProducts()"><label class="form-check-label small" for="productOnlyNew">Chỉ sản phẩm mới</label></div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Mã Vạch</th><th>Tên Sản Phẩm / Dịch Vụ</th><th>Ngành Hàng</th><th>Chi Nhánh</th>
+                                        <th>Tồn Kho</th><th data-perm="finance">Đơn Giá</th><th>Hạn Dùng</th><th class="text-end">Thao Tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== POS ===== -->
+                <div class="tab-pane fade" id="posInventoryTab">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card card-custom p-4 mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-camera-video text-primary me-2"></i>Quét Mã Vạch Camera</h5>
+                                    <div>
+                                        <button type="button" class="btn btn-sm btn-success" id="btnStartScan" onclick="startCameraScanner()"><i class="bi bi-play-fill"></i> Bật Camera</button>
+                                        <button type="button" class="btn btn-sm btn-danger d-none" id="btnStopScan" onclick="stopCameraScanner()"><i class="bi bi-stop-fill"></i> Tắt Camera</button>
+                                    </div>
+                                </div>
+                                <div id="reader"></div>
+                            </div>
+                            <div class="card card-custom p-4">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-arrow-left-right text-primary me-2"></i>Quy Trình Kho & Bán Hàng Chuẩn</h5>
+                                <form id="transactionForm" onsubmit="submitTransaction(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Loại nghiệp vụ</label>
+                                        <select id="txType" class="form-select">
+                                            <option value="sale">🛒 Tạo Đơn Bán Hàng / Xuất Hóa Đơn</option>
+                                            <option value="import">📥 Nhập Kho / Nhập Nguyên Liệu</option>
+                                            <option value="export">📤 Xuất Kho / Xuất Gia Công</option>
+                                            <option value="transfer">🔄 Chuyển Kho Nội Bộ</option>
+                                            <option value="check">📋 Kiểm Kho Mã Vạch (Cập nhật tồn thực tế)</option>
+                                            <option value="cancel">🗑️ Hủy Hàng / Hoàn Trả Đơn</option>
+                                        </select>
+                                    </div>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-8"><label class="form-label fw-semibold">Mã vạch sản phẩm</label><input type="text" id="txBarcode" class="form-control fw-bold text-primary" value="893001" required></div>
+                                        <div class="col-4"><label class="form-label fw-semibold">Số lượng</label><input type="number" id="txQty" class="form-control" value="1" min="0" required></div>
+                                    </div>
+                                    <div class="mb-3"><label class="form-label fw-semibold">Khách hàng / Đơn vị nhận</label><input type="text" id="txCustomer" class="form-control" placeholder="Tên hoặc SĐT khách hàng..."></div>
+                                    <div class="mb-3"><label class="form-label fw-semibold">Ghi chú / Lý do hoàn trả / Hủy đơn</label><input type="text" id="txReason" class="form-control" placeholder="VD: Khách đổi size, Món làm nhầm..."></div>
+                                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold"><i class="bi bi-check2-circle me-1"></i> Xác Nhận & Đồng Bộ Kho</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card card-custom p-4 h-100">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-receipt text-success me-2"></i>Phiếu Xác Nhận & Hóa Đơn</h5>
+                                <div id="receiptPreview" class="p-4 bg-light rounded border text-center text-muted">Thực hiện giao dịch bên trái để in hóa đơn chuẩn hóa.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== SƠ ĐỒ BÀN & PHÒNG ===== -->
+                <div class="tab-pane fade" id="visualMapTab">
+                    <div class="d-flex justify-content-end mb-2">
+                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="mapShowHidden" onchange="renderVisualMaps()"><label class="form-check-label small" for="mapShowHidden">Hiện bàn / phòng đã ẩn</label></div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card card-custom p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-cup-hot text-warning me-2"></i>Sơ Đồ Bàn Quán Ăn & Cà Phê (B01)</h5>
+                                    <button class="btn btn-sm btn-primary" data-perm="maps_edit" onclick="openTableModal()"><i class="bi bi-plus-lg"></i> Thêm bàn</button>
+                                </div>
+                                <small class="text-muted mb-3">Click vào bàn để mở bàn / thanh toán.</small>
+                                <div class="row g-3" id="tableMapGrid"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card card-custom p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-building text-primary me-2"></i>Sơ Đồ Căn Hộ & Phòng Cho Thuê (B03)</h5>
+                                    <button class="btn btn-sm btn-primary" data-perm="maps_edit" onclick="openRoomModal()"><i class="bi bi-plus-lg"></i> Thêm phòng</button>
+                                </div>
+                                <small class="text-muted mb-3">Click vào phòng để cho thuê / thu tiền phòng.</small>
+                                <div class="row g-3" id="roomMapGrid"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== TEM MÃ VẠCH ===== -->
+                <div class="tab-pane fade" id="barcodeGenTab">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="card card-custom p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-bold mb-0"><i class="bi bi-upc text-primary me-2"></i>Thiết Kế Tem Nhãn Sản Phẩm</h5>
+                                    <span class="badge bg-warning text-dark d-none" id="labelEditingBadge">Đang sửa mẫu</span>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Chọn nhanh từ danh mục sản phẩm</label>
+                                    <select id="barcodeProductSelect" class="form-select" onchange="fillBarcodeGenerator()"></select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Mã vạch (Số hoặc Chữ không dấu)</label>
+                                    <div class="input-group">
+                                        <input type="text" id="genCodeInput" class="form-control fw-bold" value="893202601" oninput="renderBarcodePreview()">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="randomBarcode()">Ngẫu nhiên</button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Tên in trên tem</label>
+                                    <input type="text" id="genNameInput" class="form-control" value="Áo Khoác Kaki Form Rộng - XL" oninput="renderBarcodePreview()">
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6"><label class="form-label fw-semibold">Giá bán hiển thị</label><input type="text" id="genPriceInput" class="form-control" value="550,000 đ" oninput="renderBarcodePreview()"></div>
+                                    <div class="col-6"><label class="form-label fw-semibold">Số lượng tem cần in</label><input type="number" id="genQtyInput" class="form-control" value="6" min="1" max="100" oninput="renderBarcodePreview()"></div>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-7">
+                                        <label class="form-label fw-semibold">Khổ tem</label>
+                                        <select id="genSizeInput" class="form-select" onchange="renderBarcodePreview()">
+                                            <option value="50x30">50 × 30 mm (phổ biến)</option>
+                                            <option value="40x25">40 × 25 mm (nhỏ)</option>
+                                            <option value="70x40">70 × 40 mm (lớn)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-5 d-flex align-items-end">
+                                        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="genShowPrice" checked onchange="renderBarcodePreview()"><label class="form-check-label" for="genShowPrice">In giá</label></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3" data-perm="barcode_edit">
+                                    <label class="form-label fw-semibold">Tên mẫu tem (để lưu)</label>
+                                    <input type="text" id="genTemplateTitle" class="form-control" placeholder="VD: Tem áo khoác XL">
+                                </div>
+                                <button class="btn btn-primary w-100 fw-bold py-2 mb-2" onclick="printLabels()">
+                                    <i class="bi bi-printer-fill me-2"></i> In Bảng Tem Mã Vạch Ngay
+                                </button>
+                                <div class="d-flex gap-2" data-perm="barcode_edit">
+                                    <button class="btn btn-outline-success flex-fill" id="btnSaveTemplate" onclick="saveLabelTemplate(false)"><i class="bi bi-plus-circle me-1"></i> Lưu thành mẫu mới</button>
+                                    <button class="btn btn-warning flex-fill d-none" id="btnUpdateTemplate" onclick="saveLabelTemplate(true)"><i class="bi bi-save me-1"></i> Cập nhật mẫu</button>
+                                    <button class="btn btn-outline-secondary d-none" id="btnCancelTemplate" onclick="cancelEditTemplate()">Hủy</button>
+                                </div>
+                                <div id="printStatus" class="small mt-2"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="card card-custom p-4 mb-4">
+                                <h5 class="fw-bold mb-3">Bản Xem Trước Khổ In Tem Nhãn</h5>
+                                <div id="printBarcodeArea" class="d-flex flex-wrap gap-2 justify-content-center p-3 bg-light rounded border"></div>
+                            </div>
+                            <div class="card card-custom p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-collection me-2 text-primary"></i>Mẫu Tem Đã Lưu</h6>
+                                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="labelShowHidden" onchange="renderLabelTemplates()"><label class="form-check-label small" for="labelShowHidden">Hiện mẫu đã ẩn</label></div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle mb-0">
+                                        <thead class="table-light"><tr><th>Tên mẫu</th><th>Mã vạch</th><th>Tên in</th><th>Khổ</th><th>SL</th><th class="text-end">Thao tác</th></tr></thead>
+                                        <tbody id="labelTemplateBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== XẾP LỊCH ===== -->
+                <div class="tab-pane fade" id="hrScheduleTab">
+                    <div class="card card-custom p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold mb-1" id="scheduleTitle">Xếp Lịch Làm & Nghỉ Tự Động Công Bằng (7 Ngày)</h5>
+                                <small class="text-muted" id="scheduleSubtitle">Mỗi nhân viên có 5 ngày làm và 2 ngày nghỉ mỗi tuần, cân bằng quân số giữa các ngày.</small>
+                            </div>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-primary" id="btnViewWeek" onclick="setScheduleView('week')"><i class="bi bi-calendar-week me-1"></i>7 Ngày</button>
+                                <button class="btn btn-sm btn-outline-primary" id="btnViewMonth" onclick="setScheduleView('month')"><i class="bi bi-calendar-month me-1"></i>Theo Tháng</button>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="shiftSchedulePeriod(-1)"><i class="bi bi-chevron-left"></i></button>
+                                <span class="fw-bold" id="schedulePeriodLabel">—</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="shiftSchedulePeriod(1)"><i class="bi bi-chevron-right"></i></button>
+                                <button class="btn btn-sm btn-link" onclick="goToCurrentPeriod()">Hôm nay</button>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap" data-perm="schedule_edit">
+                                <button class="btn btn-sm btn-outline-primary" onclick="openScheduleMemberModal()"><i class="bi bi-person-plus me-1"></i>Thêm người</button>
+                                <button class="btn btn-sm btn-primary" onclick="autoGenerateSchedule()"><i class="bi bi-shuffle me-1"></i>Xếp Lịch Tự Động</button>
+                                <button class="btn btn-sm btn-outline-dark" id="btnEditMode" onclick="toggleScheduleEditMode()"><i class="bi bi-pencil-square me-1"></i>Chỉnh trạng thái ngày</button>
+                            </div>
+                        </div>
+
+                        <div id="schedulePendingBar" class="alert alert-warning py-2 d-none d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <span><i class="bi bi-pencil me-1"></i>Chế độ chỉnh sửa: click vào ô để đổi <b>Làm → Nghỉ → Nghỉ phép</b>. Có <b id="pendingCount">0</b> thay đổi chưa lưu.</span>
+                            <span class="d-flex gap-2">
+                                <button class="btn btn-sm btn-success" onclick="saveScheduleChanges()"><i class="bi bi-shield-lock me-1"></i>Lưu (yêu cầu mật khẩu)</button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="cancelScheduleChanges()">Hủy</button>
+                            </span>
+                        </div>
+
+                        <div class="d-flex gap-3 flex-wrap small mb-2 align-items-center">
+                            <span><span class="shift-work">Làm việc</span></span>
+                            <span><span class="shift-off">NGHỈ</span></span>
+                            <span><span class="shift-leave">Nghỉ phép</span></span>
+                            <span class="shift-none">— Chưa xếp</span>
+                            <div class="form-check form-switch ms-auto"><input class="form-check-input" type="checkbox" id="scheduleShowHidden" onchange="renderSchedule()"><label class="form-check-label" for="scheduleShowHidden">Hiện người đã ẩn</label></div>
+                        </div>
+
+                        <div class="table-responsive" id="scheduleWrapper">
+                            <table class="table table-bordered text-center align-middle schedule-table" id="scheduleTable">
+                                <thead class="table-dark" id="scheduleHead"></thead>
+                                <tbody id="scheduleBody"></tbody>
+                                <tfoot id="scheduleFoot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== QUẢN LÝ NHÂN VIÊN ===== -->
+                <div class="tab-pane fade" id="staffTab">
+                    <div class="row g-3 mb-4" id="staffKpis"></div>
+                    <div class="card card-custom p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-people-fill text-primary me-2"></i>Quản Lý Toàn Bộ Nhân Viên</h5>
+                            <button class="btn btn-sm btn-primary" onclick="openEmployeeModal()"><i class="bi bi-person-plus me-1"></i> Thêm nhân viên</button>
+                        </div>
+                        <div class="row g-2 mb-3 align-items-center">
+                            <div class="col-md-4"><input type="search" id="staffSearch" class="form-control form-control-sm" placeholder="Tìm tên, mã NV, tài khoản, SĐT..." oninput="renderStaff()"></div>
+                            <div class="col-md-2"><select id="staffRoleFilter" class="form-select form-select-sm" onchange="renderStaff()"></select></div>
+                            <div class="col-md-2"><select id="staffBranchFilter" class="form-select form-select-sm" onchange="renderStaff()"></select></div>
+                            <div class="col-md-2"><select id="staffStatusFilter" class="form-select form-select-sm" onchange="renderStaff()">
+                                <option value="">Mọi trạng thái</option><option value="active">Đang hoạt động</option><option value="pending">Chờ duyệt</option><option value="hidden">Đã ẩn</option>
+                            </select></div>
+                            <div class="col-md-2"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="staffShowHidden" onchange="renderStaff()"><label class="form-check-label small" for="staffShowHidden">Hiện NV đã ẩn</label></div></div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light"><tr><th>Mã NV</th><th>Họ tên</th><th>Chức danh</th><th>Vai trò hệ thống</th><th>Chi nhánh</th><th>Liên hệ</th><th>Tài khoản</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                                <tbody id="staffTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== PHÂN QUYỀN ===== -->
+                <div class="tab-pane fade" id="permissionTab">
+                    <div class="card card-custom p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold mb-1"><i class="bi bi-toggles text-primary me-2"></i>Bật / Tắt Quyền Truy Cập Theo Vai Trò</h5>
+                                <small class="text-muted">Chủ doanh nghiệp luôn có toàn quyền. Thay đổi có hiệu lực ngay sau khi lưu.</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="resetPermissionsDefault()">Về mặc định</button>
+                                <button class="btn btn-sm btn-success" onclick="savePermissions()"><i class="bi bi-shield-lock me-1"></i>Lưu phân quyền</button>
+                            </div>
+                        </div>
+                        <div id="permDirty" class="alert alert-warning py-2 small d-none">Có thay đổi chưa lưu.</div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered perm-table">
+                                <thead class="table-dark"><tr><th>Mục / Chức năng</th><th class="text-center">👑 Chủ DN</th><th class="text-center">👔 Quản lý CN</th><th class="text-center">📊 Kế toán chuỗi</th><th class="text-center">🧾 Thu ngân / NV</th></tr></thead>
+                                <tbody id="permTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== NHẬT KÝ ===== -->
+                <div class="tab-pane fade" id="auditLogTab">
+                    <div class="card card-custom p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-danger me-2"></i>Lịch Sử Chỉnh Sửa Dữ Liệu & Đăng Nhập</h5>
+                            <input type="search" id="auditSearch" class="form-control form-control-sm w-auto" placeholder="Lọc nhật ký..." oninput="renderAudit()">
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped">
+                                <thead><tr><th>Thời Gian</th><th>Tài Khoản</th><th>Vai Trò</th><th>Nội Dung Thao Tác</th></tr></thead>
+                                <tbody id="auditLogBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ================== MODALS ================== -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="productModalTitle">Thêm Hàng Hóa / Nguyên Liệu Mới</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="saveProduct(event)">
+            <div class="modal-body">
+                <input type="hidden" id="pmIndex" value="-1">
+                <div class="mb-2"><label class="form-label">Mã vạch (Barcode)</label><input type="text" id="pmBarcode" class="form-control" required placeholder="VD: 893006"></div>
+                <div class="mb-2"><label class="form-label">Tên sản phẩm</label><input type="text" id="pmName" class="form-control" required></div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="form-label">Ngành hàng</label>
+                        <select id="pmCategory" class="form-select">
+                            <option value="F&B">Quán ăn / Uống</option><option value="May mặc">May mặc</option><option value="Gia công SX">Gia công sản xuất</option><option value="Cho thuê">Cho thuê nhà</option><option value="Online">Bán hàng Online</option>
+                        </select></div>
+                    <div class="col-6"><label class="form-label">Chi nhánh</label><select id="pmBranch" class="form-select branch-select"></select></div>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-4"><label class="form-label">Tồn kho</label><input type="number" id="pmStock" class="form-control" value="20" required></div>
+                    <div class="col-4"><label class="form-label">Cảnh báo thấp</label><input type="number" id="pmMinStock" class="form-control" value="5" required></div>
+                    <div class="col-4"><label class="form-label">Đơn giá (VNĐ)</label><input type="number" id="pmPrice" class="form-control" value="250000" min="0" required></div>
+                </div>
+                <div class="mb-2"><label class="form-label">Hạn sử dụng (Nếu có)</label><input type="date" id="pmExpiry" class="form-control"></div>
+                <div class="d-flex gap-4">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="pmIsNew"><label class="form-check-label" for="pmIsNew">Đánh dấu <span class="badge badge-new">MỚI</span></label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="pmHidden"><label class="form-check-label" for="pmHidden">Ẩn sản phẩm</label></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-primary">Lưu Sản Phẩm</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="tableModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="tableModalTitle">Thêm bàn</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="saveTable(event)">
+            <div class="modal-body">
+                <input type="hidden" id="tmUid">
+                <div class="row g-2 mb-2">
+                    <div class="col-8"><label class="form-label">Tên bàn</label><input type="text" id="tmName" class="form-control" required placeholder="VD: Bàn 07"></div>
+                    <div class="col-4"><label class="form-label">Số ghế</label><input type="number" id="tmSeats" class="form-control" value="4" min="1"></div>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="form-label">Trạng thái</label><select id="tmStatus" class="form-select"><option value="available">Bàn trống</option><option value="occupied">Đang phục vụ</option></select></div>
+                    <div class="col-6"><label class="form-label">Tạm tính (VNĐ)</label><input type="number" id="tmBill" class="form-control" value="0" min="0"></div>
+                </div>
+                <div class="mb-2"><label class="form-label">Ghi chú</label><input type="text" id="tmNote" class="form-control" placeholder="VD: Gần cửa sổ"></div>
+                <div class="d-flex gap-4">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="tmIsNew"><label class="form-check-label" for="tmIsNew">Đánh dấu <span class="badge badge-new">MỚI</span></label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="tmHidden"><label class="form-check-label" for="tmHidden">Ẩn bàn</label></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-primary">Lưu</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="roomModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="roomModalTitle">Thêm phòng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="saveRoom(event)">
+            <div class="modal-body">
+                <input type="hidden" id="rmUid">
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="form-label">Tên phòng</label><input type="text" id="rmName" class="form-control" required placeholder="VD: Phòng 301"></div>
+                    <div class="col-6"><label class="form-label">Giá thuê / tháng (VNĐ)</label><input type="number" id="rmRent" class="form-control" value="5000000" min="0" required></div>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="form-label">Trạng thái</label><select id="rmStatus" class="form-select"><option value="available">Trống - sẵn sàng</option><option value="occupied">Đang cho thuê</option><option value="warning">Sắp đến kỳ thu</option></select></div>
+                    <div class="col-6"><label class="form-label">Khách thuê</label><input type="text" id="rmTenant" class="form-control" placeholder="Chưa có khách"></div>
+                </div>
+                <div class="mb-2"><label class="form-label">Tình trạng thanh toán / ghi chú</label><input type="text" id="rmDue" class="form-control" placeholder="VD: Đã đóng T12"></div>
+                <div class="d-flex gap-4">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="rmIsNew"><label class="form-check-label" for="rmIsNew">Đánh dấu <span class="badge badge-new">MỚI</span></label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="rmHidden"><label class="form-check-label" for="rmHidden">Ẩn phòng</label></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-primary">Lưu</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="employeeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="employeeModalTitle">Thêm nhân viên</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="saveEmployee(event)" autocomplete="off">
+            <div class="modal-body">
+                <input type="hidden" id="emId">
+                <div class="row g-2 mb-2">
+                    <div class="col-md-6"><label class="form-label">Họ và tên</label><input type="text" id="emName" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label">Chức danh</label><input type="text" id="emPosition" class="form-control" placeholder="VD: Pha chế, Thủ kho..."></div>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-md-4"><label class="form-label">Vai trò hệ thống</label><select id="emRole" class="form-select role-select"></select></div>
+                    <div class="col-md-4"><label class="form-label">Chi nhánh</label><select id="emBranch" class="form-select branch-select"></select></div>
+                    <div class="col-md-4"><label class="form-label">Ngày vào làm</label><input type="date" id="emStart" class="form-control"></div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6"><label class="form-label">Số điện thoại</label><input type="tel" id="emPhone" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">Email</label><input type="email" id="emEmail" class="form-control"></div>
+                </div>
+                <div class="border rounded p-3 mb-3 bg-light">
+                    <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="emLogin" onchange="toggleEmployeeLoginFields()"><label class="form-check-label fw-semibold" for="emLogin">Cho phép đăng nhập hệ thống</label></div>
+                    <div class="row g-2" id="emLoginFields">
+                        <div class="col-md-6"><label class="form-label">Tên đăng nhập</label><input type="text" id="emUsername" class="form-control" pattern="[A-Za-z0-9_.]{3,30}" autocomplete="off"></div>
+                        <div class="col-md-6"><label class="form-label">Mật khẩu <small class="text-muted" id="emPwdHint">(tối thiểu 6 ký tự)</small></label><input type="password" id="emPassword" class="form-control" autocomplete="new-password"></div>
+                    </div>
+                </div>
+                <div class="d-flex gap-4 flex-wrap">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="emInSchedule" checked><label class="form-check-label" for="emInSchedule">Đưa vào xếp lịch làm</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="emIsNew"><label class="form-check-label" for="emIsNew">Đánh dấu nhân viên <span class="badge badge-new">MỚI</span></label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="emPending"><label class="form-check-label" for="emPending">Chờ duyệt</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="emHidden"><label class="form-check-label" for="emHidden">Ẩn nhân viên (khóa đăng nhập)</label></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-primary">Lưu nhân viên</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="scheduleMemberModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="smTitle">Thêm người vào lịch</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="saveScheduleMember(event)">
+            <div class="modal-body">
+                <input type="hidden" id="smId">
+                <div class="mb-2" id="smPickWrap">
+                    <label class="form-label">Chọn nhân viên có sẵn (chưa có trong lịch)</label>
+                    <select id="smPick" class="form-select" onchange="onScheduleMemberPick()"></select>
+                </div>
+                <div class="mb-2"><label class="form-label">Họ và tên</label><input type="text" id="smName" class="form-control" required></div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="form-label">Chức danh</label><input type="text" id="smPosition" class="form-control"></div>
+                    <div class="col-6"><label class="form-label">Chi nhánh</label><select id="smBranch" class="form-select branch-select"></select></div>
+                </div>
+                <div class="d-flex gap-4">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="smIsNew"><label class="form-check-label" for="smIsNew">Đánh dấu <span class="badge badge-new">MỚI</span></label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="smHidden"><label class="form-check-label" for="smHidden">Ẩn khỏi lịch</label></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-primary">Lưu</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="passwordConfirmModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold"><i class="bi bi-shield-lock text-danger me-1"></i>Xác nhận mật khẩu</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="submitPasswordConfirm(event)">
+            <div class="modal-body">
+                <p class="small mb-2" id="pcMessage">Nhập mật khẩu của bạn để xác nhận.</p>
+                <input type="password" id="pcPassword" class="form-control" required autocomplete="current-password">
+                <div class="text-danger small mt-1" id="pcError"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-danger btn-sm">Xác nhận</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold">Đổi mật khẩu</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="submitChangePassword(event)">
+            <div class="modal-body">
+                <label class="form-label small">Mật khẩu hiện tại</label><input type="password" id="cpOld" class="form-control mb-2" required autocomplete="current-password">
+                <label class="form-label small">Mật khẩu mới</label><input type="password" id="cpNew" class="form-control mb-2" required minlength="6" autocomplete="new-password">
+                <label class="form-label small">Nhập lại mật khẩu mới</label><input type="password" id="cpNew2" class="form-control" required minlength="6" autocomplete="new-password">
+                <div class="text-danger small mt-1" id="cpError"></div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-primary btn-sm">Lưu mật khẩu</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3 no-print"><div id="appToast" class="toast align-items-center text-bg-dark border-0"><div class="d-flex"><div class="toast-body" id="appToastBody"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    /* =====================================================================
+       OMNI-CHAIN ERP v3 – Dữ liệu, bảo mật, đăng nhập (cookie), phân quyền
+       ===================================================================== */
+    const STORAGE_KEY = 'OMNI_CHAIN_ERP_FULL_V3';
+    const OLD_STORAGE_KEY = 'OMNI_CHAIN_ERP_FULL_V2';
+    const COOKIE_NAME = 'omni_session';
+    const REMEMBER_SECONDS = 7 * 24 * 3600;       // "Ghi nhớ đăng nhập" 7 ngày
+    const SESSION_HOURS = 12;                       // Phiên thường hết hạn sau 12 giờ
+
+    const ROLES = {
+        Owner:      { label: 'Chủ Doanh Nghiệp',   icon: '👑', color: 'warning text-dark' },
+        Manager:    { label: 'Quản Lý Chi Nhánh',  icon: '👔', color: 'primary' },
+        Accountant: { label: 'Kế Toán Chuỗi',      icon: '📊', color: 'info text-dark' },
+        Cashier:    { label: 'Thu Ngân / Nhân Viên', icon: '🧾', color: 'secondary' }
+    };
+    const CONFIGURABLE_ROLES = ['Manager', 'Accountant', 'Cashier'];
+
+    // Danh sách mục / chức năng có thể bật tắt
+    const MODULES = [
+        { key: 'dashboard',     label: 'Tổng quan & cảnh báo',                 group: 'Xem' },
+        { key: 'finance',       label: 'Doanh thu, đơn giá & xuất báo cáo CSV', group: 'Tài chính' },
+        { key: 'products',      label: 'Danh mục hàng hóa (xem)',              group: 'Hàng hóa' },
+        { key: 'products_edit', label: 'Danh mục hàng hóa – thêm / sửa / xóa / ẩn / đánh dấu mới', group: 'Hàng hóa' },
+        { key: 'pos',           label: 'Quét mã & kho POS (bán, nhập, xuất kho)', group: 'Bán hàng' },
+        { key: 'maps',          label: 'Sơ đồ bàn & phòng (mở bàn, thanh toán, thu tiền)', group: 'Bán hàng' },
+        { key: 'maps_edit',     label: 'Sơ đồ bàn & phòng – thêm / sửa / xóa / ẩn / đánh dấu mới', group: 'Bán hàng' },
+        { key: 'barcode',       label: 'Tạo & in tem mã vạch',                  group: 'Tem nhãn' },
+        { key: 'barcode_edit',  label: 'Mẫu tem nhãn – thêm / sửa / xóa / ẩn / đánh dấu mới', group: 'Tem nhãn' },
+        { key: 'schedule',      label: 'Xem lịch làm & nghỉ',                   group: 'Nhân sự' },
+        { key: 'schedule_edit', label: 'Xếp lịch, chỉnh trạng thái ngày, quản lý người trong lịch', group: 'Nhân sự' },
+        { key: 'audit',         label: 'Nhật ký hệ thống',                      group: 'Hệ thống' }
+    ];
+    const DEFAULT_PERMISSIONS = {
+        Manager:    { dashboard: true, finance: true,  products: true, products_edit: true,  pos: true,  maps: true,  maps_edit: true,  barcode: true,  barcode_edit: true,  schedule: true, schedule_edit: true,  audit: false },
+        Accountant: { dashboard: true, finance: true,  products: true, products_edit: false, pos: false, maps: false, maps_edit: false, barcode: false, barcode_edit: false, schedule: true, schedule_edit: false, audit: true },
+        Cashier:    { dashboard: true, finance: false, products: true, products_edit: false, pos: true,  maps: true,  maps_edit: false, barcode: true,  barcode_edit: false, schedule: true, schedule_edit: false, audit: false }
+    };
+    const TAB_MODULE = {
+        dashboardTab: 'dashboard', productsTab: 'products', posInventoryTab: 'pos', visualMapTab: 'maps',
+        barcodeGenTab: 'barcode', hrScheduleTab: 'schedule', auditLogTab: 'audit', staffTab: '__owner', permissionTab: '__owner'
+    };
+
+    /* ---------------- Tiện ích ---------------- */
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const money = n => (Number(n) || 0).toLocaleString('vi-VN');
+    const uid = (p = 'id') => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const pad2 = n => String(n).padStart(2, '0');
+    const dateKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = (x.getDay() + 6) % 7; return addDays(x, -wd); };
+    const WEEKDAY_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const WEEKDAY_LONG = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+    function randomHex(bytes = 16) {
+        const arr = new Uint8Array(bytes);
+        (window.crypto || window.msCrypto).getRandomValues(arr);
+        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // SHA-256 thuần JS (chạy được cả khi mở file:// – không phụ thuộc crypto.subtle)
+    function sha256(input) {
+        let ascii = unescape(encodeURIComponent(input));
+        const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+        const maxWord = Math.pow(2, 32);
+        const words = [];
+        const bitLength = ascii.length * 8;
+        let hash = [], k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+            if (!isComposite[candidate]) {
+                for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+                k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+            }
+        }
+        ascii += '\x80';
+        while (ascii.length % 64 - 56) ascii += '\x00';
+        for (let i = 0; i < ascii.length; i++) {
+            const j = ascii.charCodeAt(i);
+            words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = ((bitLength / maxWord) | 0);
+        words[words.length] = (bitLength);
+        for (let j = 0; j < words.length;) {
+            const w = words.slice(j, j += 16);
+            const oldHash = hash;
+            hash = hash.slice(0, 8);
+            for (let i = 0; i < 64; i++) {
+                const w15 = w[i - 15], w2 = w[i - 2];
+                const a = hash[0], e = hash[4];
+                const temp1 = hash[7]
+                    + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                    + ((e & hash[5]) ^ ((~e) & hash[6]))
+                    + k[i]
+                    + (w[i] = (i < 16) ? w[i] : (
+                        w[i - 16]
+                        + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                        + w[i - 7]
+                        + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                    ) | 0);
+                const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                    + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                hash = [(temp1 + temp2) | 0].concat(hash);
+                hash[4] = (hash[4] + temp1) | 0;
+            }
+            for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        let result = '';
+        for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+        return result;
+    }
+    const hashPassword = (password, salt) => sha256(salt + '::' + password);
+    function makeCredential(password) { const salt = randomHex(8); return { salt, passHash: hashPassword(password, salt) }; }
+    function checkPassword(emp, password) { return !!(emp && emp.passHash && emp.salt && hashPassword(password, emp.salt) === emp.passHash); }
+
+    /* ---------------- Cookie ---------------- */
+    const COOKIE_SUPPORTED = (() => {
+        try {
+            document.cookie = 'omni_cookie_test=1; path=/; SameSite=Lax';
+            const ok = document.cookie.indexOf('omni_cookie_test=1') !== -1;
+            document.cookie = 'omni_cookie_test=; path=/; max-age=0; SameSite=Lax';
+            return ok;
+        } catch (e) { return false; }
+    })();
+    function setCookie(name, value, maxAgeSec) {
+        let c = `${name}=${encodeURIComponent(value)}; path=/; SameSite=Strict`;
+        if (maxAgeSec) c += `; max-age=${maxAgeSec}`;
+        if (location.protocol === 'https:') c += '; Secure';
+        document.cookie = c;
+    }
+    function getCookie(name) {
+        const row = document.cookie.split('; ').find(r => r.startsWith(name + '='));
+        return row ? decodeURIComponent(row.slice(name.length + 1)) : null;
+    }
+    function deleteCookie(name) { document.cookie = `${name}=; path=/; max-age=0; SameSite=Strict`; }
+
+    // Lưu token phiên: ưu tiên cookie; nếu trình duyệt chặn cookie (file:// trên Chrome) thì dùng sessionStorage/localStorage
+    const SessionStore = {
+        set(token, remember) {
+            if (COOKIE_SUPPORTED) { setCookie(COOKIE_NAME, token, remember ? REMEMBER_SECONDS : 0); return; }
+            try { (remember ? localStorage : sessionStorage).setItem(COOKIE_NAME, token); } catch (e) {}
+        },
+        get() {
+            if (COOKIE_SUPPORTED) return getCookie(COOKIE_NAME);
+            try { return sessionStorage.getItem(COOKIE_NAME) || localStorage.getItem(COOKIE_NAME); } catch (e) { return null; }
+        },
+        clear() {
+            if (COOKIE_SUPPORTED) deleteCookie(COOKIE_NAME);
+            try { sessionStorage.removeItem(COOKIE_NAME); localStorage.removeItem(COOKIE_NAME); } catch (e) {}
+        }
+    };
+
+    /* ---------------- Dữ liệu mặc định ---------------- */
+    function buildDefaultData() {
+        const today = dateKey(new Date());
+        const mkEmp = (id, name, position, role, branch, phone, username, password, inSchedule) => {
+            const e = { id, name, position, role, branch, phone, email: '', startDate: '2025-01-15',
+                username: username || '', loginEnabled: !!username, salt: '', passHash: '',
+                status: 'active', hidden: false, isNew: false, inSchedule, scheduleHidden: false, createdAt: today };
+            if (password) Object.assign(e, makeCredential(password));
+            return e;
+        };
+        return {
+            version: 3,
+            branches: [
+                { id: "B01", name: "Cà Phê & Quán Ăn Q1", type: "F&B", revenue: 18500000, target: 15000000 },
+                { id: "B02", name: "Xưởng & Shop May Mặc", type: "May mặc & SX", revenue: 42000000, target: 35000000 },
+                { id: "B03", name: "Căn Hộ Dịch Vụ Bình Thạnh", type: "Cho thuê nhà", revenue: 11000000, target: 25000000 },
+                { id: "B04", name: "Kho Bán Hàng Online Tổng", type: "Online", revenue: 31000000, target: 30000000 }
+            ],
+            products: [
+                { barcode: "893001", name: "Cà phê hạt Arabica (Kg)", branch: "B01", category: "F&B", stock: 4, min_stock: 10, price: 350000, expiry: "2026-12-05", hidden: false, isNew: false },
+                { barcode: "893002", name: "Áo Sơ Mi Lụa Cao Cấp (Size L)", branch: "B02", category: "May mặc", stock: 45, min_stock: 15, price: 490000, expiry: "Không", hidden: false, isNew: true },
+                { barcode: "893003", name: "Vải Cotton Thô Nguyên Cây (Mét)", branch: "B02", category: "Gia công SX", stock: -2, min_stock: 20, price: 85000, expiry: "Không", hidden: false, isNew: false },
+                { barcode: "893004", name: "Đầm Thiết Kế Dự Tiệc (Size M)", branch: "B02", category: "May mặc", stock: 18, min_stock: 5, price: 890000, expiry: "Không", hidden: false, isNew: false },
+                { barcode: "893005", name: "Combo Set Quà Tết Online", branch: "B04", category: "Online", stock: 120, min_stock: 30, price: 750000, expiry: "2027-02-15", hidden: false, isNew: true }
+            ],
+            tables: [
+                { uid: 't1', name: "Bàn 01", seats: 2, status: "available", bill: 0, note: "Trống", hidden: false, isNew: false },
+                { uid: 't2', name: "Bàn 02", seats: 4, status: "occupied", bill: 245000, note: "2 Cà phê, 1 Bún bò", hidden: false, isNew: false },
+                { uid: 't3', name: "Bàn 03", seats: 6, status: "occupied", bill: 480000, note: "Nhóm 4 khách", hidden: false, isNew: false },
+                { uid: 't4', name: "Bàn 04", seats: 4, status: "available", bill: 0, note: "Trống", hidden: false, isNew: false },
+                { uid: 't5', name: "Bàn 05", seats: 2, status: "occupied", bill: 135000, note: "1 Trà đào, 1 Bánh", hidden: false, isNew: false },
+                { uid: 't6', name: "Bàn 06 (Sân vườn)", seats: 4, status: "available", bill: 0, note: "Trống", hidden: false, isNew: true }
+            ],
+            rooms: [
+                { uid: 'r1', name: "Phòng 101", status: "occupied", tenant: "Nguyễn Văn Hùng", rent: 5500000, due: "Đã đóng T11", hidden: false, isNew: false },
+                { uid: 'r2', name: "Phòng 102", status: "warning", tenant: "Trần Thị Lan", rent: 6000000, due: "Sắp đến kỳ thu", hidden: false, isNew: false },
+                { uid: 'r3', name: "Phòng 201", status: "available", tenant: "Chưa có khách", rent: 6500000, due: "Sẵn sàng cho thuê", hidden: false, isNew: true },
+                { uid: 'r4', name: "Phòng 202", status: "occupied", tenant: "Lê Minh Khoa", rent: 5800000, due: "Đã đóng T11", hidden: false, isNew: false }
+            ],
+            labelTemplates: [
+                { uid: 'l1', title: 'Tem áo khoác kaki XL', code: '893202601', name: 'Áo Khoác Kaki Form Rộng - XL', price: '550,000 đ', qty: 6, size: '50x30', showPrice: true, hidden: false, isNew: false },
+                { uid: 'l2', title: 'Tem sơ mi lụa L', code: '893002', name: 'Áo Sơ Mi Lụa Cao Cấp (Size L)', price: '490,000 đ', qty: 12, size: '40x25', showPrice: true, hidden: false, isNew: true }
+            ],
+            employees: [
+                mkEmp('NV001', 'Đặng Quốc Bảo', 'Chủ doanh nghiệp', 'Owner', 'B01', '0901000001', 'owner', 'owner123', false),
+                mkEmp('NV002', 'Nguyễn Văn An', 'Quản lý chi nhánh', 'Manager', 'B01', '0901000002', 'manager', 'manager123', true),
+                mkEmp('NV003', 'Phạm Minh Dung', 'Kế toán chuỗi', 'Accountant', 'B04', '0901000003', 'ketoan', 'ketoan123', true),
+                mkEmp('NV004', 'Trần Thị Bình', 'Thu ngân', 'Cashier', 'B01', '0901000004', 'thungan', 'thungan123', true),
+                mkEmp('NV005', 'Lê Hoàng Cường', 'Thủ kho', 'Cashier', 'B02', '0901000005', '', '', true),
+                mkEmp('NV006', 'Võ Thanh Em', 'Giám sát ca', 'Cashier', 'B02', '0901000006', '', '', true)
+            ],
+            permissions: JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS)),
+            schedule: {},          // { empId: { 'YYYY-MM-DD': 'work' | 'off' | 'leave' } }
+            sessions: {},          // { token: { empId, expires } }
+            dailyStats: { orders: 42, cancelled: 2, cancelReasons: "1 Khách đổi size áo, 1 Nhầm món" },
+            logs: [{ time: new Date().toLocaleString('vi-VN'), user: "Hệ Thống", role: "System", action: "Khởi tạo dữ liệu chuỗi đa ngành (v3)" }]
+        };
+    }
+
+    // Đọc dữ liệu: v3 -> nếu chưa có thì chuyển dữ liệu kinh doanh từ v2 sang
+    function loadData() {
+        let data = null;
+        try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { data = null; }
+        if (data && data.version === 3) return normalizeData(data);
+        const fresh = buildDefaultData();
+        try {
+            const old = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY));
+            if (old && Array.isArray(old.products)) {
+                fresh.branches = old.branches || fresh.branches;
+                fresh.products = old.products.map(p => ({ hidden: false, isNew: false, ...p }));
+                if (Array.isArray(old.tables)) fresh.tables = old.tables.map((t, i) => ({ uid: 't' + (i + 1), name: t.name || t.id, seats: t.seats || 4, status: t.status, bill: t.bill || 0, note: t.note || '', hidden: false, isNew: false }));
+                if (Array.isArray(old.rooms)) fresh.rooms = old.rooms.map((r, i) => ({ uid: 'r' + (i + 1), name: r.name || r.id, status: r.status, tenant: r.tenant, rent: r.rent, due: r.due, hidden: false, isNew: false }));
+                if (old.dailyStats) fresh.dailyStats = old.dailyStats;
+                if (Array.isArray(old.logs)) fresh.logs = [{ time: new Date().toLocaleString('vi-VN'), user: 'Hệ Thống', role: 'System', action: 'Nâng cấp dữ liệu từ phiên bản v2 lên v3' }, ...old.logs];
+            }
+        } catch (e) {}
+        seedInitialSchedule(fresh);
+        return fresh;
+    }
+    function normalizeData(d) {
+        d.permissions = d.permissions || {};
+        CONFIGURABLE_ROLES.forEach(r => { d.permissions[r] = { ...DEFAULT_PERMISSIONS[r], ...(d.permissions[r] || {}) }; });
+        d.schedule = d.schedule || {};
+        d.sessions = d.sessions || {};
+        d.labelTemplates = d.labelTemplates || [];
+        d.logs = d.logs || [];
+        return d;
+    }
+
+    let appData = loadData();
+    let currentUser = null;
+
+    function saveData() {
+        if (appData.logs.length > 500) appData.logs.length = 500;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+        catch (e) { alert('Không lưu được dữ liệu vào trình duyệt: ' + e.message); }
+    }
+
+    function addLog(actionText, who) {
+        const u = who || currentUser;
+        appData.logs.unshift({
+            time: new Date().toLocaleString('vi-VN'),
+            user: u ? `${u.name} (${u.username || u.id})` : 'Khách',
+            role: u ? u.role : 'Guest',
+            action: actionText
+        });
+        saveData();
+    }
+
+    function toast(msg, type = 'dark') {
+        const el = document.getElementById('appToast');
+        el.className = `toast align-items-center text-bg-${type} border-0`;
+        document.getElementById('appToastBody').innerHTML = msg;
+        bootstrap.Toast.getOrCreateInstance(el, { delay: 2600 }).show();
+    }
+
+    /* ---------------- Phân quyền ---------------- */
+    function can(key) {
+        if (!currentUser) return false;
+        if (currentUser.role === 'Owner') return true;
+        if (key === '__owner') return false;
+        return !!(appData.permissions[currentUser.role] || {})[key];
+    }
+    function requirePerm(key, label) {
+        if (can(key)) return true;
+        toast(`<i class="bi bi-lock me-1"></i>Bạn không có quyền: ${esc(label || key)}`, 'danger');
+        return false;
+    }
+    function isOwner() { return !!currentUser && currentUser.role === 'Owner'; }
+
+    function applyPermissions() {
+        document.querySelectorAll('[data-perm]').forEach(el => { el.style.display = can(el.dataset.perm) ? '' : 'none'; });
+        document.querySelectorAll('[data-owner-only]').forEach(el => { el.style.display = isOwner() ? '' : 'none'; });
+        // Nếu tab đang mở không còn được phép -> chuyển về tab đầu tiên được phép
+        const active = document.querySelector('.tab-pane.active');
+        const activeAllowed = active && can(TAB_MODULE[active.id]);
+        if (!activeAllowed) {
+            const links = [...document.querySelectorAll('.sidebar a[data-bs-toggle="tab"]')];
+            const first = links.find(a => can(TAB_MODULE[a.getAttribute('href').slice(1)]));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active', 'show'));
+            document.querySelectorAll('.sidebar .nav-link').forEach(a => a.classList.remove('active'));
+            if (first) {
+                first.classList.add('active');
+                const pane = document.querySelector(first.getAttribute('href'));
+                pane.classList.add('active', 'show');
+            }
+        }
+    }
+
+    /* ---------------- Đăng nhập / Đăng ký / Đăng xuất ---------------- */
+    const loginAttempts = {};   // chống dò mật khẩu: khóa 30s sau 5 lần sai
+
+    function showAuthForm(which) {
+        document.getElementById('loginForm').classList.toggle('d-none', which !== 'login');
+        document.getElementById('registerForm').classList.toggle('d-none', which !== 'register');
+        document.getElementById('btnShowLogin').className = 'btn ' + (which === 'login' ? 'btn-primary' : 'btn-outline-primary');
+        document.getElementById('btnShowRegister').className = 'btn ' + (which === 'register' ? 'btn-primary' : 'btn-outline-primary');
+        setAuthMessage('');
+    }
+    function setAuthMessage(msg, type = 'danger') {
+        document.getElementById('authMessage').innerHTML = msg ? `<div class="alert alert-${type} py-2 mb-2">${msg}</div>` : '';
+    }
+    function fillDemo(u, p) {
+        showAuthForm('login');
+        document.getElementById('loginUsername').value = u;
+        document.getElementById('loginPassword').value = p;
+    }
+    function togglePwd(id, btn) {
+        const input = document.getElementById(id);
+        input.type = input.type === 'password' ? 'text' : 'password';
+        btn.innerHTML = input.type === 'password' ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+    }
+    const findByUsername = u => appData.employees.find(e => e.username && e.username.toLowerCase() === String(u).trim().toLowerCase());
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const remember = document.getElementById('loginRemember').checked;
+        const key = username.toLowerCase();
+        const att = loginAttempts[key] || { count: 0, until: 0 };
+        if (att.until > Date.now()) {
+            setAuthMessage(`Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau ${Math.ceil((att.until - Date.now()) / 1000)} giây.`);
+            return;
+        }
+        const emp = findByUsername(username);
+        if (!emp || !checkPassword(emp, password)) {
+            att.count++;
+            if (att.count >= 5) { att.until = Date.now() + 30000; att.count = 0; }
+            loginAttempts[key] = att;
+            setAuthMessage('Sai tên đăng nhập hoặc mật khẩu.');
+            return;
+        }
+        if (emp.status === 'pending') { setAuthMessage('Tài khoản đang <b>chờ chủ doanh nghiệp duyệt</b>.', 'warning'); return; }
+        if (emp.hidden || !emp.loginEnabled) { setAuthMessage('Tài khoản đã bị khóa hoặc ẩn. Liên hệ chủ doanh nghiệp.', 'warning'); return; }
+
+        delete loginAttempts[key];
+        const token = randomHex(24);
+        const ttl = remember ? REMEMBER_SECONDS * 1000 : SESSION_HOURS * 3600 * 1000;
+        appData.sessions[token] = { empId: emp.id, expires: Date.now() + ttl, remember };
+        SessionStore.set(token, remember);
+        currentUser = emp;
+        addLog(`Đăng nhập hệ thống${remember ? ' (ghi nhớ 7 ngày)' : ''}`);
+        document.getElementById('loginPassword').value = '';
+        enterApp();
+    }
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('regFullname').value.trim();
+        const username = document.getElementById('regUsername').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const branch = document.getElementById('regBranch').value;
+        const p1 = document.getElementById('regPassword').value;
+        const p2 = document.getElementById('regPassword2').value;
+        if (p1 !== p2) { setAuthMessage('Mật khẩu nhập lại không khớp.'); return; }
+        if (p1.length < 6) { setAuthMessage('Mật khẩu tối thiểu 6 ký tự.'); return; }
+        if (findByUsername(username)) { setAuthMessage('Tên đăng nhập đã tồn tại.'); return; }
+        const emp = {
+            id: nextEmployeeId(), name, position: 'Nhân viên', role: 'Cashier', branch, phone, email: '',
+            startDate: dateKey(new Date()), username, loginEnabled: true, ...makeCredential(p1),
+            status: 'pending', hidden: false, isNew: true, inSchedule: true, scheduleHidden: false, createdAt: dateKey(new Date())
+        };
+        appData.employees.push(emp);
+        addLog(`Đăng ký tài khoản mới "${username}" – chờ duyệt`, { name, username, role: 'Guest' });
+        e.target.reset();
+        showAuthForm('login');
+        document.getElementById('loginUsername').value = username;
+        setAuthMessage('Đăng ký thành công! Tài khoản sẽ dùng được sau khi <b>chủ doanh nghiệp duyệt</b>.', 'success');
+    }
+
+    function logout(silent) {
+        const token = SessionStore.get();
+        if (token) delete appData.sessions[token];
+        if (currentUser && !silent) addLog('Đăng xuất hệ thống');
+        saveData();
+        SessionStore.clear();
+        currentUser = null;
+        stopCameraScanner();
+        showAuthScreen();
+    }
+
+    function restoreSession() {
+        // Dọn phiên hết hạn
+        const now = Date.now();
+        Object.keys(appData.sessions).forEach(t => { if (appData.sessions[t].expires < now) delete appData.sessions[t]; });
+        const token = SessionStore.get();
+        const sess = token && appData.sessions[token];
+        if (!sess) { if (token) SessionStore.clear(); return null; }
+        const emp = appData.employees.find(e => e.id === sess.empId);
+        if (!emp || emp.hidden || !emp.loginEnabled || emp.status !== 'active') { delete appData.sessions[token]; SessionStore.clear(); return null; }
+        return emp;
+    }
+
+    // Kiểm tra lại phiên mỗi khi dữ liệu thay đổi (VD: chủ DN khóa tài khoản đang dùng)
+    function validateCurrentSession() {
+        if (!currentUser) return false;
+        const emp = restoreSession();
+        if (!emp) { alert('Phiên đăng nhập đã hết hạn hoặc tài khoản bị khóa.'); logout(true); return false; }
+        currentUser = emp;
+        return true;
+    }
+
+    function showAuthScreen() {
+        document.getElementById('appRoot').classList.add('d-none');
+        document.getElementById('authScreen').classList.remove('d-none');
+        document.getElementById('cookieWarning').classList.toggle('d-none', COOKIE_SUPPORTED);
+        populateBranchSelects();
+        showAuthForm('login');
+    }
+
+    function enterApp() {
+        saveData();
+        document.getElementById('authScreen').classList.add('d-none');
+        document.getElementById('appRoot').classList.remove('d-none');
+        renderUserBox();
+        renderAll();
+    }
+
+    function renderUserBox() {
+        const r = ROLES[currentUser.role];
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userAvatar').textContent = currentUser.name.trim().split(/\s+/).pop().charAt(0).toUpperCase();
+        const badge = document.getElementById('userRoleBadge');
+        badge.className = `badge bg-${r.color}`;
+        badge.textContent = `${r.icon} ${r.label}`;
+        document.getElementById('sessionBadge').innerHTML = `<i class="bi bi-shield-check me-1"></i>${COOKIE_SUPPORTED ? 'Phiên lưu bằng Cookie' : 'Phiên lưu tạm (cookie bị chặn)'}`;
+    }
+
+    /* ---------------- Hộp thoại xác nhận mật khẩu ---------------- */
+    let pwdConfirmResolver = null;
+    function confirmWithPassword(message) {
+        return new Promise(resolve => {
+            pwdConfirmResolver = resolve;
+            document.getElementById('pcMessage').innerHTML = message || 'Nhập mật khẩu của bạn để xác nhận thay đổi.';
+            document.getElementById('pcPassword').value = '';
+            document.getElementById('pcError').textContent = '';
+            const modalEl = document.getElementById('passwordConfirmModal');
+            const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modalEl.addEventListener('hidden.bs.modal', () => { if (pwdConfirmResolver) { pwdConfirmResolver(false); pwdConfirmResolver = null; } }, { once: true });
+            modalEl.addEventListener('shown.bs.modal', () => document.getElementById('pcPassword').focus(), { once: true });
+            modal.show();
+        });
+    }
+    function submitPasswordConfirm(e) {
+        e.preventDefault();
+        const pwd = document.getElementById('pcPassword').value;
+        if (!checkPassword(currentUser, pwd)) { document.getElementById('pcError').textContent = 'Mật khẩu không đúng.'; return; }
+        const r = pwdConfirmResolver; pwdConfirmResolver = null;
+        bootstrap.Modal.getInstance(document.getElementById('passwordConfirmModal')).hide();
+        if (r) r(true);
+    }
+
+    function openChangePassword() {
+        ['cpOld', 'cpNew', 'cpNew2'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('cpError').textContent = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('changePasswordModal')).show();
+    }
+    function submitChangePassword(e) {
+        e.preventDefault();
+        const err = document.getElementById('cpError');
+        if (!checkPassword(currentUser, document.getElementById('cpOld').value)) { err.textContent = 'Mật khẩu hiện tại không đúng.'; return; }
+        const p1 = document.getElementById('cpNew').value, p2 = document.getElementById('cpNew2').value;
+        if (p1 !== p2) { err.textContent = 'Mật khẩu mới nhập lại không khớp.'; return; }
+        Object.assign(currentUser, makeCredential(p1));
+        addLog('Đổi mật khẩu tài khoản');
+        bootstrap.Modal.getInstance(document.getElementById('changePasswordModal')).hide();
+        toast('Đã đổi mật khẩu.', 'success');
+    }
+
+    async function resetDemoData() {
+        if (!isOwner()) return;
+        if (!confirm('Khôi phục TOÀN BỘ dữ liệu (kể cả tài khoản, lịch, phân quyền) về mặc định ban đầu?')) return;
+        if (!(await confirmWithPassword('Khôi phục dữ liệu mẫu sẽ xóa mọi thay đổi. Nhập mật khẩu chủ doanh nghiệp để tiếp tục.'))) return;
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(OLD_STORAGE_KEY);
+        appData = buildDefaultData();
+        seedInitialSchedule(appData);
+        saveData();
+        SessionStore.clear();
+        currentUser = null;
+        alert('Đã khôi phục dữ liệu mẫu. Vui lòng đăng nhập lại.');
+        showAuthScreen();
+    }
+
+    function populateBranchSelects() {
+        const opts = appData.branches.map(b => `<option value="${esc(b.id)}">${esc(b.id)} - ${esc(b.name)}</option>`).join('');
+        document.querySelectorAll('.branch-select').forEach(s => { const v = s.value; s.innerHTML = opts; if (v) s.value = v; });
+        document.querySelectorAll('.role-select').forEach(s => { s.innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.icon} ${r.label}</option>`).join(''); });
+        const pf = document.getElementById('productBranchFilter');
+        const pv = pf.value; pf.innerHTML = '<option value="">Tất cả chi nhánh</option>' + opts; pf.value = pv;
+        const sf = document.getElementById('staffBranchFilter');
+        const sv = sf.value; sf.innerHTML = '<option value="">Tất cả chi nhánh</option>' + opts; sf.value = sv;
+        const rf = document.getElementById('staffRoleFilter');
+        const rv = rf.value; rf.innerHTML = '<option value="">Mọi vai trò</option>' + Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.icon} ${r.label}</option>`).join(''); rf.value = rv;
+    }
+
+    /* =====================================================================
+       TỔNG QUAN & BÁO CÁO
+       ===================================================================== */
+    function renderDashboard() {
+        const multiplier = { day: 1, week: 6.5, month: 28 }[document.getElementById('periodFilter').value];
+        const h = new Date().getHours();
+        document.getElementById('greeting').textContent = `${h < 11 ? 'Chào buổi sáng' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'}, ${currentUser.name}!`;
+
+        const visibleProducts = appData.products.filter(p => !p.hidden);
+        const todayKey = dateKey(new Date());
+        const workingToday = scheduleMembers(false).filter(e => (appData.schedule[e.id] || {})[todayKey] === 'work').length;
+        const cards = [
+            { icon: 'bi-box-seam', color: 'primary', label: 'Mặt hàng đang bán', value: visibleProducts.length, sub: `${visibleProducts.filter(p => p.isNew).length} sản phẩm mới` },
+            { icon: 'bi-cup-hot', color: 'warning', label: 'Bàn đang phục vụ', value: `${appData.tables.filter(t => !t.hidden && t.status === 'occupied').length}/${appData.tables.filter(t => !t.hidden).length}`, sub: 'Chi nhánh B01' },
+            { icon: 'bi-building', color: 'success', label: 'Phòng trống', value: `${appData.rooms.filter(r => !r.hidden && r.status === 'available').length}/${appData.rooms.filter(r => !r.hidden).length}`, sub: 'Chi nhánh B03' },
+            { icon: 'bi-people', color: 'info', label: 'Nhân sự đi làm hôm nay', value: workingToday, sub: `${scheduleMembers(false).length} người trong lịch` }
+        ];
+        document.getElementById('summaryCards').innerHTML = cards.map(c => `
+            <div class="col-6 col-xl-3"><div class="card card-custom kpi-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-${c.color}-subtle text-${c.color} d-flex align-items-center justify-content-center" style="width:44px;height:44px;"><i class="bi ${c.icon} fs-5"></i></div>
+                    <div><div class="small text-muted">${c.label}</div><div class="fs-5 fw-bold">${c.value}</div><div class="small text-muted">${c.sub}</div></div>
+                </div>
+            </div></div>`).join('');
+
+        let alertsHTML = '';
+        const soon = dateKey(addDays(new Date(), 15));
+        visibleProducts.forEach(p => {
+            if (p.stock < 0) alertsHTML += `<div class="alert alert-danger py-2 mb-2"><i class="bi bi-exclamation-octagon-fill me-2"></i><strong>TỒN KHO ÂM:</strong> ${esc(p.name)} (${p.stock}) tại ${esc(p.branch)}</div>`;
+            else if (p.stock <= p.min_stock) alertsHTML += `<div class="alert alert-warning py-2 mb-2"><i class="bi bi-exclamation-triangle-fill me-2"></i><strong>SẮP HẾT HÀNG:</strong> ${esc(p.name)} còn ${p.stock} (Ngưỡng: ${p.min_stock})</div>`;
+            if (p.expiry && p.expiry !== "Không" && p.expiry <= soon) alertsHTML += `<div class="alert alert-info py-2 mb-2"><i class="bi bi-calendar-x-fill me-2"></i><strong>${p.expiry < todayKey ? 'ĐÃ HẾT HẠN' : 'CẬN HẠN DÙNG'}:</strong> ${esc(p.name)} hết hạn ${esc(p.expiry)}</div>`;
+        });
+        if (can('finance')) appData.branches.forEach(b => {
+            if (b.revenue < b.target * 0.6) alertsHTML += `<div class="alert alert-danger py-2 mb-2"><i class="bi bi-graph-down-arrow me-2"></i><strong>DOANH SỐ GIẢM ĐỘT NGỘT:</strong> ${esc(b.name)} đạt ${money(b.revenue)}đ / ${money(b.target)}đ</div>`;
+        });
+        const pending = appData.employees.filter(e => e.status === 'pending').length;
+        if (isOwner() && pending) alertsHTML = `<div class="alert alert-primary py-2 mb-2"><i class="bi bi-person-check me-2"></i><strong>${pending} tài khoản</strong> đang chờ duyệt – xem mục <a href="#" onclick="openTab('staffTab');return false;">Quản Lý Nhân Viên</a>.</div>` + alertsHTML;
+        document.getElementById('alertContainer').innerHTML = alertsHTML;
+
+        document.getElementById('branchCards').innerHTML = appData.branches.map(b => {
+            const rev = Math.round(b.revenue * multiplier);
+            const tgt = Math.round(b.target * multiplier);
+            const pct = tgt ? Math.round((rev / tgt) * 100) : 0;
+            const color = pct >= 100 ? 'success' : (pct < 60 ? 'danger' : 'primary');
+            return `
+                <div class="col-md-6 col-xl-3"><div class="card card-custom kpi-card p-3 h-100">
+                    <div class="d-flex justify-content-between mb-2"><span class="badge bg-${color}-subtle text-${color}">${esc(b.type)}</span><small class="text-muted fw-bold">${esc(b.id)}</small></div>
+                    <h6 class="fw-bold mb-1">${esc(b.name)}</h6>
+                    <h4 class="fw-bold text-${color} mb-2">${money(rev)} đ</h4>
+                    <div class="progress" style="height: 6px;"><div class="progress-bar bg-${color}" style="width: ${Math.min(pct, 100)}%"></div></div>
+                    <small class="text-muted mt-1 d-block">Đạt ${pct}% mục tiêu</small>
+                </div></div>`;
+        }).join('');
+    }
+
+    function openTab(id) {
+        const link = document.querySelector(`.sidebar a[href="#${id}"]`);
+        if (link) bootstrap.Tab.getOrCreateInstance(link).show();
+    }
+
+    function exportDailyReportCSV() {
+        if (!requirePerm('finance', 'Xuất báo cáo')) return;
+        const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        let csv = "﻿";
+        csv += "BÁO CÁO TỔNG HỢP CUỐI NGÀY - HỆ THỐNG CHUỖI OMNI-CHAIN\n";
+        csv += `Ngày xuất báo cáo:,${q(new Date().toLocaleString('vi-VN'))},Người xuất:,${q(currentUser.name)}\n`;
+        csv += `Tổng đơn hoàn thành:,${appData.dailyStats.orders},Số đơn hủy/hoàn:,${appData.dailyStats.cancelled},Lý do hoàn trả:,${q(appData.dailyStats.cancelReasons)}\n\n`;
+        csv += "1. DOANH THU THEO CHI NHÁNH\nMã CN,Tên Chi Nhánh,Ngành Hàng,Doanh Thu Ngày (VNĐ),Mục Tiêu (VNĐ)\n";
+        appData.branches.forEach(b => { csv += `${q(b.id)},${q(b.name)},${q(b.type)},${b.revenue},${b.target}\n`; });
+        csv += "\n2. TÌNH TRẠNG TỒN KHO CUỐI NGÀY\nMã Vạch,Tên Sản Phẩm,Ngành Hàng,Chi Nhánh,Tồn Kho Thực Tế,Đơn Giá (VNĐ),Hạn Dùng,Trạng Thái\n";
+        appData.products.forEach(p => { csv += `${q(p.barcode)},${q(p.name)},${q(p.category)},${q(p.branch)},${p.stock},${p.price},${q(p.expiry)},${q((p.hidden ? 'Đã ẩn' : 'Đang bán') + (p.isNew ? ' / Mới' : ''))}\n`; });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Bao_Cao_Chuoi_${dateKey(new Date())}.csv`;
+        document.body.appendChild(link); link.click(); link.remove();
+        addLog("Xuất báo cáo doanh thu & tồn kho cuối ngày ra file Excel (.CSV)");
+        renderAudit();
+    }
+
+    /* =====================================================================
+       DANH MỤC HÀNG HÓA – thêm / sửa / xóa / ẩn / đánh dấu mới
+       ===================================================================== */
+    function renderProducts() {
+        const q = document.getElementById('productSearch').value.trim().toLowerCase();
+        const br = document.getElementById('productBranchFilter').value;
+        const showHidden = document.getElementById('productShowHidden').checked;
+        const onlyNew = document.getElementById('productOnlyNew').checked;
+        const edit = can('products_edit'), fin = can('finance'), bc = can('barcode');
+        const rows = appData.products.map((p, idx) => ({ p, idx })).filter(({ p }) =>
+            (showHidden || !p.hidden) && (!onlyNew || p.isNew) && (!br || p.branch === br) &&
+            (!q || p.barcode.toLowerCase().includes(q) || p.name.toLowerCase().includes(q)));
+        document.getElementById('productTableBody').innerHTML = rows.length ? rows.map(({ p, idx }) => {
+            const badge = p.stock < 0 ? 'bg-danger' : (p.stock <= p.min_stock ? 'bg-warning text-dark' : 'bg-success');
+            return `
+                <tr class="${p.hidden ? 'is-hidden-item' : ''}">
+                    <td><code>${esc(p.barcode)}</code></td>
+                    <td class="fw-semibold">${esc(p.name)} ${p.isNew ? '<span class="badge badge-new ms-1">MỚI</span>' : ''} ${p.hidden ? '<span class="badge bg-secondary ms-1"><i class="bi bi-eye-slash"></i> Đã ẩn</span>' : ''}</td>
+                    <td><span class="badge bg-secondary-subtle text-dark">${esc(p.category)}</span></td>
+                    <td>${esc(p.branch)}</td>
+                    <td><span class="badge ${badge}">${p.stock}</span></td>
+                    ${fin ? `<td>${money(p.price)} đ</td>` : ''}
+                    <td>${esc(p.expiry || 'Không')}</td>
+                    <td class="text-end text-nowrap">
+                        ${bc ? `<button class="btn btn-sm btn-outline-dark" title="In tem mã vạch" onclick="quickPrintBarcode(${idx})"><i class="bi bi-upc"></i></button>` : ''}
+                        ${edit ? `
+                        <button class="btn btn-sm btn-outline-primary" title="Chỉnh sửa" onclick="openProductModal(${idx})"><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm ${p.isNew ? 'btn-danger' : 'btn-outline-danger'}" title="${p.isNew ? 'Bỏ đánh dấu mới' : 'Đánh dấu sản phẩm mới'}" onclick="toggleProductFlag(${idx},'isNew')"><i class="bi bi-stars"></i></button>
+                        <button class="btn btn-sm btn-outline-secondary" title="${p.hidden ? 'Hiện lại' : 'Ẩn sản phẩm'}" onclick="toggleProductFlag(${idx},'hidden')"><i class="bi ${p.hidden ? 'bi-eye' : 'bi-eye-slash'}"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" title="Xóa" onclick="deleteProduct(${idx})"><i class="bi bi-trash"></i></button>` : ''}
+                    </td>
+                </tr>`;
+        }).join('') : `<tr><td colspan="8" class="text-center text-muted py-4">Không có sản phẩm phù hợp.</td></tr>`;
+    }
+
+    function openProductModal(idx = -1) {
+        if (!requirePerm('products_edit', 'Chỉnh sửa danh mục hàng hóa')) return;
+        const p = idx >= 0 ? appData.products[idx] : null;
+        document.getElementById('productModalTitle').textContent = p ? `Sửa sản phẩm: ${p.barcode}` : 'Thêm Hàng Hóa / Nguyên Liệu Mới';
+        document.getElementById('pmIndex').value = idx;
+        document.getElementById('pmBarcode').value = p ? p.barcode : '';
+        document.getElementById('pmName').value = p ? p.name : '';
+        document.getElementById('pmCategory').value = p ? p.category : 'F&B';
+        document.getElementById('pmBranch').value = p ? p.branch : appData.branches[0].id;
+        document.getElementById('pmStock').value = p ? p.stock : 20;
+        document.getElementById('pmMinStock').value = p ? p.min_stock : 5;
+        document.getElementById('pmPrice').value = p ? p.price : 250000;
+        document.getElementById('pmExpiry').value = p && /^\d{4}-\d{2}-\d{2}$/.test(p.expiry) ? p.expiry : '';
+        document.getElementById('pmIsNew').checked = p ? !!p.isNew : true;
+        document.getElementById('pmHidden').checked = p ? !!p.hidden : false;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('productModal')).show();
+    }
+
+    function saveProduct(e) {
+        e.preventDefault();
+        if (!requirePerm('products_edit')) return;
+        const idx = parseInt(document.getElementById('pmIndex').value);
+        const data = {
+            barcode: document.getElementById('pmBarcode').value.trim(),
+            name: document.getElementById('pmName').value.trim(),
+            category: document.getElementById('pmCategory').value,
+            branch: document.getElementById('pmBranch').value,
+            stock: parseInt(document.getElementById('pmStock').value) || 0,
+            min_stock: parseInt(document.getElementById('pmMinStock').value) || 0,
+            price: parseInt(document.getElementById('pmPrice').value) || 0,
+            expiry: document.getElementById('pmExpiry').value || "Không",
+            isNew: document.getElementById('pmIsNew').checked,
+            hidden: document.getElementById('pmHidden').checked
+        };
+        const dup = appData.products.findIndex(p => p.barcode === data.barcode);
+        if (dup !== -1 && dup !== idx) { alert(`Mã vạch ${data.barcode} đã tồn tại (${appData.products[dup].name}).`); return; }
+        if (idx >= 0) {
+            const old = appData.products[idx];
+            const changes = Object.keys(data).filter(k => String(old[k]) !== String(data[k])).join(', ');
+            Object.assign(old, data);
+            addLog(`Sửa sản phẩm ${data.barcode} - ${data.name}${changes ? ` (thay đổi: ${changes})` : ''}`);
+        } else {
+            appData.products.unshift(data);
+            addLog(`Thêm mã hàng mới: ${data.barcode} - ${data.name}`);
+        }
+        saveData();
+        bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+        refreshProductViews();
+        toast('Đã lưu sản phẩm.', 'success');
+    }
+
+    function toggleProductFlag(idx, flag) {
+        if (!requirePerm('products_edit')) return;
+        const p = appData.products[idx];
+        p[flag] = !p[flag];
+        addLog(`${flag === 'hidden' ? (p.hidden ? 'Ẩn' : 'Hiện lại') : (p.isNew ? 'Đánh dấu MỚI' : 'Bỏ đánh dấu MỚI')} sản phẩm ${p.barcode} - ${p.name}`);
+        refreshProductViews();
+    }
+
+    function deleteProduct(idx) {
+        if (!requirePerm('products_edit')) return;
+        const p = appData.products[idx];
+        if (!confirm(`Xóa vĩnh viễn sản phẩm "${p.name}" (${p.barcode})?\nGợi ý: dùng "Ẩn" nếu chỉ muốn ngừng bán tạm thời.`)) return;
+        appData.products.splice(idx, 1);
+        addLog(`Xóa sản phẩm ${p.barcode} - ${p.name}`);
+        refreshProductViews();
+    }
+
+    function refreshProductViews() {
+        saveData();
+        renderProducts();
+        renderDashboard();
+        populateBarcodeDropdown();
+        renderAudit();
+    }
+
+    /* =====================================================================
+       POS / KHO
+       ===================================================================== */
+    let html5QrCode = null;
+    function startCameraScanner() {
+        if (typeof Html5Qrcode === 'undefined') { alert('Chưa tải được thư viện quét mã (cần kết nối Internet).'); return; }
+        document.getElementById('btnStartScan').classList.add('d-none');
+        document.getElementById('btnStopScan').classList.remove('d-none');
+        html5QrCode = new Html5Qrcode("reader");
+        html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 150 } },
+            (decodedText) => { document.getElementById('txBarcode').value = decodedText; toast(`Đã quét mã vạch: ${esc(decodedText)}`, 'success'); stopCameraScanner(); },
+            () => {}
+        ).catch(err => { alert("Không thể truy cập Camera: " + err); stopCameraScanner(); });
+    }
+    function stopCameraScanner() {
+        if (html5QrCode) { html5QrCode.stop().then(() => html5QrCode.clear()).catch(() => {}); html5QrCode = null; }
+        const s = document.getElementById('btnStartScan'), t = document.getElementById('btnStopScan');
+        if (s) s.classList.remove('d-none');
+        if (t) t.classList.add('d-none');
+    }
+
+    function submitTransaction(e) {
+        e.preventDefault();
+        if (!requirePerm('pos', 'Quét mã & kho POS')) return;
+        const type = document.getElementById('txType').value;
+        const barcode = document.getElementById('txBarcode').value.trim();
+        const qty = parseInt(document.getElementById('txQty').value) || 0;
+        const customer = document.getElementById('txCustomer').value.trim();
+        const reason = document.getElementById('txReason').value.trim();
+        const product = appData.products.find(p => p.barcode === barcode);
+        if (!product) { alert("Không tìm thấy mã vạch này!"); return; }
+        if (product.hidden && (type === 'sale')) { alert(`Sản phẩm "${product.name}" đang bị ẩn (ngừng bán).`); return; }
+
+        const oldStock = product.stock;
+        let desc = "", totalMoney = 0;
+        if (type === "sale") {
+            product.stock -= qty;
+            totalMoney = qty * product.price;
+            const branch = appData.branches.find(b => b.id === product.branch);
+            if (branch) branch.revenue += totalMoney;
+            appData.dailyStats.orders++;
+            desc = `Bán đơn ${qty} x ${product.name}`;
+        } else if (type === "import") { product.stock += qty; desc = `Nhập kho +${qty} x ${product.name}`; }
+        else if (type === "export" || type === "transfer") { product.stock -= qty; desc = `${type === 'transfer' ? 'Chuyển kho' : 'Xuất kho'} -${qty} x ${product.name}`; }
+        else if (type === "check") { product.stock = qty; desc = `Kiểm kho mã ${barcode}: Thực tế ${qty} (Lệch ${qty - oldStock})`; }
+        else if (type === "cancel") { product.stock -= qty; appData.dailyStats.cancelled++; desc = `Hủy hàng / Hoàn trả -${qty} x ${product.name} (${reason || 'Không ghi lý do'})`; }
+
+        addLog(`${desc} | Tồn: ${oldStock} -> ${product.stock}`);
+        refreshProductViews();
+        document.getElementById('receiptPreview').innerHTML = `
+            <div class="text-start bg-white p-4 border rounded shadow-sm">
+                <h6 class="fw-bold text-center border-bottom pb-2">PHIẾU XÁC NHẬN GIAO DỊCH CHUỖI</h6>
+                <p class="mb-1"><strong>Nghiệp vụ:</strong> ${esc(desc)}</p>
+                <p class="mb-1"><strong>Mã vạch:</strong> ${esc(product.barcode)} (${esc(product.branch)})</p>
+                ${customer ? `<p class="mb-1"><strong>Khách hàng:</strong> ${esc(customer)}</p>` : ''}
+                <p class="mb-1"><strong>Nhân viên:</strong> ${esc(currentUser.name)}</p>
+                <p class="mb-1"><strong>Tồn kho mới:</strong> <span class="badge bg-primary">${product.stock}</span></p>
+                ${totalMoney > 0 && can('finance') ? `<h5 class="text-end text-success fw-bold mt-2">Tổng tiền: ${money(totalMoney)} đ</h5>` : ''}
+                ${totalMoney > 0 && !can('finance') ? `<h5 class="text-end text-success fw-bold mt-2">Đã ghi nhận đơn hàng</h5>` : ''}
+            </div>`;
+    }
+
+    /* =====================================================================
+       SƠ ĐỒ BÀN & PHÒNG – thêm / sửa / xóa / ẩn / đánh dấu mới
+       ===================================================================== */
+    function slotActions(kind, uidv, item) {
+        if (!can('maps_edit')) return '';
+        return `<div class="slot-actions" onclick="event.stopPropagation()">
+            <button class="btn btn-light border" title="Sửa" onclick="open${kind}Modal('${uidv}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn ${item.isNew ? 'btn-danger' : 'btn-light border'}" title="Đánh dấu mới" onclick="toggleMapFlag('${kind}','${uidv}','isNew')"><i class="bi bi-stars"></i></button>
+            <button class="btn btn-light border" title="${item.hidden ? 'Hiện lại' : 'Ẩn'}" onclick="toggleMapFlag('${kind}','${uidv}','hidden')"><i class="bi ${item.hidden ? 'bi-eye' : 'bi-eye-slash'}"></i></button>
+            <button class="btn btn-light border text-danger" title="Xóa" onclick="deleteMapItem('${kind}','${uidv}')"><i class="bi bi-trash"></i></button>
+        </div>`;
+    }
+
+    function renderVisualMaps() {
+        const showHidden = document.getElementById('mapShowHidden').checked;
+        const tables = appData.tables.filter(t => showHidden || !t.hidden);
+        document.getElementById('tableMapGrid').innerHTML = tables.length ? tables.map(t => {
+            const occ = t.status === 'occupied';
+            return `
+                <div class="col-6 col-sm-4">
+                    <div class="p-3 slot-card ${occ ? 'slot-occupied' : 'slot-available'} ${t.hidden ? 'is-hidden-item' : ''}" onclick="toggleTableStatus('${t.uid}')">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-truncate">${esc(t.name)}</span>
+                            <i class="bi ${occ ? 'bi-people-fill' : 'bi-check-circle'}"></i>
+                        </div>
+                        <div>${t.isNew ? '<span class="badge badge-new">MỚI</span> ' : ''}${t.hidden ? '<span class="badge bg-secondary">Ẩn</span> ' : ''}<span class="small text-muted">${t.seats || '-'} ghế</span></div>
+                        <div class="small fw-semibold">${occ ? money(t.bill) + ' đ' : 'Bàn trống'}</div>
+                        <div class="small text-muted text-truncate">${esc(t.note)}</div>
+                        ${slotActions('Table', t.uid, t)}
+                    </div>
+                </div>`;
+        }).join('') : '<div class="text-muted small">Chưa có bàn nào.</div>';
+
+        const rooms = appData.rooms.filter(r => showHidden || !r.hidden);
+        document.getElementById('roomMapGrid').innerHTML = rooms.length ? rooms.map(r => {
+            const cls = r.status === 'available' ? 'slot-available' : (r.status === 'warning' ? 'slot-warning' : 'slot-occupied');
+            return `
+                <div class="col-6">
+                    <div class="p-3 slot-card ${cls} ${r.hidden ? 'is-hidden-item' : ''}" onclick="handleRoomClick('${r.uid}')">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-truncate">${esc(r.name)}</span>
+                            <span class="badge bg-dark">${can('finance') || can('maps') ? money(r.rent) + 'đ' : ''}</span>
+                        </div>
+                        <div>${r.isNew ? '<span class="badge badge-new">MỚI</span> ' : ''}${r.hidden ? '<span class="badge bg-secondary">Ẩn</span>' : ''}</div>
+                        <div class="small fw-semibold"><i class="bi bi-person me-1"></i>${esc(r.tenant || 'Chưa có khách')}</div>
+                        <div class="small mt-1 fw-bold">${esc(r.due)}</div>
+                        ${slotActions('Room', r.uid, r)}
+                    </div>
+                </div>`;
+        }).join('') : '<div class="text-muted small">Chưa có phòng nào.</div>';
+    }
+
+    function toggleTableStatus(u) {
+        if (!requirePerm('maps', 'Sơ đồ bàn')) return;
+        const table = appData.tables.find(t => t.uid === u);
+        if (!table) return;
+        if (table.hidden) { toast('Bàn đang bị ẩn – hãy hiện lại trước khi sử dụng.', 'warning'); return; }
+        if (table.status === 'available') {
+            const amount = prompt(`Mở ${table.name} (Chi nhánh B01). Nhập tạm tính tiền món (VNĐ):`, "150000");
+            if (amount === null) return;
+            table.status = 'occupied'; table.bill = parseInt(amount) || 0; table.note = "Đang phục vụ";
+            addLog(`Mở ${table.name} - Tạm tính ${money(table.bill)}đ`);
+        } else {
+            if (!confirm(`Thanh toán & giải phóng ${table.name} với số tiền ${money(table.bill)}đ?`)) return;
+            const branch = appData.branches.find(b => b.id === 'B01');
+            if (branch) branch.revenue += table.bill;
+            appData.dailyStats.orders++;
+            addLog(`Thanh toán ${table.name}: +${money(table.bill)}đ vào doanh thu B01`);
+            table.status = 'available'; table.bill = 0; table.note = "Trống";
+        }
+        refreshMaps();
+    }
+
+    function handleRoomClick(u) {
+        if (!requirePerm('maps', 'Sơ đồ phòng')) return;
+        const room = appData.rooms.find(r => r.uid === u);
+        if (!room) return;
+        if (room.hidden) { toast('Phòng đang bị ẩn – hãy hiện lại trước khi sử dụng.', 'warning'); return; }
+        const branch = appData.branches.find(b => b.id === 'B03');
+        if (room.status === 'available') {
+            const tenant = prompt(`Cho thuê ${room.name} (Giá ${money(room.rent)}đ/tháng). Nhập tên khách thuê:`);
+            if (!tenant) return;
+            room.status = 'occupied'; room.tenant = tenant; room.due = "Mới ký hợp đồng";
+            if (branch) branch.revenue += room.rent;
+            addLog(`Ký hợp đồng thuê ${room.name} cho khách ${tenant} (+${money(room.rent)}đ)`);
+        } else {
+            if (!confirm(`Xác nhận thu tiền phòng kỳ này cho ${room.name} (${room.tenant}) số tiền ${money(room.rent)}đ?`)) return;
+            room.status = 'occupied'; room.due = "Đã thanh toán kỳ mới";
+            if (branch) branch.revenue += room.rent;
+            addLog(`Thu tiền thuê ${room.name} (${room.tenant}): +${money(room.rent)}đ`);
+        }
+        refreshMaps();
+    }
+
+    function openTableModal(u) {
+        if (!requirePerm('maps_edit', 'Chỉnh sửa sơ đồ bàn')) return;
+        const t = u ? appData.tables.find(x => x.uid === u) : null;
+        document.getElementById('tableModalTitle').textContent = t ? `Sửa ${t.name}` : 'Thêm bàn mới';
+        document.getElementById('tmUid').value = t ? t.uid : '';
+        document.getElementById('tmName').value = t ? t.name : `Bàn ${pad2(appData.tables.length + 1)}`;
+        document.getElementById('tmSeats').value = t ? (t.seats || 4) : 4;
+        document.getElementById('tmStatus').value = t ? t.status : 'available';
+        document.getElementById('tmBill').value = t ? t.bill : 0;
+        document.getElementById('tmNote').value = t ? t.note : '';
+        document.getElementById('tmIsNew').checked = t ? !!t.isNew : true;
+        document.getElementById('tmHidden').checked = t ? !!t.hidden : false;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('tableModal')).show();
+    }
+    function saveTable(e) {
+        e.preventDefault();
+        if (!requirePerm('maps_edit')) return;
+        const u = document.getElementById('tmUid').value;
+        const status = document.getElementById('tmStatus').value;
+        const data = {
+            name: document.getElementById('tmName').value.trim(),
+            seats: parseInt(document.getElementById('tmSeats').value) || 0,
+            status,
+            bill: status === 'occupied' ? (parseInt(document.getElementById('tmBill').value) || 0) : 0,
+            note: document.getElementById('tmNote').value.trim() || (status === 'occupied' ? 'Đang phục vụ' : 'Trống'),
+            isNew: document.getElementById('tmIsNew').checked,
+            hidden: document.getElementById('tmHidden').checked
+        };
+        if (appData.tables.some(t => t.name.toLowerCase() === data.name.toLowerCase() && t.uid !== u)) { alert('Tên bàn đã tồn tại.'); return; }
+        if (u) { Object.assign(appData.tables.find(t => t.uid === u), data); addLog(`Sửa thông tin ${data.name}`); }
+        else { appData.tables.push({ uid: uid('t'), ...data }); addLog(`Thêm bàn mới: ${data.name}`); }
+        bootstrap.Modal.getInstance(document.getElementById('tableModal')).hide();
+        refreshMaps();
+    }
+
+    function openRoomModal(u) {
+        if (!requirePerm('maps_edit', 'Chỉnh sửa sơ đồ phòng')) return;
+        const r = u ? appData.rooms.find(x => x.uid === u) : null;
+        document.getElementById('roomModalTitle').textContent = r ? `Sửa ${r.name}` : 'Thêm phòng mới';
+        document.getElementById('rmUid').value = r ? r.uid : '';
+        document.getElementById('rmName').value = r ? r.name : '';
+        document.getElementById('rmRent').value = r ? r.rent : 5000000;
+        document.getElementById('rmStatus').value = r ? r.status : 'available';
+        document.getElementById('rmTenant').value = r && r.status !== 'available' ? r.tenant : '';
+        document.getElementById('rmDue').value = r ? r.due : 'Sẵn sàng cho thuê';
+        document.getElementById('rmIsNew').checked = r ? !!r.isNew : true;
+        document.getElementById('rmHidden').checked = r ? !!r.hidden : false;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('roomModal')).show();
+    }
+    function saveRoom(e) {
+        e.preventDefault();
+        if (!requirePerm('maps_edit')) return;
+        const u = document.getElementById('rmUid').value;
+        const status = document.getElementById('rmStatus').value;
+        const data = {
+            name: document.getElementById('rmName').value.trim(),
+            rent: parseInt(document.getElementById('rmRent').value) || 0,
+            status,
+            tenant: status === 'available' ? 'Chưa có khách' : (document.getElementById('rmTenant').value.trim() || 'Chưa rõ'),
+            due: document.getElementById('rmDue').value.trim() || (status === 'available' ? 'Sẵn sàng cho thuê' : ''),
+            isNew: document.getElementById('rmIsNew').checked,
+            hidden: document.getElementById('rmHidden').checked
+        };
+        if (appData.rooms.some(r => r.name.toLowerCase() === data.name.toLowerCase() && r.uid !== u)) { alert('Tên phòng đã tồn tại.'); return; }
+        if (u) { Object.assign(appData.rooms.find(r => r.uid === u), data); addLog(`Sửa thông tin ${data.name}`); }
+        else { appData.rooms.push({ uid: uid('r'), ...data }); addLog(`Thêm phòng mới: ${data.name} (${money(data.rent)}đ/tháng)`); }
+        bootstrap.Modal.getInstance(document.getElementById('roomModal')).hide();
+        refreshMaps();
+    }
+
+    function toggleMapFlag(kind, u, flag) {
+        if (!requirePerm('maps_edit')) return;
+        const list = kind === 'Table' ? appData.tables : appData.rooms;
+        const it = list.find(x => x.uid === u);
+        it[flag] = !it[flag];
+        addLog(`${flag === 'hidden' ? (it.hidden ? 'Ẩn' : 'Hiện lại') : (it.isNew ? 'Đánh dấu MỚI' : 'Bỏ đánh dấu MỚI')} ${it.name}`);
+        refreshMaps();
+    }
+    function deleteMapItem(kind, u) {
+        if (!requirePerm('maps_edit')) return;
+        const list = kind === 'Table' ? appData.tables : appData.rooms;
+        const i = list.findIndex(x => x.uid === u);
+        const it = list[i];
+        const busy = kind === 'Table' ? it.status === 'occupied' : it.status !== 'available';
+        if (!confirm(`Xóa vĩnh viễn ${it.name}?${busy ? '\n⚠️ Bàn/phòng này đang có khách!' : ''}`)) return;
+        list.splice(i, 1);
+        addLog(`Xóa ${it.name} khỏi sơ đồ`);
+        refreshMaps();
+    }
+    function refreshMaps() { saveData(); renderVisualMaps(); renderDashboard(); renderAudit(); }
+
+    /* =====================================================================
+       TEM MÃ VẠCH – thiết kế, mẫu tem (CRUD) và IN (đã sửa lỗi)
+       ===================================================================== */
+    const LABEL_SIZES = { '50x30': [50, 30], '40x25': [40, 25], '70x40': [70, 40] };
+    let editingTemplateUid = null;
+
+    function populateBarcodeDropdown() {
+        const select = document.getElementById('barcodeProductSelect');
+        select.innerHTML = '<option value="">-- Chọn sản phẩm may mặc / sản xuất --</option>' +
+            appData.products.filter(p => !p.hidden).map(p => `<option value="${esc(p.barcode)}">${esc(p.barcode)} - ${esc(p.name)}${p.isNew ? ' (MỚI)' : ''}</option>`).join('');
+    }
+    function fillBarcodeGenerator() {
+        const code = document.getElementById('barcodeProductSelect').value;
+        const prod = appData.products.find(p => p.barcode === code);
+        if (prod) {
+            document.getElementById('genCodeInput').value = prod.barcode;
+            document.getElementById('genNameInput').value = prod.name;
+            document.getElementById('genPriceInput').value = money(prod.price) + " đ";
+            renderBarcodePreview();
+        }
+    }
+    function randomBarcode() {
+        document.getElementById('genCodeInput').value = "893" + Math.floor(100000 + Math.random() * 900000);
+        renderBarcodePreview();
+    }
+
+    function getLabelSettings() {
+        return {
+            code: document.getElementById('genCodeInput').value.trim() || "893000",
+            name: document.getElementById('genNameInput').value.trim(),
+            price: document.getElementById('genPriceInput').value.trim(),
+            qty: Math.min(Math.max(parseInt(document.getElementById('genQtyInput').value) || 1, 1), 100),
+            size: document.getElementById('genSizeInput').value,
+            showPrice: document.getElementById('genShowPrice').checked
+        };
+    }
+
+    // Tạo 1 SVG mã vạch (trả về chuỗi outerHTML) – dùng chung cho xem trước và bản in
+    function buildBarcodeSVG(code, heightPx) {
+        if (typeof JsBarcode === 'undefined') throw new Error('Thư viện JsBarcode chưa tải được (kiểm tra kết nối Internet).');
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        JsBarcode(svg, code, { format: "CODE128", width: 1.6, height: heightPx, fontSize: 12, margin: 2, displayValue: true });
+        return svg.outerHTML;
+    }
+
+    function renderBarcodePreview() {
+        const s = getLabelSettings();
+        const [wmm, hmm] = LABEL_SIZES[s.size];
+        const container = document.getElementById('printBarcodeArea');
+        let svg = '', error = '';
+        try { svg = buildBarcodeSVG(s.code, Math.round(hmm * 1.3)); } catch (e) { error = e.message || 'Mã không hợp lệ'; }
+        const label = error ? `<span class="text-danger small">${esc(error)}</span>` :
+            `<div class="fw-bold small text-truncate w-100">${esc(s.name)}</div>${svg}${s.showPrice ? `<div class="fw-bold text-dark small">${esc(s.price)}</div>` : ''}`;
+        const box = `<div class="barcode-label-box shadow-sm" style="width:${wmm * 3.2}px;height:${hmm * 3.2}px">${label}</div>`;
+        container.innerHTML = box.repeat(s.qty);
+    }
+
+    function quickPrintBarcode(idx) {
+        if (!requirePerm('barcode', 'In tem mã vạch')) return;
+        const p = appData.products[idx];
+        document.getElementById('barcodeProductSelect').value = p.barcode;
+        document.getElementById('genCodeInput').value = p.barcode;
+        document.getElementById('genNameInput').value = p.name;
+        document.getElementById('genPriceInput').value = money(p.price) + " đ";
+        renderBarcodePreview();
+        openTab('barcodeGenTab');
+    }
+
+    // ✅ SỬA LỖI IN: tạo tài liệu in riêng (iframe ẩn) chỉ chứa tem, kích thước đúng mm, không phụ thuộc layout trang chính
+    function printLabels() {
+        if (!requirePerm('barcode', 'In tem mã vạch')) return;
+        const status = document.getElementById('printStatus');
+        const s = getLabelSettings();
+        const [wmm, hmm] = LABEL_SIZES[s.size];
+        let svg;
+        try { svg = buildBarcodeSVG(s.code, 60); }
+        catch (e) { status.innerHTML = `<span class="text-danger">${esc(e.message || 'Mã vạch không hợp lệ cho chuẩn CODE128.')}</span>`; return; }
+
+        const one = `<div class="label"><div class="name">${esc(s.name)}</div><div class="bc">${svg}</div>${s.showPrice ? `<div class="price">${esc(s.price)}</div>` : ''}</div>`;
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>In tem ${esc(s.code)}</title><style>
+            @page { size: A4; margin: 8mm; }
+            * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { margin: 0; font-family: Arial, 'Segoe UI', sans-serif; }
+            .sheet { display: flex; flex-wrap: wrap; gap: 2mm; }
+            .label { width: ${wmm}mm; height: ${hmm}mm; border: 0.2mm dashed #999; padding: 1mm; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; page-break-inside: avoid; break-inside: avoid; }
+            .name { font-weight: bold; font-size: ${hmm < 30 ? 6.5 : 8}pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+            .bc { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+            .bc svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; }
+            .price { font-weight: bold; font-size: ${hmm < 30 ? 7 : 9}pt; }
+        </style></head><body><div class="sheet">${one.repeat(s.qty)}</div></body></html>`;
+
+        const old = document.getElementById('labelPrintFrame');
+        if (old) old.remove();
+        const iframe = document.createElement('iframe');
+        iframe.id = 'labelPrintFrame';
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+        document.body.appendChild(iframe);
+        const doc = iframe.contentWindow.document;
+        doc.open(); doc.write(html); doc.close();
+        const doPrint = () => {
+            try {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+                status.innerHTML = `<span class="text-success"><i class="bi bi-check-circle me-1"></i>Đã mở hộp thoại in ${s.qty} tem (${s.size} mm).</span>`;
+                addLog(`In ${s.qty} tem mã vạch ${s.code} - ${s.name} (khổ ${s.size}mm)`);
+                renderAudit();
+            } catch (err) {
+                // Dự phòng: mở cửa sổ mới nếu trình duyệt chặn in từ iframe
+                const w = window.open('', '_blank');
+                if (!w) { status.innerHTML = '<span class="text-danger">Trình duyệt chặn cửa sổ in. Hãy cho phép pop-up rồi thử lại.</span>'; return; }
+                w.document.open(); w.document.write(html); w.document.close();
+                w.onload = () => { w.focus(); w.print(); };
+            }
+        };
+        setTimeout(doPrint, 250);
+    }
+
+    function renderLabelTemplates() {
+        const showHidden = document.getElementById('labelShowHidden').checked;
+        const edit = can('barcode_edit');
+        const list = appData.labelTemplates.filter(t => showHidden || !t.hidden);
+        document.getElementById('labelTemplateBody').innerHTML = list.length ? list.map(t => `
+            <tr class="${t.hidden ? 'is-hidden-item' : ''} ${editingTemplateUid === t.uid ? 'table-warning' : ''}">
+                <td class="fw-semibold">${esc(t.title)} ${t.isNew ? '<span class="badge badge-new">MỚI</span>' : ''} ${t.hidden ? '<span class="badge bg-secondary">Ẩn</span>' : ''}</td>
+                <td><code>${esc(t.code)}</code></td>
+                <td class="small text-truncate" style="max-width:160px">${esc(t.name)}</td>
+                <td class="small">${esc(t.size)}</td>
+                <td>${t.qty}</td>
+                <td class="text-end text-nowrap">
+                    <button class="btn btn-sm btn-outline-primary" title="Dùng mẫu này" onclick="useLabelTemplate('${t.uid}', false)"><i class="bi bi-box-arrow-in-left"></i></button>
+                    ${edit ? `
+                    <button class="btn btn-sm btn-outline-warning" title="Chỉnh sửa" onclick="useLabelTemplate('${t.uid}', true)"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm ${t.isNew ? 'btn-danger' : 'btn-outline-danger'}" title="Đánh dấu mới" onclick="toggleLabelFlag('${t.uid}','isNew')"><i class="bi bi-stars"></i></button>
+                    <button class="btn btn-sm btn-outline-secondary" title="${t.hidden ? 'Hiện lại' : 'Ẩn'}" onclick="toggleLabelFlag('${t.uid}','hidden')"><i class="bi ${t.hidden ? 'bi-eye' : 'bi-eye-slash'}"></i></button>
+                    <button class="btn btn-sm btn-outline-danger" title="Xóa" onclick="deleteLabelTemplate('${t.uid}')"><i class="bi bi-trash"></i></button>` : ''}
+                </td>
+            </tr>`).join('') : '<tr><td colspan="6" class="text-center text-muted small py-3">Chưa có mẫu tem nào.</td></tr>';
+    }
+
+    function useLabelTemplate(u, forEdit) {
+        const t = appData.labelTemplates.find(x => x.uid === u);
+        if (!t) return;
+        if (forEdit && !requirePerm('barcode_edit')) return;
+        document.getElementById('genCodeInput').value = t.code;
+        document.getElementById('genNameInput').value = t.name;
+        document.getElementById('genPriceInput').value = t.price;
+        document.getElementById('genQtyInput').value = t.qty;
+        document.getElementById('genSizeInput').value = t.size;
+        document.getElementById('genShowPrice').checked = t.showPrice !== false;
+        document.getElementById('genTemplateTitle').value = t.title;
+        editingTemplateUid = forEdit ? u : null;
+        updateTemplateButtons();
+        renderBarcodePreview();
+        renderLabelTemplates();
+    }
+    function updateTemplateButtons() {
+        const editing = !!editingTemplateUid;
+        document.getElementById('btnUpdateTemplate').classList.toggle('d-none', !editing);
+        document.getElementById('btnCancelTemplate').classList.toggle('d-none', !editing);
+        document.getElementById('labelEditingBadge').classList.toggle('d-none', !editing);
+    }
+    function cancelEditTemplate() { editingTemplateUid = null; updateTemplateButtons(); renderLabelTemplates(); }
+
+    function saveLabelTemplate(isUpdate) {
+        if (!requirePerm('barcode_edit', 'Lưu mẫu tem')) return;
+        const s = getLabelSettings();
+        const title = document.getElementById('genTemplateTitle').value.trim() || `Tem ${s.code}`;
+        try { buildBarcodeSVG(s.code, 40); } catch (e) { alert('Mã vạch không hợp lệ, không thể lưu mẫu.'); return; }
+        if (isUpdate && editingTemplateUid) {
+            const t = appData.labelTemplates.find(x => x.uid === editingTemplateUid);
+            Object.assign(t, { title, ...s });
+            addLog(`Cập nhật mẫu tem "${title}"`);
+            editingTemplateUid = null;
+        } else {
+            appData.labelTemplates.unshift({ uid: uid('l'), title, ...s, hidden: false, isNew: true });
+            addLog(`Tạo mẫu tem mới "${title}"`);
+        }
+        saveData();
+        updateTemplateButtons();
+        renderLabelTemplates();
+        renderAudit();
+        toast('Đã lưu mẫu tem.', 'success');
+    }
+    function toggleLabelFlag(u, flag) {
+        if (!requirePerm('barcode_edit')) return;
+        const t = appData.labelTemplates.find(x => x.uid === u);
+        t[flag] = !t[flag];
+        addLog(`${flag === 'hidden' ? (t.hidden ? 'Ẩn' : 'Hiện lại') : (t.isNew ? 'Đánh dấu MỚI' : 'Bỏ đánh dấu MỚI')} mẫu tem "${t.title}"`);
+        saveData(); renderLabelTemplates(); renderAudit();
+    }
+    function deleteLabelTemplate(u) {
+        if (!requirePerm('barcode_edit')) return;
+        const i = appData.labelTemplates.findIndex(x => x.uid === u);
+        const t = appData.labelTemplates[i];
+        if (!confirm(`Xóa mẫu tem "${t.title}"?`)) return;
+        appData.labelTemplates.splice(i, 1);
+        if (editingTemplateUid === u) cancelEditTemplate();
+        addLog(`Xóa mẫu tem "${t.title}"`);
+        saveData(); renderLabelTemplates(); renderAudit();
+    }
+
+    /* =====================================================================
+       XẾP LỊCH LÀM & NGHỈ – 7 ngày + theo tháng, chỉnh trạng thái có mật khẩu
+       ===================================================================== */
+    const STATUS_INFO = {
+        work:  { label: 'Làm việc', short: 'L', cls: 'shift-work' },
+        off:   { label: 'NGHỈ', short: 'N', cls: 'shift-off' },
+        leave: { label: 'Nghỉ phép', short: 'P', cls: 'shift-leave' }
+    };
+    const STATUS_CYCLE = ['work', 'off', 'leave'];
+    let scheduleView = 'week';
+    let scheduleAnchor = new Date();        // ngày bất kỳ trong tuần/tháng đang xem
+    let scheduleEditMode = false;
+    let pendingSchedule = {};               // { 'empId|YYYY-MM-DD': status }
+
+    function scheduleMembers(includeHidden) {
+        return appData.employees.filter(e => e.inSchedule && e.status === 'active' && !e.hidden && (includeHidden || !e.scheduleHidden));
+    }
+    function periodDates() {
+        if (scheduleView === 'week') { const m = mondayOf(scheduleAnchor); return [...Array(7)].map((_, i) => addDays(m, i)); }
+        const y = scheduleAnchor.getFullYear(), mo = scheduleAnchor.getMonth();
+        const n = new Date(y, mo + 1, 0).getDate();
+        return [...Array(n)].map((_, i) => new Date(y, mo, i + 1));
+    }
+
+    // Thuật toán công bằng: chia theo từng tuần (T2–CN), mỗi người nghỉ 2 ngày/tuần đầy đủ
+    // (tuần lẻ đầu/cuối tháng tính theo tỷ lệ), ưu tiên ngày đang ít người nghỉ để cân bằng quân số.
+    function generateFairSchedule(dates, members, target) {
+        const weeks = {};
+        dates.forEach(d => { const k = dateKey(mondayOf(d)); (weeks[k] = weeks[k] || []).push(d); });
+        const totalOff = {};
+        members.forEach(m => totalOff[m.id] = 0);
+        Object.values(weeks).forEach(weekDates => {
+            const L = weekDates.length;
+            const offPer = L === 7 ? 2 : Math.round(L * 2 / 7);
+            const offCount = weekDates.map(() => 0);
+            // người đang có ít ngày nghỉ hơn được xếp trước để công bằng cả tháng
+            const order = [...members].sort((a, b) => (totalOff[a.id] - totalOff[b.id]) || (Math.random() - 0.5));
+            order.forEach(m => {
+                const sch = target[m.id] = target[m.id] || {};
+                const keys = weekDates.map(dateKey);
+                // giữ nguyên ngày nghỉ phép đã đăng ký
+                keys.forEach(k => { if (sch[k] !== 'leave') sch[k] = 'work'; });
+                const candidates = keys.map((k, i) => i).filter(i => sch[keys[i]] !== 'leave');
+                const need = Math.max(0, offPer - keys.filter(k => sch[k] === 'leave').length);
+                candidates.sort((a, b) => (offCount[a] - offCount[b]) || (Math.random() - 0.5));
+                candidates.slice(0, need).forEach(i => { sch[keys[i]] = 'off'; offCount[i]++; totalOff[m.id]++; });
+            });
+        });
+        return target;
+    }
+
+    function seedInitialSchedule(data) {
+        const members = data.employees.filter(e => e.inSchedule && e.status === 'active' && !e.hidden);
+        const now = new Date();
+        const monthDates = [...Array(new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate())].map((_, i) => new Date(now.getFullYear(), now.getMonth(), i + 1));
+        const weekDates = [...Array(7)].map((_, i) => addDays(mondayOf(now), i));
+        const all = {};
+        [...monthDates, ...weekDates].forEach(d => all[dateKey(d)] = d);
+        generateFairSchedule(Object.values(all).sort((a, b) => a - b), members, data.schedule);
+    }
+
+    function setScheduleView(v) {
+        if (!confirmDiscardPending()) return;
+        scheduleView = v;
+        document.getElementById('btnViewWeek').className = 'btn btn-sm ' + (v === 'week' ? 'btn-primary' : 'btn-outline-primary');
+        document.getElementById('btnViewMonth').className = 'btn btn-sm ' + (v === 'month' ? 'btn-primary' : 'btn-outline-primary');
+        renderSchedule();
+    }
+    function shiftSchedulePeriod(dir) {
+        if (!confirmDiscardPending()) return;
+        if (scheduleView === 'week') scheduleAnchor = addDays(scheduleAnchor, 7 * dir);
+        else scheduleAnchor = new Date(scheduleAnchor.getFullYear(), scheduleAnchor.getMonth() + dir, 1);
+        renderSchedule();
+    }
+    function goToCurrentPeriod() { if (!confirmDiscardPending()) return; scheduleAnchor = new Date(); renderSchedule(); }
+    function confirmDiscardPending() {
+        if (!Object.keys(pendingSchedule).length) return true;
+        if (!confirm('Có thay đổi lịch chưa lưu. Bỏ các thay đổi này?')) return false;
+        pendingSchedule = {};
+        return true;
+    }
+
+    function cellStatus(empId, k) {
+        const pk = empId + '|' + k;
+        if (pk in pendingSchedule) return pendingSchedule[pk];
+        return (appData.schedule[empId] || {})[k] || null;
+    }
+
+    function renderSchedule() {
+        const dates = periodDates();
+        const isMonth = scheduleView === 'month';
+        const showHidden = document.getElementById('scheduleShowHidden').checked;
+        const members = scheduleMembers(showHidden);
+        const editRow = can('schedule_edit');
+        const todayK = dateKey(new Date());
+        const first = dates[0], last = dates[dates.length - 1];
+
+        document.getElementById('scheduleTitle').textContent = isMonth ? 'Xếp Lịch Làm & Nghỉ Tự Động Công Bằng (Theo Tháng)' : 'Xếp Lịch Làm & Nghỉ Tự Động Công Bằng (7 Ngày)';
+        document.getElementById('scheduleSubtitle').textContent = isMonth
+            ? 'Mỗi tuần (T2–CN) mỗi nhân viên nghỉ 2 ngày; tuần lẻ đầu/cuối tháng tính theo tỷ lệ. Ngày nghỉ phép được giữ nguyên khi xếp lại.'
+            : 'Mỗi nhân viên có 5 ngày làm và 2 ngày nghỉ, cân bằng quân số giữa các ngày.';
+        document.getElementById('schedulePeriodLabel').textContent = isMonth
+            ? `Tháng ${first.getMonth() + 1}/${first.getFullYear()}`
+            : `${pad2(first.getDate())}/${pad2(first.getMonth() + 1)} – ${pad2(last.getDate())}/${pad2(last.getMonth() + 1)}/${last.getFullYear()}`;
+
+        const table = document.getElementById('scheduleTable');
+        table.classList.toggle('month-table', isMonth);
+        document.getElementById('scheduleWrapper').classList.toggle('edit-mode', scheduleEditMode);
+
+        document.getElementById('scheduleHead').innerHTML = `<tr><th class="text-start sticky-col">Nhân Sự</th>${dates.map(d => {
+            const k = dateKey(d), sun = d.getDay() === 0;
+            return `<th class="${sun ? 'sun-col' : ''} ${k === todayK ? 'today-col' : ''}">${isMonth ? `${d.getDate()}<br><small class="fw-normal">${WEEKDAY_SHORT[d.getDay()]}</small>` : `${WEEKDAY_LONG[d.getDay()]}<br><small class="fw-normal">${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}</small>`}</th>`;
+        }).join('')}<th>Công / Nghỉ</th>${editRow ? '<th class="text-nowrap">Thao tác</th>' : ''}</tr>`;
+
+        const dayWorkCount = dates.map(() => 0);
+        document.getElementById('scheduleBody').innerHTML = members.length ? members.map(emp => {
+            let w = 0, o = 0, l = 0, none = 0;
+            const cells = dates.map((d, i) => {
+                const k = dateKey(d);
+                const st = cellStatus(emp.id, k);
+                if (st === 'work') { w++; dayWorkCount[i]++; } else if (st === 'off') o++; else if (st === 'leave') l++; else none++;
+                const info = STATUS_INFO[st];
+                const pend = (emp.id + '|' + k) in pendingSchedule;
+                const content = info ? `<span class="${info.cls}">${isMonth ? info.short : info.label}</span>` : '<span class="shift-none">—</span>';
+                return `<td class="sched-cell ${d.getDay() === 0 ? 'sun-col' : ''} ${pend ? 'pending-change' : ''}" ${scheduleEditMode ? `onclick="cycleScheduleCell('${emp.id}','${k}')"` : ''} title="${esc(emp.name)} – ${WEEKDAY_LONG[d.getDay()]} ${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}: ${info ? info.label : 'Chưa xếp'}">${content}</td>`;
+            }).join('');
+            return `
+                <tr class="${emp.scheduleHidden ? 'is-hidden-item' : ''}">
+                    <td class="text-start fw-bold sticky-col">${esc(emp.name)} ${emp.isNew ? '<span class="badge badge-new">MỚI</span>' : ''}${emp.scheduleHidden ? ' <span class="badge bg-secondary">Ẩn</span>' : ''}<br><small class="text-muted fw-normal">${esc(emp.position || '')} · ${esc(emp.branch)}</small></td>
+                    ${cells}
+                    <td class="fw-bold text-primary text-nowrap small">${w} làm / ${o} nghỉ${l ? ` / ${l} phép` : ''}${none ? `<br><span class="text-muted fw-normal">${none} chưa xếp</span>` : ''}</td>
+                    ${editRow ? `<td class="text-nowrap">
+                        <button class="btn btn-sm btn-outline-primary" title="Sửa" onclick="openScheduleMemberModal('${emp.id}')"><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm ${emp.isNew ? 'btn-danger' : 'btn-outline-danger'}" title="Đánh dấu mới" onclick="toggleScheduleFlag('${emp.id}','isNew')"><i class="bi bi-stars"></i></button>
+                        <button class="btn btn-sm btn-outline-secondary" title="${emp.scheduleHidden ? 'Hiện lại' : 'Ẩn khỏi lịch'}" onclick="toggleScheduleFlag('${emp.id}','scheduleHidden')"><i class="bi ${emp.scheduleHidden ? 'bi-eye' : 'bi-eye-slash'}"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" title="Xóa khỏi lịch" onclick="removeFromSchedule('${emp.id}')"><i class="bi bi-trash"></i></button>
+                    </td>` : ''}
+                </tr>`;
+        }).join('') : `<tr><td colspan="${dates.length + 3}" class="text-muted py-4">Chưa có nhân viên nào trong lịch.</td></tr>`;
+
+        document.getElementById('scheduleFoot').innerHTML = members.length ? `<tr class="table-light"><td class="text-start fw-semibold sticky-col">Quân số đi làm</td>${dayWorkCount.map((c, i) => `<td class="fw-bold ${dates[i].getDay() === 0 ? 'sun-col' : ''}">${c}</td>`).join('')}<td></td>${editRow ? '<td></td>' : ''}</tr>` : '';
+
+        const n = Object.keys(pendingSchedule).length;
+        const bar = document.getElementById('schedulePendingBar');
+        bar.classList.toggle('d-none', !scheduleEditMode);
+        document.getElementById('pendingCount').textContent = n;
+        const btn = document.getElementById('btnEditMode');
+        btn.className = 'btn btn-sm ' + (scheduleEditMode ? 'btn-dark' : 'btn-outline-dark');
+        btn.innerHTML = scheduleEditMode ? '<i class="bi bi-x-circle me-1"></i>Thoát chỉnh sửa' : '<i class="bi bi-pencil-square me-1"></i>Chỉnh trạng thái ngày';
+    }
+
+    function toggleScheduleEditMode() {
+        if (!requirePerm('schedule_edit', 'Chỉnh sửa lịch')) return;
+        if (scheduleEditMode && !confirmDiscardPending()) return;
+        scheduleEditMode = !scheduleEditMode;
+        renderSchedule();
+    }
+    function cycleScheduleCell(empId, k) {
+        if (!scheduleEditMode || !can('schedule_edit')) return;
+        const original = (appData.schedule[empId] || {})[k] || null;
+        const cur = cellStatus(empId, k);
+        const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur) + 1) % STATUS_CYCLE.length];
+        const pk = empId + '|' + k;
+        if (next === original) delete pendingSchedule[pk]; else pendingSchedule[pk] = next;
+        renderSchedule();
+    }
+    async function saveScheduleChanges() {
+        const entries = Object.entries(pendingSchedule);
+        if (!entries.length) { toast('Chưa có thay đổi nào.', 'secondary'); return; }
+        if (!requirePerm('schedule_edit')) return;
+        const ok = await confirmWithPassword(`Xác nhận lưu <b>${entries.length}</b> thay đổi trạng thái ngày làm / nghỉ.`);
+        if (!ok) return;
+        const details = [];
+        entries.forEach(([pk, st]) => {
+            const [empId, k] = pk.split('|');
+            appData.schedule[empId] = appData.schedule[empId] || {};
+            appData.schedule[empId][k] = st;
+            const emp = appData.employees.find(e => e.id === empId);
+            details.push(`${emp ? emp.name : empId} ${k.slice(8, 10)}/${k.slice(5, 7)}→${STATUS_INFO[st].label}`);
+        });
+        pendingSchedule = {};
+        scheduleEditMode = false;
+        addLog(`Cập nhật ${entries.length} ô lịch làm: ${details.slice(0, 8).join('; ')}${details.length > 8 ? '…' : ''}`);
+        renderSchedule(); renderDashboard(); renderAudit();
+        toast('Đã lưu lịch làm việc.', 'success');
+    }
+    function cancelScheduleChanges() { pendingSchedule = {}; scheduleEditMode = false; renderSchedule(); }
+
+    async function autoGenerateSchedule() {
+        if (!requirePerm('schedule_edit', 'Xếp lịch')) return;
+        if (!confirmDiscardPending()) return;
+        const dates = periodDates();
+        const members = scheduleMembers(false);
+        if (!members.length) { alert('Chưa có nhân viên trong lịch.'); return; }
+        const label = document.getElementById('schedulePeriodLabel').textContent;
+        const hasData = members.some(m => dates.some(d => (appData.schedule[m.id] || {})[dateKey(d)]));
+        if (hasData) {
+            const ok = await confirmWithPassword(`Xếp lại lịch tự động cho <b>${esc(label)}</b> sẽ ghi đè lịch hiện có (giữ nguyên ngày nghỉ phép). Nhập mật khẩu để xác nhận.`);
+            if (!ok) return;
+        }
+        generateFairSchedule(dates, members, appData.schedule);
+        addLog(`Xếp lịch tự động công bằng cho ${members.length} nhân viên – ${label}`);
+        saveData();
+        renderSchedule(); renderDashboard(); renderAudit();
+        toast('Đã xếp lịch tự động.', 'success');
+    }
+
+    function openScheduleMemberModal(empId) {
+        if (!requirePerm('schedule_edit', 'Quản lý người trong lịch')) return;
+        const emp = empId ? appData.employees.find(e => e.id === empId) : null;
+        document.getElementById('smTitle').textContent = emp ? `Sửa thông tin trong lịch: ${emp.name}` : 'Thêm người vào lịch';
+        document.getElementById('smId').value = emp ? emp.id : '';
+        document.getElementById('smPickWrap').classList.toggle('d-none', !!emp);
+        const candidates = appData.employees.filter(e => !e.inSchedule && e.status === 'active' && !e.hidden);
+        document.getElementById('smPick').innerHTML = '<option value="">➕ Tạo nhân viên mới</option>' + candidates.map(e => `<option value="${e.id}">${esc(e.id)} - ${esc(e.name)} (${esc(e.position || '')})</option>`).join('');
+        document.getElementById('smName').value = emp ? emp.name : '';
+        document.getElementById('smPosition').value = emp ? emp.position : 'Nhân viên';
+        document.getElementById('smBranch').value = emp ? emp.branch : appData.branches[0].id;
+        document.getElementById('smIsNew').checked = emp ? !!emp.isNew : true;
+        document.getElementById('smHidden').checked = emp ? !!emp.scheduleHidden : false;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('scheduleMemberModal')).show();
+    }
+    function onScheduleMemberPick() {
+        const id = document.getElementById('smPick').value;
+        const e = appData.employees.find(x => x.id === id);
+        document.getElementById('smName').value = e ? e.name : '';
+        document.getElementById('smPosition').value = e ? e.position : 'Nhân viên';
+        document.getElementById('smBranch').value = e ? e.branch : appData.branches[0].id;
+        document.getElementById('smIsNew').checked = e ? !!e.isNew : true;
+    }
+    function saveScheduleMember(ev) {
+        ev.preventDefault();
+        if (!requirePerm('schedule_edit')) return;
+        const id = document.getElementById('smId').value || document.getElementById('smPick').value;
+        const data = {
+            name: document.getElementById('smName').value.trim(),
+            position: document.getElementById('smPosition').value.trim(),
+            branch: document.getElementById('smBranch').value,
+            isNew: document.getElementById('smIsNew').checked,
+            scheduleHidden: document.getElementById('smHidden').checked,
+            inSchedule: true
+        };
+        let emp = id ? appData.employees.find(e => e.id === id) : null;
+        if (emp) { Object.assign(emp, data); addLog(`Cập nhật ${emp.name} trong lịch làm`); }
+        else {
+            emp = { id: nextEmployeeId(), ...data, role: 'Cashier', phone: '', email: '', startDate: dateKey(new Date()), username: '', loginEnabled: false, salt: '', passHash: '', status: 'active', hidden: false, createdAt: dateKey(new Date()) };
+            appData.employees.push(emp);
+            addLog(`Thêm nhân viên mới ${emp.name} (${emp.id}) vào lịch làm`);
+        }
+        saveData();
+        bootstrap.Modal.getInstance(document.getElementById('scheduleMemberModal')).hide();
+        renderSchedule(); renderStaff(); renderAudit();
+    }
+    function toggleScheduleFlag(empId, flag) {
+        if (!requirePerm('schedule_edit')) return;
+        const emp = appData.employees.find(e => e.id === empId);
+        emp[flag] = !emp[flag];
+        addLog(`${flag === 'scheduleHidden' ? (emp.scheduleHidden ? 'Ẩn' : 'Hiện lại') + ' trong lịch làm' : (emp.isNew ? 'Đánh dấu MỚI' : 'Bỏ đánh dấu MỚI')}: ${emp.name}`);
+        saveData(); renderSchedule(); renderStaff(); renderAudit();
+    }
+    function removeFromSchedule(empId) {
+        if (!requirePerm('schedule_edit')) return;
+        const emp = appData.employees.find(e => e.id === empId);
+        if (!confirm(`Xóa ${emp.name} khỏi lịch làm? (Hồ sơ nhân viên vẫn được giữ trong mục Quản Lý Nhân Viên)`)) return;
+        emp.inSchedule = false;
+        Object.keys(pendingSchedule).forEach(pk => { if (pk.startsWith(empId + '|')) delete pendingSchedule[pk]; });
+        addLog(`Xóa ${emp.name} khỏi lịch làm`);
+        saveData(); renderSchedule(); renderStaff(); renderAudit();
+    }
+
+    /* =====================================================================
+       QUẢN LÝ NHÂN VIÊN (chỉ chủ doanh nghiệp) – thêm / sửa / xóa / ẩn / duyệt
+       ===================================================================== */
+    function nextEmployeeId() {
+        const max = appData.employees.reduce((m, e) => Math.max(m, parseInt(String(e.id).replace(/\D/g, '')) || 0), 0);
+        return 'NV' + String(max + 1).padStart(3, '0');
+    }
+    const ownersActive = () => appData.employees.filter(e => e.role === 'Owner' && e.status === 'active' && !e.hidden && e.loginEnabled);
+
+    function renderStaff() {
+        if (!isOwner()) return;
+        const q = document.getElementById('staffSearch').value.trim().toLowerCase();
+        const rf = document.getElementById('staffRoleFilter').value;
+        const bf = document.getElementById('staffBranchFilter').value;
+        const sf = document.getElementById('staffStatusFilter').value;
+        const showHidden = document.getElementById('staffShowHidden').checked || sf === 'hidden';
+        const all = appData.employees;
+        const pending = all.filter(e => e.status === 'pending').length;
+        const pb = document.getElementById('pendingBadge');
+        pb.textContent = pending; pb.classList.toggle('d-none', !pending);
+
+        const kpis = [
+            { label: 'Tổng nhân viên', value: all.length, icon: 'bi-people', color: 'primary' },
+            { label: 'Đang hoạt động', value: all.filter(e => e.status === 'active' && !e.hidden).length, icon: 'bi-person-check', color: 'success' },
+            { label: 'Chờ duyệt', value: pending, icon: 'bi-hourglass-split', color: 'warning' },
+            { label: 'Đã ẩn / khóa', value: all.filter(e => e.hidden).length, icon: 'bi-eye-slash', color: 'secondary' }
+        ];
+        document.getElementById('staffKpis').innerHTML = kpis.map(k => `<div class="col-6 col-xl-3"><div class="card card-custom p-3"><div class="d-flex align-items-center gap-3"><i class="bi ${k.icon} fs-3 text-${k.color}"></i><div><div class="small text-muted">${k.label}</div><div class="fs-4 fw-bold">${k.value}</div></div></div></div></div>`).join('');
+
+        const rows = all.filter(e => {
+            if (!showHidden && e.hidden) return false;
+            if (rf && e.role !== rf) return false;
+            if (bf && e.branch !== bf) return false;
+            if (sf === 'active' && !(e.status === 'active' && !e.hidden)) return false;
+            if (sf === 'pending' && e.status !== 'pending') return false;
+            if (sf === 'hidden' && !e.hidden) return false;
+            if (q && ![e.id, e.name, e.username, e.phone, e.email, e.position].some(v => String(v || '').toLowerCase().includes(q))) return false;
+            return true;
+        });
+        document.getElementById('staffTableBody').innerHTML = rows.length ? rows.map(e => {
+            const r = ROLES[e.role] || ROLES.Cashier;
+            const st = e.hidden ? '<span class="badge bg-secondary">Đã ẩn</span>' : e.status === 'pending' ? '<span class="badge bg-warning text-dark">Chờ duyệt</span>' : !e.loginEnabled ? '<span class="badge bg-light text-dark border">Không đăng nhập</span>' : '<span class="badge bg-success">Hoạt động</span>';
+            const self = e.id === currentUser.id;
+            return `
+                <tr class="${e.hidden ? 'is-hidden-item' : ''}">
+                    <td><code>${esc(e.id)}</code></td>
+                    <td class="fw-semibold">${esc(e.name)} ${e.isNew ? '<span class="badge badge-new">MỚI</span>' : ''} ${self ? '<span class="badge bg-primary-subtle text-primary">Bạn</span>' : ''}</td>
+                    <td class="small">${esc(e.position || '')}</td>
+                    <td><span class="badge bg-${r.color}">${r.icon} ${r.label}</span></td>
+                    <td>${esc(e.branch)}</td>
+                    <td class="small">${esc(e.phone || '')}${e.email ? '<br>' + esc(e.email) : ''}</td>
+                    <td class="small">${e.username ? `<code>${esc(e.username)}</code>` : '<span class="text-muted">—</span>'}</td>
+                    <td>${st}${e.inSchedule ? ' <i class="bi bi-calendar-check text-primary" title="Có trong lịch làm"></i>' : ''}</td>
+                    <td class="text-end text-nowrap">
+                        ${e.status === 'pending' ? `<button class="btn btn-sm btn-success" title="Duyệt tài khoản" onclick="approveEmployee('${e.id}')"><i class="bi bi-check-lg"></i> Duyệt</button>` : ''}
+                        <button class="btn btn-sm btn-outline-primary" title="Chỉnh sửa" onclick="openEmployeeModal('${e.id}')"><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm ${e.isNew ? 'btn-danger' : 'btn-outline-danger'}" title="Đánh dấu nhân viên mới" onclick="toggleEmployeeFlag('${e.id}','isNew')"><i class="bi bi-stars"></i></button>
+                        ${self ? '' : `<button class="btn btn-sm btn-outline-secondary" title="${e.hidden ? 'Hiện lại' : 'Ẩn (khóa đăng nhập)'}" onclick="toggleEmployeeFlag('${e.id}','hidden')"><i class="bi ${e.hidden ? 'bi-eye' : 'bi-eye-slash'}"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" title="Xóa" onclick="deleteEmployee('${e.id}')"><i class="bi bi-trash"></i></button>`}
+                    </td>
+                </tr>`;
+        }).join('') : '<tr><td colspan="9" class="text-center text-muted py-4">Không có nhân viên phù hợp.</td></tr>';
+    }
+
+    function toggleEmployeeLoginFields() {
+        document.getElementById('emLoginFields').style.display = document.getElementById('emLogin').checked ? '' : 'none';
+    }
+    function openEmployeeModal(id) {
+        if (!isOwner()) return;
+        const e = id ? appData.employees.find(x => x.id === id) : null;
+        document.getElementById('employeeModalTitle').textContent = e ? `Sửa nhân viên ${e.id} – ${e.name}` : `Thêm nhân viên mới (${nextEmployeeId()})`;
+        document.getElementById('emId').value = e ? e.id : '';
+        document.getElementById('emName').value = e ? e.name : '';
+        document.getElementById('emPosition').value = e ? e.position : '';
+        document.getElementById('emRole').value = e ? e.role : 'Cashier';
+        document.getElementById('emBranch').value = e ? e.branch : appData.branches[0].id;
+        document.getElementById('emStart').value = e ? (e.startDate || '') : dateKey(new Date());
+        document.getElementById('emPhone').value = e ? e.phone : '';
+        document.getElementById('emEmail').value = e ? e.email : '';
+        document.getElementById('emLogin').checked = e ? !!e.loginEnabled : true;
+        document.getElementById('emUsername').value = e ? e.username : '';
+        document.getElementById('emPassword').value = '';
+        document.getElementById('emPwdHint').textContent = e && e.passHash ? '(để trống = giữ nguyên)' : '(tối thiểu 6 ký tự)';
+        document.getElementById('emInSchedule').checked = e ? !!e.inSchedule : true;
+        document.getElementById('emIsNew').checked = e ? !!e.isNew : true;
+        document.getElementById('emPending').checked = e ? e.status === 'pending' : false;
+        document.getElementById('emHidden').checked = e ? !!e.hidden : false;
+        const self = e && e.id === currentUser.id;
+        ['emRole', 'emHidden', 'emPending', 'emLogin'].forEach(f => document.getElementById(f).disabled = !!self);
+        toggleEmployeeLoginFields();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('employeeModal')).show();
+    }
+
+    function saveEmployee(ev) {
+        ev.preventDefault();
+        if (!isOwner()) return;
+        const id = document.getElementById('emId').value;
+        const existing = id ? appData.employees.find(e => e.id === id) : null;
+        const loginEnabled = document.getElementById('emLogin').checked;
+        const username = document.getElementById('emUsername').value.trim();
+        const password = document.getElementById('emPassword').value;
+        if (loginEnabled) {
+            if (!/^[A-Za-z0-9_.]{3,30}$/.test(username)) { alert('Tên đăng nhập 3–30 ký tự: chữ không dấu, số, "_" hoặc "."'); return; }
+            const dup = findByUsername(username);
+            if (dup && dup.id !== id) { alert('Tên đăng nhập đã được dùng bởi ' + dup.name); return; }
+            if ((!existing || !existing.passHash) && password.length < 6) { alert('Vui lòng đặt mật khẩu tối thiểu 6 ký tự.'); return; }
+            if (password && password.length < 6) { alert('Mật khẩu tối thiểu 6 ký tự.'); return; }
+        }
+        const data = {
+            name: document.getElementById('emName').value.trim(),
+            position: document.getElementById('emPosition').value.trim(),
+            role: document.getElementById('emRole').value,
+            branch: document.getElementById('emBranch').value,
+            startDate: document.getElementById('emStart').value,
+            phone: document.getElementById('emPhone').value.trim(),
+            email: document.getElementById('emEmail').value.trim(),
+            loginEnabled, username: loginEnabled ? username : (existing ? existing.username : ''),
+            inSchedule: document.getElementById('emInSchedule').checked,
+            isNew: document.getElementById('emIsNew').checked,
+            status: document.getElementById('emPending').checked ? 'pending' : 'active',
+            hidden: document.getElementById('emHidden').checked
+        };
+        // Không cho tự khóa / hạ quyền chính mình hoặc làm mất chủ doanh nghiệp cuối cùng
+        if (existing && existing.id === currentUser.id) Object.assign(data, { role: 'Owner', hidden: false, status: 'active', loginEnabled: true });
+        if (existing && existing.role === 'Owner' && (data.role !== 'Owner' || data.hidden || data.status !== 'active' || !data.loginEnabled) && ownersActive().length <= 1) {
+            alert('Hệ thống phải còn ít nhất 1 tài khoản Chủ doanh nghiệp đang hoạt động.'); return;
+        }
+        if (existing) {
+            const roleChanged = existing.role !== data.role;
+            Object.assign(existing, data);
+            if (password) Object.assign(existing, makeCredential(password));
+            if (data.hidden || !data.loginEnabled || data.status !== 'active' || password || roleChanged) killSessionsOf(existing.id, existing.id === currentUser.id);
+            addLog(`Cập nhật hồ sơ nhân viên ${existing.id} - ${existing.name}${roleChanged ? ` (vai trò → ${ROLES[data.role].label})` : ''}${password ? ' (đặt lại mật khẩu)' : ''}`);
+        } else {
+            const emp = { id: nextEmployeeId(), ...data, salt: '', passHash: '', scheduleHidden: false, createdAt: dateKey(new Date()) };
+            if (loginEnabled) Object.assign(emp, makeCredential(password));
+            appData.employees.push(emp);
+            addLog(`Thêm nhân viên mới ${emp.id} - ${emp.name} (${ROLES[emp.role].label})`);
+        }
+        saveData();
+        bootstrap.Modal.getInstance(document.getElementById('employeeModal')).hide();
+        renderStaff(); renderSchedule(); renderDashboard(); renderAudit();
+        toast('Đã lưu nhân viên.', 'success');
+    }
+
+    function killSessionsOf(empId, keepCurrent) {
+        const cur = SessionStore.get();
+        Object.keys(appData.sessions).forEach(t => { if (appData.sessions[t].empId === empId && !(keepCurrent && t === cur)) delete appData.sessions[t]; });
+    }
+
+    function approveEmployee(id) {
+        if (!isOwner()) return;
+        const e = appData.employees.find(x => x.id === id);
+        e.status = 'active'; e.loginEnabled = true;
+        addLog(`Duyệt tài khoản ${e.username} (${e.name})`);
+        saveData(); renderStaff(); renderSchedule(); renderDashboard(); renderAudit();
+        toast(`Đã duyệt tài khoản ${esc(e.username)}.`, 'success');
+    }
+    function toggleEmployeeFlag(id, flag) {
+        if (!isOwner()) return;
+        const e = appData.employees.find(x => x.id === id);
+        if (flag === 'hidden' && !e.hidden && e.role === 'Owner' && ownersActive().length <= 1) { alert('Không thể ẩn chủ doanh nghiệp cuối cùng.'); return; }
+        e[flag] = !e[flag];
+        if (flag === 'hidden' && e.hidden) killSessionsOf(e.id);
+        addLog(`${flag === 'hidden' ? (e.hidden ? 'Ẩn & khóa đăng nhập' : 'Hiện lại') : (e.isNew ? 'Đánh dấu MỚI' : 'Bỏ đánh dấu MỚI')} nhân viên ${e.id} - ${e.name}`);
+        saveData(); renderStaff(); renderSchedule(); renderDashboard(); renderAudit();
+    }
+    async function deleteEmployee(id) {
+        if (!isOwner()) return;
+        const e = appData.employees.find(x => x.id === id);
+        if (e.id === currentUser.id) { alert('Không thể tự xóa tài khoản đang đăng nhập.'); return; }
+        if (e.role === 'Owner' && ownersActive().filter(o => o.id !== id).length < 1) { alert('Không thể xóa chủ doanh nghiệp cuối cùng.'); return; }
+        if (!confirm(`Xóa vĩnh viễn nhân viên ${e.id} - ${e.name}?\nLịch làm và tài khoản đăng nhập của người này cũng bị xóa.\nGợi ý: dùng "Ẩn" nếu chỉ muốn tạm khóa.`)) return;
+        if (!(await confirmWithPassword(`Xóa nhân viên <b>${esc(e.name)}</b>. Nhập mật khẩu chủ doanh nghiệp để xác nhận.`))) return;
+        appData.employees = appData.employees.filter(x => x.id !== id);
+        delete appData.schedule[id];
+        killSessionsOf(id);
+        addLog(`Xóa nhân viên ${e.id} - ${e.name}`);
+        saveData(); renderStaff(); renderSchedule(); renderDashboard(); renderAudit();
+    }
+
+    /* =====================================================================
+       PHÂN QUYỀN – chủ doanh nghiệp bật / tắt từng mục cho từng vai trò
+       ===================================================================== */
+    let permDraft = null;
+    function renderPermissions() {
+        if (!isOwner()) return;
+        if (!permDraft) permDraft = JSON.parse(JSON.stringify(appData.permissions));
+        let lastGroup = '';
+        document.getElementById('permTableBody').innerHTML = MODULES.map(m => {
+            const groupRow = m.group !== lastGroup ? `<tr class="table-light"><td colspan="5" class="small fw-bold text-uppercase text-secondary">${m.group}</td></tr>` : '';
+            lastGroup = m.group;
+            return groupRow + `<tr><td>${esc(m.label)}</td><td class="text-center"><div class="form-check form-switch d-inline-block"><input class="form-check-input" type="checkbox" checked disabled></div></td>${CONFIGURABLE_ROLES.map(r => `
+                <td class="text-center"><div class="form-check form-switch d-inline-block"><input class="form-check-input" type="checkbox" ${permDraft[r][m.key] ? 'checked' : ''} onchange="setPermDraft('${r}','${m.key}',this.checked)"></div></td>`).join('')}</tr>`;
+        }).join('') + `<tr class="table-light"><td colspan="5" class="small fw-bold text-uppercase text-secondary">Chỉ chủ doanh nghiệp</td></tr>
+            <tr><td>Quản lý nhân viên, duyệt tài khoản, phân quyền, khôi phục dữ liệu</td><td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>${CONFIGURABLE_ROLES.map(() => '<td class="text-center"><i class="bi bi-lock-fill text-muted"></i></td>').join('')}</tr>`;
+        document.getElementById('permDirty').classList.toggle('d-none', JSON.stringify(permDraft) === JSON.stringify(appData.permissions));
+    }
+    function setPermDraft(role, key, val) {
+        permDraft[role][key] = val;
+        // quyền "chỉnh sửa" cần quyền "xem" tương ứng
+        const parent = { products_edit: 'products', maps_edit: 'maps', barcode_edit: 'barcode', schedule_edit: 'schedule' };
+        if (val && parent[key]) permDraft[role][parent[key]] = true;
+        if (!val) Object.entries(parent).forEach(([child, p]) => { if (p === key) permDraft[role][child] = false; });
+        renderPermissions();
+    }
+    function resetPermissionsDefault() { permDraft = JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS)); renderPermissions(); }
+    async function savePermissions() {
+        if (!isOwner()) return;
+        const changes = [];
+        CONFIGURABLE_ROLES.forEach(r => MODULES.forEach(m => {
+            if (!!permDraft[r][m.key] !== !!appData.permissions[r][m.key]) changes.push(`${ROLES[r].label}: ${m.label} → ${permDraft[r][m.key] ? 'BẬT' : 'TẮT'}`);
+        }));
+        if (!changes.length) { toast('Không có thay đổi phân quyền.', 'secondary'); return; }
+        if (!(await confirmWithPassword(`Lưu <b>${changes.length}</b> thay đổi phân quyền truy cập.`))) return;
+        appData.permissions = JSON.parse(JSON.stringify(permDraft));
+        addLog(`Thay đổi phân quyền: ${changes.join('; ')}`);
+        saveData();
+        renderPermissions(); renderAudit();
+        toast('Đã lưu phân quyền. Người dùng khác sẽ thấy thay đổi ở lần tải trang kế tiếp.', 'success');
+    }
+
+    /* =====================================================================
+       NHẬT KÝ & KHỞI CHẠY
+       ===================================================================== */
+    function renderAudit() {
+        if (!can('audit')) return;
+        const q = document.getElementById('auditSearch').value.trim().toLowerCase();
+        const logs = appData.logs.filter(l => !q || [l.time, l.user, l.role, l.action].some(v => String(v).toLowerCase().includes(q))).slice(0, 300);
+        document.getElementById('auditLogBody').innerHTML = logs.map(l => `
+            <tr><td class="small text-muted text-nowrap">${esc(l.time)}</td><td class="fw-bold">${esc(l.user)}</td>
+            <td><span class="badge bg-dark">${esc(ROLES[l.role] ? ROLES[l.role].label : l.role)}</span></td><td>${esc(l.action)}</td></tr>`).join('');
+    }
+
+    function renderAll() {
+        populateBranchSelects();
+        permDraft = null;
+        applyPermissions();
+        renderDashboard();
+        renderProducts();
+        renderVisualMaps();
+        populateBarcodeDropdown();
+        renderLabelTemplates();
+        renderBarcodePreview();
+        renderSchedule();
+        renderStaff();
+        renderPermissions();
+        renderAudit();
+        applyPermissions();
+    }
+
+    // Đồng bộ khi dữ liệu thay đổi ở tab trình duyệt khác (VD: chủ DN đổi phân quyền)
+    window.addEventListener('storage', ev => {
+        if (ev.key !== STORAGE_KEY) return;
+        appData = loadData();
+        if (currentUser && validateCurrentSession()) { renderUserBox(); renderAll(); }
+    });
+
+    // Kiểm tra phiên khi chuyển tab trong ứng dụng
+    document.addEventListener('shown.bs.tab', () => { if (currentUser) validateCurrentSession(); });
+
+    (function boot() {
+        saveData();
+        const emp = restoreSession();
+        if (emp) { currentUser = emp; enterApp(); }
+        else showAuthScreen();
+    })();
+
+</script>
+</body>
+</html>
