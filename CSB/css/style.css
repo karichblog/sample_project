@@ -1,1 +1,150 @@
+:root {
+    --chinese-red: #c0392b;
+    --chinese-red-dark: #a93226;
+    --chinese-gold: #d4ac0d;
+    --hanzi-size: 28px;
+}
 
+body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+}
+
+.bg-chinese-red {
+    background-color: var(--chinese-red) !important;
+}
+
+.btn-chinese-red {
+    background-color: var(--chinese-red);
+    border-color: var(--chinese-red);
+    color: #fff;
+    transition: all 0.2s ease;
+}
+
+.btn-chinese-red:hover {
+    background-color: var(--chinese-red-dark);
+    border-color: var(--chinese-red-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: #fff;
+    color: var(--chinese-red);
+    border-radius: 8px;
+    font-family: 'Noto Sans TC', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Font chữ chuẩn cho Giản thể và Phồn thể */
+:lang(zh-CN) {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+:lang(zh-TW) {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+/* Hiển thị Ruby (Pinyin phía trên chữ Hán) */
+.chinese-display-box {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    line-height: 2.6;
+}
+
+.ruby-container {
+    font-size: var(--hanzi-size);
+    font-weight: 500;
+    letter-spacing: 2px;
+    word-wrap: break-word;
+}
+
+ruby {
+    ruby-align: center;
+    margin: 0 2px;
+    transition: color 0.15s ease;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0 2px;
+}
+
+ruby:hover {
+    background-color: rgba(192, 57, 43, 0.08);
+    color: var(--chinese-red);
+}
+
+rt {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: 0.48em;
+    font-weight: 500;
+    color: #5d6d7e;
+    letter-spacing: 0.3px;
+    user-select: none;
+}
+
+/* Range Slider Accent */
+.form-range::-webkit-slider-thumb {
+    background: var(--chinese-red);
+}
+.form-range::-moz-range-thumb {
+    background: var(--chinese-red);
+}
+
+/* Speaking animation */
+.speaking-pulse {
+    animation: pulse-green 1.2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(25, 135, 84, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+
+/* History item hover */
+.history-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+}
+.history-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-color: var(--chinese-red) !important;
+}
+
+/* Gợi ý từ điển có thể bấm chọn */
+.dict-item {
+    cursor: pointer;
+    border-radius: 4px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+.dict-item:last-child {
+    border-bottom: 0 !important;
+}
+.dict-item:hover {
+    background-color: rgba(192, 57, 43, 0.08);
+}
+
+/* Toast khi Bootstrap JS không tải được */
+.toast.show {
+    display: block;
+}
+
+/* Tô sáng từ/câu gợi ý trong câu kết quả */
+.kw-highlight {
+    background-color: rgba(212, 172, 13, 0.25);
+    color: var(--chinese-red-dark);
+    font-weight: 700;
+}
+ruby.kw-highlight {
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}
