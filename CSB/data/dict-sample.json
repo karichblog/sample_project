@@ -1,1 +1,492 @@
-
+[
+  {
+    "vi": "mùa thu",
+    "sc": "秋天",
+    "tc": "秋天",
+    "pinyin": "qiū tiān",
+    "hv": "Thu Thiên"
+  },
+  {
+    "vi": "du lịch",
+    "sc": "旅游",
+    "tc": "旅遊",
+    "pinyin": "lǚ yóu",
+    "hv": "Lữ Du"
+  },
+  {
+    "vi": "cà phê",
+    "sc": "咖啡",
+    "tc": "咖啡",
+    "pinyin": "kā fēi",
+    "hv": "Ca Phê"
+  },
+  {
+    "vi": "phần mềm",
+    "sc": "软件",
+    "tc": "軟體",
+    "pinyin": "ruǎn jiàn",
+    "hv": "Nhuyễn Kiện"
+  },
+  {
+    "vi": "xe buýt",
+    "sc": "公交车",
+    "tc": "公車",
+    "pinyin": "gōng jiāo chē / gōng chē",
+    "hv": "Công Giao Xa / Công Xa"
+  },
+  {
+    "vi": "cố gắng",
+    "sc": "努力",
+    "tc": "努力",
+    "pinyin": "nǔ lì",
+    "hv": "Nỗ Lực"
+  },
+  {
+    "vi": "học tập",
+    "sc": "学习",
+    "tc": "學習",
+    "pinyin": "xué xí",
+    "hv": "Học Tập"
+  },
+  {
+    "vi": "thời tiết",
+    "sc": "天气",
+    "tc": "天氣",
+    "pinyin": "tiān qì",
+    "hv": "Thiên Khí"
+  },
+  {
+    "vi": "cảm ơn",
+    "sc": "谢谢",
+    "tc": "謝謝",
+    "pinyin": "xiè xie",
+    "hv": "Tạ Tạ"
+  },
+  {
+    "vi": "bệnh viện",
+    "sc": "医院",
+    "tc": "醫院",
+    "pinyin": "yī yuàn",
+    "hv": "Y Viện"
+  },
+  {
+    "vi": "điện thoại",
+    "sc": "手机",
+    "tc": "手機",
+    "pinyin": "shǒu jī",
+    "hv": "Thủ Cơ"
+  },
+  {
+    "vi": "máy tính",
+    "sc": "电脑",
+    "tc": "電腦",
+    "pinyin": "diàn nǎo",
+    "hv": "Điện Não"
+  },
+  {
+    "vi": "kinh nghiệm",
+    "sc": "经验",
+    "tc": "經驗",
+    "pinyin": "jīng yàn",
+    "hv": "Kinh Nghiệm"
+  },
+  {
+    "vi": "thành công",
+    "sc": "成功",
+    "tc": "成功",
+    "pinyin": "chéng gōng",
+    "hv": "Thành Công"
+  },
+  {
+    "vi": "gia đình",
+    "sc": "家庭",
+    "tc": "家庭",
+    "pinyin": "jiā tíng",
+    "hv": "Gia Đình"
+  },
+  {
+    "vi": "thời gian",
+    "sc": "时间",
+    "tc": "時間",
+    "pinyin": "shí jiān",
+    "hv": "Thời Gian"
+  },
+  {
+    "vi": "bạn bè",
+    "sc": "朋友",
+    "tc": "朋友",
+    "pinyin": "péng you",
+    "hv": "Bằng Hữu"
+  },
+  {
+    "vi": "trường học",
+    "sc": "学校",
+    "tc": "學校",
+    "pinyin": "xué xiào",
+    "hv": "Học Hiệu"
+  },
+  {
+    "vi": "giáo viên",
+    "sc": "老师",
+    "tc": "老師",
+    "pinyin": "lǎo shī",
+    "hv": "Lão Sư"
+  },
+  {
+    "vi": "học sinh",
+    "sc": "学生",
+    "tc": "學生",
+    "pinyin": "xué sheng",
+    "hv": "Học Sinh"
+  },
+  {
+    "vi": "công việc",
+    "sc": "工作",
+    "tc": "工作",
+    "pinyin": "gōng zuò",
+    "hv": "Công Tác"
+  },
+  {
+    "vi": "công ty",
+    "sc": "公司",
+    "tc": "公司",
+    "pinyin": "gōng sī",
+    "hv": "Công Ti"
+  },
+  {
+    "vi": "tiếng Trung",
+    "sc": "中文",
+    "tc": "中文",
+    "pinyin": "zhōng wén",
+    "hv": "Trung Văn"
+  },
+  {
+    "vi": "ngôn ngữ",
+    "sc": "语言",
+    "tc": "語言",
+    "pinyin": "yǔ yán",
+    "hv": "Ngữ Ngôn"
+  },
+  {
+    "vi": "văn hóa",
+    "sc": "文化",
+    "tc": "文化",
+    "pinyin": "wén huà",
+    "hv": "Văn Hóa"
+  },
+  {
+    "vi": "lịch sử",
+    "sc": "历史",
+    "tc": "歷史",
+    "pinyin": "lì shǐ",
+    "hv": "Lịch Sử"
+  },
+  {
+    "vi": "âm nhạc",
+    "sc": "音乐",
+    "tc": "音樂",
+    "pinyin": "yīn yuè",
+    "hv": "Âm Nhạc"
+  },
+  {
+    "vi": "điện ảnh",
+    "sc": "电影",
+    "tc": "電影",
+    "pinyin": "diàn yǐng",
+    "hv": "Điện Ảnh"
+  },
+  {
+    "vi": "sức khỏe",
+    "sc": "健康",
+    "tc": "健康",
+    "pinyin": "jiàn kāng",
+    "hv": "Kiện Khang"
+  },
+  {
+    "vi": "vận động",
+    "sc": "运动",
+    "tc": "運動",
+    "pinyin": "yùn dòng",
+    "hv": "Vận Động"
+  },
+  {
+    "vi": "vui vẻ",
+    "sc": "快乐",
+    "tc": "快樂",
+    "pinyin": "kuài lè",
+    "hv": "Khoái Lạc"
+  },
+  {
+    "vi": "hạnh phúc",
+    "sc": "幸福",
+    "tc": "幸福",
+    "pinyin": "xìng fú",
+    "hv": "Hạnh Phúc"
+  },
+  {
+    "vi": "hy vọng",
+    "sc": "希望",
+    "tc": "希望",
+    "pinyin": "xī wàng",
+    "hv": "Hi Vọng"
+  },
+  {
+    "vi": "tương lai",
+    "sc": "未来",
+    "tc": "未來",
+    "pinyin": "wèi lái",
+    "hv": "Vị Lai"
+  },
+  {
+    "vi": "thế giới",
+    "sc": "世界",
+    "tc": "世界",
+    "pinyin": "shì jiè",
+    "hv": "Thế Giới"
+  },
+  {
+    "vi": "quốc gia",
+    "sc": "国家",
+    "tc": "國家",
+    "pinyin": "guó jiā",
+    "hv": "Quốc Gia"
+  },
+  {
+    "vi": "thành phố",
+    "sc": "城市",
+    "tc": "城市",
+    "pinyin": "chéng shì",
+    "hv": "Thành Thị"
+  },
+  {
+    "vi": "sân bay",
+    "sc": "机场",
+    "tc": "機場",
+    "pinyin": "jī chǎng",
+    "hv": "Cơ Trường"
+  },
+  {
+    "vi": "khách sạn",
+    "sc": "酒店",
+    "tc": "飯店",
+    "pinyin": "jiǔ diàn / fàn diàn",
+    "hv": "Tửu Điếm / Phạn Điếm"
+  },
+  {
+    "vi": "nhà hàng",
+    "sc": "餐厅",
+    "tc": "餐廳",
+    "pinyin": "cān tīng",
+    "hv": "Xan Sảnh"
+  },
+  {
+    "vi": "chợ đêm",
+    "sc": "夜市",
+    "tc": "夜市",
+    "pinyin": "yè shì",
+    "hv": "Dạ Thị"
+  },
+  {
+    "vi": "kinh tế",
+    "sc": "经济",
+    "tc": "經濟",
+    "pinyin": "jīng jì",
+    "hv": "Kinh Tế"
+  },
+  {
+    "vi": "xã hội",
+    "sc": "社会",
+    "tc": "社會",
+    "pinyin": "shè huì",
+    "hv": "Xã Hội"
+  },
+  {
+    "vi": "khoa học",
+    "sc": "科学",
+    "tc": "科學",
+    "pinyin": "kē xué",
+    "hv": "Khoa Học"
+  },
+  {
+    "vi": "kỹ thuật",
+    "sc": "技术",
+    "tc": "技術",
+    "pinyin": "jì shù",
+    "hv": "Kĩ Thuật"
+  },
+  {
+    "vi": "thông tin",
+    "sc": "信息",
+    "tc": "資訊",
+    "pinyin": "xìn xī / zī xùn",
+    "hv": "Tín Tức / Tư Tấn"
+  },
+  {
+    "vi": "mạng internet",
+    "sc": "网络",
+    "tc": "網路",
+    "pinyin": "wǎng luò / wǎng lù",
+    "hv": "Võng Lạc / Võng Lộ"
+  },
+  {
+    "vi": "trí tuệ nhân tạo",
+    "sc": "人工智能",
+    "tc": "人工智慧",
+    "pinyin": "rén gōng zhì néng / rén gōng zhì huì",
+    "hv": "Nhân Công Trí Năng / Nhân Công Trí Tuệ"
+  },
+  {
+    "vi": "vấn đề",
+    "sc": "问题",
+    "tc": "問題",
+    "pinyin": "wèn tí",
+    "hv": "Vấn Đề"
+  },
+  {
+    "vi": "phương pháp",
+    "sc": "方法",
+    "tc": "方法",
+    "pinyin": "fāng fǎ",
+    "hv": "Phương Pháp"
+  },
+  {
+    "vi": "cơ hội",
+    "sc": "机会",
+    "tc": "機會",
+    "pinyin": "jī huì",
+    "hv": "Cơ Hội"
+  },
+  {
+    "vi": "mục tiêu",
+    "sc": "目标",
+    "tc": "目標",
+    "pinyin": "mù biāo",
+    "hv": "Mục Tiêu"
+  },
+  {
+    "vi": "kế hoạch",
+    "sc": "计划",
+    "tc": "計畫",
+    "pinyin": "jì huà",
+    "hv": "Kế Hoạch"
+  },
+  {
+    "vi": "quan trọng",
+    "sc": "重要",
+    "tc": "重要",
+    "pinyin": "zhòng yào",
+    "hv": "Trọng Yếu"
+  },
+  {
+    "vi": "hoàn cảnh, môi trường",
+    "sc": "环境",
+    "tc": "環境",
+    "pinyin": "huán jìng",
+    "hv": "Hoàn Cảnh"
+  },
+  {
+    "vi": "tự nhiên",
+    "sc": "自然",
+    "tc": "自然",
+    "pinyin": "zì rán",
+    "hv": "Tự Nhiên"
+  },
+  {
+    "vi": "mùa xuân",
+    "sc": "春天",
+    "tc": "春天",
+    "pinyin": "chūn tiān",
+    "hv": "Xuân Thiên"
+  },
+  {
+    "vi": "mùa hè",
+    "sc": "夏天",
+    "tc": "夏天",
+    "pinyin": "xià tiān",
+    "hv": "Hạ Thiên"
+  },
+  {
+    "vi": "mùa đông",
+    "sc": "冬天",
+    "tc": "冬天",
+    "pinyin": "dōng tiān",
+    "hv": "Đông Thiên"
+  },
+  {
+    "vi": "sinh nhật",
+    "sc": "生日",
+    "tc": "生日",
+    "pinyin": "shēng rì",
+    "hv": "Sinh Nhật"
+  },
+  {
+    "vi": "tình yêu",
+    "sc": "爱情",
+    "tc": "愛情",
+    "pinyin": "ài qíng",
+    "hv": "Ái Tình"
+  },
+  {
+    "vi": "cảm giác",
+    "sc": "感觉",
+    "tc": "感覺",
+    "pinyin": "gǎn jué",
+    "hv": "Cảm Giác"
+  },
+  {
+    "vi": "chú ý",
+    "sc": "注意",
+    "tc": "注意",
+    "pinyin": "zhù yì",
+    "hv": "Chú Ý"
+  },
+  {
+    "vi": "chuẩn bị",
+    "sc": "准备",
+    "tc": "準備",
+    "pinyin": "zhǔn bèi",
+    "hv": "Chuẩn Bị"
+  },
+  {
+    "vi": "luyện tập",
+    "sc": "练习",
+    "tc": "練習",
+    "pinyin": "liàn xí",
+    "hv": "Luyện Tập"
+  },
+  {
+    "vi": "kỳ thi",
+    "sc": "考试",
+    "tc": "考試",
+    "pinyin": "kǎo shì",
+    "hv": "Khảo Thí"
+  },
+  {
+    "vi": "đại học",
+    "sc": "大学",
+    "tc": "大學",
+    "pinyin": "dà xué",
+    "hv": "Đại Học"
+  },
+  {
+    "vi": "ngày mai",
+    "sc": "明天",
+    "tc": "明天",
+    "pinyin": "míng tiān",
+    "hv": "Minh Thiên"
+  },
+  {
+    "vi": "hôm nay",
+    "sc": "今天",
+    "tc": "今天",
+    "pinyin": "jīn tiān",
+    "hv": "Kim Thiên"
+  },
+  {
+    "vi": "cuối tuần",
+    "sc": "周末",
+    "tc": "週末",
+    "pinyin": "zhōu mò",
+    "hv": "Chu Mạt"
+  }
+]
