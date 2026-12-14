@@ -1,1 +1,18 @@
-
+{"i": 51169, "w": "the", "pos": "pron", "topic": "chao", "en": "The book is on the table.", "vi": "Sách đặt trên bàn.", "note": "Dùng 'the' với tên riêng hoặc vật đã được đề cập."}
+{"i": 51740, "w": "to", "pos": "prep", "topic": "chao", "en": "She went to the store to buy groceries.", "vi": "Cô ấy đi đến cửa hàng để mua thực phẩm.", "note": "Dùng 'to' để chỉ mục đích hoặc hướng di chuyển."}
+{"i": 33568, "w": "of", "pos": "prep", "topic": "chao", "en": "This is a book of mine.", "vi": "Đây là quyển sách của tôi.", "note": "Dùng 'of' để chỉ sở hữu."}
+{"i": 0, "w": "a", "pos": "art", "topic": "chao", "en": "A cat sat on the mat.", "vi": "Một con mèo ngồi trên thảm.", "note": "Dùng 'a' với từ bắt đầu bằng tiếng thường."}
+{"i": 24193, "w": "in", "pos": "prep", "topic": "chao", "en": "She was in a hurry.", "vi": "Cô ấy đang vội.", "note": "Dùng 'in' để chỉ trạng thái hoặc tình huống."}
+{"i": 23313, "w": "i", "pos": "num", "topic": "chao", "en": "I is the first person singular in Latin.", "vi": "Tôi là trường hợp giả định thứ nhất trong tiếng Latin.", "note": "Dùng 'I' để chỉ chủ ngữ thứ nhất."}
+{"i": 18525, "w": "for", "pos": "prep", "topic": "chao", "en": "We are for peace.", "vi": "Chúng tôi ủng hộ hòa bình.", "note": "Dùng 'for' để chỉ sự ủng hộ hoặc đại diện cho."}
+{"i": 1846, "w": "and", "pos": "conj", "topic": "khac", "en": "He and I went to the park.", "vi": "Anh và tôi đi đến công viên.", "note": "And thường dùng trong câu ghép, nối hai hoặc nhiều thành phần cùng loại."}
+{"i": 51157, "w": "that", "pos": "pron", "topic": "cx", "en": "That is a good idea.", "vi": "Đó là một ý tưởng tốt.", "note": "Đặt 'that' trước chủ ngữ và động từ."}
+{"i": 58000, "w": "you", "pos": "pron", "topic": "chao", "en": "You are a helpful assistant.", "vi": "Bạn là một trợ lý hữu ích.", "note": "Trong tiếng Anh, 'you' được dùng để chỉ người nghe hoặc một nhóm người. Không cần thêm giới từ trước 'you'."}
+{"i": 26662, "w": "it", "pos": "pron", "topic": "khac", "en": "It was a sunny day.", "vi": "Trời là nắng.", "note": "Ở đây, 'it' chỉ thời tiết."}
+{"i": 33800, "w": "on", "pos": "prep", "topic": "khac", "en": "The book is on the table.", "vi": "Sách đặt trên bàn.", "note": "Giới từ 'on' thường dùng với vị trí trên, ở trên."}
+{"i": 57551, "w": "with", "pos": "prep", "topic": "khac", "en": "He went with his friends.", "vi": "Anh ấy đi cùng bạn bè.", "note": "Cụm từ 'with' dùng để chỉ sự cùng đi, cùng làm."}
+{"i": 51355, "w": "this", "pos": "pron", "topic": "khac", "en": "This is the solution.", "vi": "Đây là giải pháp.", "note": "This thường dùng để chỉ 'đây' trong trường hợp cụ thể."}
+{"i": 56690, "w": "was", "pos": "v", "topic": "khac", "en": "It was a beautiful day.", "vi": "Trời thật đẹp.", "note": "Was dùng để chỉ 'trở thành' trong quá khứ."}
+{"i": 4216, "w": "be", "pos": "v", "topic": "khac", "en": "Be careful.", "vi": "Cẩn thận.", "note": "Be thường dùng để chỉ trạng thái."}
+{"i": 2952, "w": "as", "pos": "adv", "topic": "khac", "en": "As a matter of fact, it was raining.", "vi": "Thực ra, trời đang mưa.", "note": "As a matter of fact dùng để nhấn mạnh."}
+{"i": 2760, "w": "are", "pos": "num", "topic": "khac", "en": "An area of 1 are is equal to 100 square meters.", "vi": "1 are bằng 100 mét vuông.", "note": "Are chỉ diện tích, không dùng làm đơn vị khác."}
