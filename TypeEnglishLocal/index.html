@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeEnglish Local — Luyện gõ câu tiếng Anh</title>
+  <meta name="description" content="Luyện gõ câu tiếng Anh không cần đăng nhập, chấm điểm 1-100, giải thích câu và nhận xét US/UK.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TypeEnglish Local">
+      <span class="brand-mark">⌨</span>
+      <span>TypeEnglish <strong>Local</strong></span>
+    </a>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Học bằng cách tự gõ lại từng câu</p>
+        <h1>Gõ câu. Hiểu câu.<br><span>Tự sửa câu của mình.</span></h1>
+        <p class="lead">Học theo 3 bước: <strong>nhìn nghĩa → tự gõ câu → nhận điểm và ôn SRS</strong>. Từ trọng tâm, mảnh câu và câu hoàn chỉnh chỉ mở khóa khi bạn gõ khớp trên 90%.</p>
+      </div>
+      <div class="stats" aria-label="Tiến độ trên máy này">
+        <div><strong id="statDone">0</strong><span>câu đã chấm</span></div>
+        <div><strong id="statAvg">—</strong><span>điểm trung bình</span></div>
+        <div><strong id="statBest">—</strong><span>điểm cao nhất</span></div>
+        <div><strong id="statTotal">0</strong><span>câu trong kho</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <article class="card practice">
+        <div class="mode-tabs" role="tablist" aria-label="Chế độ luyện tập">
+          <button type="button" class="mode-tab" data-mode="type">⌨ Gõ theo mẫu</button>
+          <button type="button" class="mode-tab" data-mode="translate">⇄ Dịch câu</button>
+          <button type="button" class="mode-tab" data-mode="rewrite">✎ Tự viết lại</button>
+          <button type="button" class="mode-tab" data-mode="srs">↻ Ôn SRS <span id="modeSrsBadge" class="tab-badge"></span></button>
+        </div>
+        <ol class="flow" aria-label="Luồng học">
+          <li><b>1</b><span>Nhìn nghĩa tiếng Việt</span></li>
+          <li><b>2</b><span>Tự gõ câu tiếng Anh</span></li>
+          <li><b>3</b><span>Chấm điểm · mở khóa câu · ôn SRS</span></li>
+        </ol>
+        <div class="controls">
+          <label class="visually-hidden">Chế độ
+            <select id="mode">
+              <option value="type">Gõ theo mẫu</option>
+              <option value="translate">Dịch từ tiếng Việt</option>
+              <option value="rewrite">Tự viết lại tự nhiên hơn</option>
+              <option value="srs">Ôn tập giãn cách (SRS)</option>
+            </select>
+          </label>
+          <label>Trình độ
+            <select id="level"><option value="">Tất cả</option></select>
+          </label>
+          <label>Chủ đề
+            <select id="topic"><option value="">Tất cả</option></select>
+          </label>
+          <label>Giọng đọc / chuẩn
+            <select id="accent">
+              <option value="US">Tiếng Anh Mỹ (US)</option>
+              <option value="UK">Tiếng Anh Anh (UK)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="progress-row">
+          <span id="position">Câu 1/1</span>
+          <div class="progress"><i id="progressBar"></i></div>
+          <span id="meta" class="meta"></span>
+        </div>
+
+        <div class="prompt" id="promptBox">
+          <p class="label" id="promptLabel">Nghĩa tiếng Việt</p>
+          <p class="vi" id="viText"></p>
+
+          <div class="steps">
+            <div class="step">
+              <span>1 · Từ trọng tâm</span>
+              <strong id="focusText"></strong>
+              <small id="focusVi"></small>
+            </div>
+            <div class="step wide">
+              <span>2 · Mảnh câu</span>
+              <div id="chunks" class="chunks"></div>
+            </div>
+          </div>
+
+          <p class="label">3 · Câu hoàn chỉnh</p>
+          <p class="target" id="targetText" aria-live="polite"></p>
+          <div class="unlock-row" id="unlockRow">
+            <span id="unlockLabel">🔒 Gõ khớp trên 90% để mở khóa câu hoàn chỉnh</span>
+            <span class="unlock-bar"><i id="unlockBar"></i></span>
+            <strong id="unlockPercent">0%</strong>
+          </div>
+          <p class="live" id="liveDiff" aria-live="polite"></p>
+        </div>
+
+        <label class="answer-label" for="answer">Câu trả lời của bạn</label>
+        <textarea id="answer" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Gõ câu tiếng Anh tại đây… (Ctrl + Enter để chấm)"></textarea>
+
+        <div class="buttons">
+          <button class="primary" id="checkBtn">Chấm điểm 1–100</button>
+          <button id="hintBtn">Gợi ý từ tiếp theo</button>
+          <button id="speakBtn">🔊 Nghe câu</button>
+          <button id="explainBtn">Giải thích câu</button>
+          <label class="auto-speak"><input type="checkbox" id="autoSpeak" checked> Tự động đọc khi hoàn thành</label>
+        </div>
+        <div class="nav-row">
+          <button id="prevBtn" type="button">← Câu trước</button>
+          <span class="nav-hint">Phím tắt: Alt + ← / →</span>
+          <button id="nextBtn" type="button">Câu sau →</button>
+        </div>
+        <p class="hint">Chấm điểm chạy ngay trong trình duyệt. Khi câu trả lời khớp trên 90%, câu hoàn chỉnh sẽ mở khóa và được tự động đọc lên.</p>
+      </article>
+
+      <aside class="side">
+        <article class="card srs-panel">
+          <p class="label">Ôn tập giãn cách · SRS</p>
+          <h2 id="srsHeadline">Hôm nay có câu đến hạn ôn</h2>
+          <div class="srs-stats">
+            <div><strong id="srsDue">0</strong><span>đến hạn</span></div>
+            <div><strong id="srsNew">0</strong><span>câu mới</span></div>
+            <div><strong id="srsLearning">0</strong><span>đang học</span></div>
+            <div><strong id="srsMastered">0</strong><span>đã thuộc</span></div>
+          </div>
+          <p class="hint" id="srsStatus"></p>
+          <label>Câu mới tối đa mỗi ngày
+            <select id="srsNewLimit">
+              <option value="5">5 câu</option>
+              <option value="10" selected>10 câu</option>
+              <option value="20">20 câu</option>
+              <option value="0">Không giới hạn</option>
+            </select>
+          </label>
+          <button id="srsStartBtn" class="primary full">Bắt đầu ôn tập</button>
+          <div class="srs-tools">
+            <button id="srsExportBtn" type="button">Xuất tiến độ</button>
+            <button id="srsImportBtn" type="button">Nhập tiến độ</button>
+            <button id="srsResetBtn" type="button">Đặt lại SRS</button>
+            <input id="srsImportFile" type="file" accept="application/json" hidden>
+          </div>
+          <p class="hint">Lịch ôn lưu trên trình duyệt này (localStorage), không cần tài khoản hay database. Xuất tiến độ để sao lưu hoặc chuyển máy.</p>
+        </article>
+        <article class="card result" id="resultCard">
+          <div class="result-head">
+            <div>
+              <p class="label">Kết quả</p>
+              <h2 id="resultTitle">Chưa chấm</h2>
+            </div>
+            <div class="score" id="scoreRing"><strong id="score">—</strong><span>/100</span></div>
+          </div>
+          <div id="breakdown" class="breakdown"></div>
+          <div id="variantBox" class="note"></div>
+          <div id="optimizedBox" class="note optimized"></div>
+          <div id="feedbackBox" class="feedback"></div>
+          <div id="srsGradeBox" class="srs-grade" hidden>
+            <p class="label">Bạn nhớ câu này đến đâu?</p>
+            <div class="grade-buttons">
+              <button data-grade="again" class="grade again">Again<small></small></button>
+              <button data-grade="hard" class="grade hard">Hard<small></small></button>
+              <button data-grade="good" class="grade good">Good<small></small></button>
+              <button data-grade="easy" class="grade easy">Easy<small></small></button>
+            </div>
+            <p class="hint" id="srsGradeHint"></p>
+          </div>
+        </article>
+
+      </aside>
+    </section>
+
+    <section class="secondary-grid">
+      <article class="card explain" id="explainCard">
+        <p class="label">Giải thích câu</p>
+        <h2 id="explainTitle">Bấm “Giải thích câu”</h2>
+        <div id="explainBody" class="explain-body">
+          <p>Phần này tách câu thành mảnh nhỏ, chỉ ra điểm ngữ pháp chính và từ trọng tâm để bạn nhớ theo ngữ cảnh.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="card vocab">
+      <div class="vocab-head">
+        <div>
+          <p class="label">Kho chủ đề trong file .js</p>
+          <h2>Tìm chủ đề để luyện</h2>
+        </div>
+        <input id="search" type="search" placeholder="Tìm chủ đề, từ trọng tâm, nghĩa tiếng Việt…">
+      </div>
+      <div id="topicList" class="topic-list"></div>
+    </section>
+
+    <footer>
+      <p>Ý tưởng học theo ngữ cảnh được làm lại với giao diện và dữ liệu gốc riêng. Tiến độ chỉ lưu bằng localStorage trên trình duyệt của bạn.</p>
+    </footer>
+  </main>
+
+  <script src="data/sentences.js"></script>
+  <script src="js/srs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
