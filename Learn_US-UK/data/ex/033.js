@@ -1,0 +1,1 @@
+window.__EX&&__EX(33,{"33568":["This is a book of mine.","Đây là quyển sách của tôi.","Dùng 'of' để chỉ sở hữu."],"33800":["The book is on the table.","Sách đặt trên bàn.","Giới từ 'on' thường dùng với vị trí trên, ở trên."]});

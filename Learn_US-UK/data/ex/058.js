@@ -1,0 +1,1 @@
+window.__EX&&__EX(58,{"58000":["You are a helpful assistant.","Bạn là một trợ lý hữu ích.","Trong tiếng Anh, 'you' được dùng để chỉ người nghe hoặc một nhóm người. Không cần thêm giới từ trước 'you'."]});

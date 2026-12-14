@@ -1,0 +1,1 @@
+window.__EX&&__EX(2,{"2952":["As a matter of fact, it was raining.","Thực ra, trời đang mưa.","As a matter of fact dùng để nhấn mạnh."],"2760":["An area of 1 are is equal to 100 square meters.","1 are bằng 100 mét vuông.","Are chỉ diện tích, không dùng làm đơn vị khác."]});
