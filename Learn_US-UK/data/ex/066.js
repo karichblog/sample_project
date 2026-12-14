@@ -1,0 +1,1 @@
+window.__EX&&__EX(66,{"66966":["Advertising is a powerful tool for businesses.","Quảng cáo là công cụ mạnh mẽ cho các doanh nghiệp.","Advertising thường dùng với cấu trúc 'advertising for + sản phẩm/dịch vụ'."],"66909":["He admitted his mistake.","Anh ấy đã tự nhận sai.",""],"66707":["The accused looked guilty.","Bị cáo trông có lỗi.","Trong tiếng Anh-Mỹ,"]});

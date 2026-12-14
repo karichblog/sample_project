@@ -1,0 +1,1 @@
+window.__EX&&__EX(90,{"90475":["It probably won't rain today.","Có thể hôm nay không mưa.","Sử dụng với động từ 'will' hoặc 'would'."],"90547":["The movie was produced in 2005.","Phim này được sản xuất vào năm 2005.","Cách dùng: produced thường chỉ việc sản xuất phim, sách, v.v., không dùng với người."]});

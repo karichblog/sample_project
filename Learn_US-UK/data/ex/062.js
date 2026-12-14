@@ -1,0 +1,1 @@
+window.__EX&&__EX(62,{"62659":["The radio station broadcasts at a frequency of 98.3 MHz.","Stacja radio phát sóng ở tần số 98.3 MHz.","Trong tiếng Anh, tần số thường được đo bằng MHz hoặc kHz, trong khi tiếng Việt có thể sử dụng đơn vị khác."]});

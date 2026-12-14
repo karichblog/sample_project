@@ -1,0 +1,1 @@
+window.__EX&&__EX(60,{"60431":["The concept of absolute truth is difficult to understand.","Khái niệm về sự thật tuyệt đối rất khó hiểu.","Dùng trong các cuộc thảo luận về triết học hoặc tâm linh."]});
