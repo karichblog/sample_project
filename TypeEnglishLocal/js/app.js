@@ -345,11 +345,12 @@
     if (!rawAnswer) feedback.push("Hãy gõ ít nhất một phần của câu trước khi chấm.");
     if (score >= 95) feedback.push("Câu gần như hoàn hảo. Hãy đọc to một lần để khóa trí nhớ cơ bắp.");
     else if (score >= 80) feedback.push("Rất tốt. Chỉ cần rà lại vài từ hoặc dấu câu là câu sẽ tự nhiên hơn.");
-    else if (score >= 60) feedback.push("Ý chính đã đúng, nhưng trật tự từ hoặc từ khóa còn thiếu. Hãy xem các mảnh câu rồi gõ lại.");
-    else if (score >= 35) feedback.push("Bạn đã nắm một phần ý. Nên học theo từng mảnh câu trước khi gõ toàn bộ câu.");
+    else if (score >= 60) feedback.push("Ý chính đã đúng, nhưng trật tự từ hoặc từ khóa còn thiếu. Hãy rà lại rồi gõ tiếp để mở khóa.");
+    else if (score >= 35) feedback.push("Bạn đã nắm một phần ý. Hãy dùng gợi ý từng từ nếu cần, rồi thử lại.");
     else if (rawAnswer) feedback.push("Câu còn xa câu mẫu. Hãy dùng gợi ý từng từ, nghe câu, rồi thử lại.");
-    if (missing.length) feedback.push(`Từ còn thiếu hoặc chưa đúng: ${[...new Set(missing)].slice(0, 8).join(", ")}.`);
-    if (extra.length) feedback.push(`Từ thừa/khác câu mẫu: ${[...new Set(extra)].slice(0, 8).join(", ")}. Nếu đây là cách diễn đạt khác nhưng đúng nghĩa, hãy đối chiếu với câu tối ưu bên dưới.`);
+    if (missing.length && (score > 90 || state.targetUnlocked)) feedback.push(`Từ còn thiếu hoặc chưa đúng: ${[...new Set(missing)].slice(0, 8).join(", ")}.`);
+    else if (missing.length) feedback.push(`Còn ${new Set(missing).size} từ chưa khớp với câu mẫu (chưa hiện tên từ để không lộ đáp án).`);
+    if (extra.length) feedback.push(`Từ thừa/khác câu mẫu: ${[...new Set(extra)].slice(0, 8).join(", ")}. Nếu đây là cách diễn đạt khác nhưng đúng nghĩa, hãy hoàn thành trên 90 để đối chiếu với câu tối ưu.`);
     if (rawAnswer && !/^[A-Z]/.test(rawAnswer)) feedback.push("Nhớ viết hoa chữ đầu câu.");
     if (rawAnswer && !/[.!?]$/.test(rawAnswer)) feedback.push("Nhớ thêm dấu chấm/câu hỏi ở cuối câu.");
 
@@ -456,6 +457,7 @@
     renderTarget();
     renderLive();
     resetResult();
+    renderExplainLocked();
     $("answer").focus({ preventScroll: true });
   }
 
@@ -532,7 +534,9 @@
     $("variantBox").className = "note show";
     $("variantBox").innerHTML = `<b>${escapeHtml(result.variant.label)}</b><br>${escapeHtml(result.variant.detail)}`;
     $("optimizedBox").className = "note optimized show";
-    $("optimizedBox").innerHTML = `<b>Câu tối ưu theo chuẩn ${$("accent").value}:</b><br>${escapeHtml(result.optimized)}`;
+    $("optimizedBox").innerHTML = (result.score > 90 || state.targetUnlocked)
+      ? `<b>Câu tối ưu theo chuẩn ${$("accent").value}:</b><br>${escapeHtml(result.optimized)}`
+      : `<b>🔒 Câu tối ưu đang khóa</b><br>Hoàn thành trên 90 để xem câu tối ưu theo chuẩn ${$("accent").value}.`;
     $("feedbackBox").innerHTML = `<ul>${result.feedback.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
     if (result.score > 90) { unlockSentence(); renderTarget(); }
     if (isSrs()) showSrsGrades(result.score);
@@ -542,7 +546,7 @@
     const item = current();
     const result = evaluate($("answer").value, item);
     showResult(result);
-    explain(false);
+    if (state.targetUnlocked) explain(false); else renderExplainLocked();
     if (record && !isSrs() && $("answer").value.trim()) {
       state.stats.done += 1;
       state.stats.total += result.score;
@@ -552,7 +556,13 @@
     return result;
   }
 
+  function renderExplainLocked() {
+    $("explainTitle").textContent = "🔒 Đang khóa";
+    $("explainBody").innerHTML = "<p>Hoàn thành câu trả lời trên 90% để xem giải thích, từ trọng tâm và mảnh câu.</p>";
+  }
+
   function explain(scroll = true) {
+    if (!state.targetUnlocked) { renderExplainLocked(); if (scroll) $("explainCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     const item = current();
     $("explainTitle").textContent = item.en;
     $("explainBody").innerHTML = `
@@ -609,14 +619,12 @@
         }).length;
         const fresh = rows.filter((s) => !state.srsStore.cards[s.id] || state.srsStore.cards[s.id].state === "new").length;
         const mastered = rows.filter((s) => state.srsStore.cards[s.id]?.state === "mastered").length;
-        const focusWords = [...new Set(rows.map((s) => s.focus).filter(Boolean))].slice(0, 4);
         return `
         <article class="topic-card">
           <div>
             <span class="tag">${escapeHtml(levels)} · ${rows.length} câu</span>
             <h3>${escapeHtml(topic)}</h3>
           </div>
-          <div class="topic-focus">${focusWords.map((w) => `<span>${escapeHtml(w)}</span>`).join("")}</div>
           <p class="topic-meta">SRS: ${due} câu đến hạn · ${fresh} câu mới · ${mastered} câu đã thuộc</p>
           <div class="topic-actions">
             <button type="button" class="primary" data-topic-practice="${escapeHtml(topic)}">Luyện chủ đề này</button>
