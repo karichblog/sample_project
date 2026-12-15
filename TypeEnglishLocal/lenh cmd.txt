@@ -1,0 +1,47 @@
+ollama pull llama3.1
+
+python generate_sentences.py --topic "Daily life" --level A2 --count 10
+
+python generate_sentences.py --import-json examples/sample-sentences.json
+
+
+===
+python generate_sentences.py --topic "Business" --level B2 --count 100
+===
+python generate_sentences.py --topic "Communication" --level B1 --count 100
+python generate_sentences.py --topic "Communication" --level B2 --count 100
+===
+python generate_sentences.py --topic "Daily life" --level A1 --count 100
+python generate_sentences.py --topic "Daily life" --level A2 --count 100
+python generate_sentences.py --topic "Daily life" --level B1 --count 100
+python generate_sentences.py --topic "Daily life" --level B2 --count 100
+===
+python generate_sentences.py --topic "Education" --level B1 --count 100
+===
+python generate_sentences.py --topic "Entertainment" --level A2 --count 100
+===
+python generate_sentences.py --topic "Health" --level A2 --count 100
+python generate_sentences.py --topic "Health" --level B1 --count 100
+===
+python generate_sentences.py --topic "Home" --level A2 --count 100
+===
+python generate_sentences.py --topic "Learning" --level B1 --count 100
+python generate_sentences.py --topic "Learning" --level B2 --count 100
+===
+python generate_sentences.py --topic "Shopping" --level A1 --count 100
+python generate_sentences.py --topic "Shopping" --level A2 --count 100
+===
+python generate_sentences.py --topic "Technology" --level A2 --count 100
+python generate_sentences.py --topic "Technology" --level B1 --count 100
+python generate_sentences.py --topic "Technology" --level B2 --count 100
+===
+python generate_sentences.py --topic "Travel" --level A1 --count 100
+python generate_sentences.py --topic "Travel" --level A2 --count 100
+python generate_sentences.py --topic "Travel" --level B1 --count 100
+===
+python generate_sentences.py --topic "Weather" --level A2 --count 100
+===
+python generate_sentences.py --topic "Work" --level A2 --count 100
+python generate_sentences.py --topic "Work" --level B1 --count 100
+python generate_sentences.py --topic "Work" --level B2 --count 100
+===
