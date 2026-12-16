@@ -1,1 +1,74 @@
-
+[
+  {
+    "id": "c001",
+    "hans": "我每天早上喝一杯咖啡。",
+    "hant": "我每天早上喝一杯咖啡。",
+    "pinyin": "Wǒ měitiān zǎoshang hē yì bēi kāfēi.",
+    "vi": "Tôi uống một tách cà phê mỗi buổi sáng.",
+    "level": "HSK1",
+    "topic": "Đời sống",
+    "focusHans": "每天早上",
+    "focusHant": "每天早上",
+    "focusPinyin": "měitiān zǎoshang",
+    "focusVi": "mỗi buổi sáng",
+    "grammar": "Trạng ngữ thời gian đặt trước động từ: 我 + 每天早上 + 喝…",
+    "chunks": [
+      [
+        "我每天早上",
+        "我每天早上",
+        "wǒ měitiān zǎoshang",
+        "tôi mỗi buổi sáng"
+      ],
+      [
+        "喝一杯咖啡",
+        "喝一杯咖啡",
+        "hē yì bēi kāfēi",
+        "uống một tách cà phê"
+      ]
+    ],
+    "altHans": "我早上都会喝一杯咖啡。",
+    "altHant": "我早上都會喝一杯咖啡。",
+    "usage": "Câu này giản thể và phồn thể viết giống hệt nhau vì không có chữ nào khác dạng.",
+    "keywords": [
+      "我每天早上",
+      "喝一杯咖啡"
+    ],
+    "source": "original-seed"
+  },
+  {
+    "id": "c002",
+    "hans": "她正在图书馆看书。",
+    "hant": "她正在圖書館看書。",
+    "pinyin": "Tā zhèngzài túshūguǎn kàn shū.",
+    "vi": "Cô ấy đang đọc sách ở thư viện.",
+    "level": "HSK2",
+    "topic": "Học tập",
+    "focusHans": "正在",
+    "focusHant": "正在",
+    "focusPinyin": "zhèngzài",
+    "focusVi": "đang (diễn ra)",
+    "grammar": "正在 + động từ diễn tả hành động đang xảy ra ngay lúc nói.",
+    "chunks": [
+      [
+        "她正在",
+        "她正在",
+        "tā zhèngzài",
+        "cô ấy đang"
+      ],
+      [
+        "图书馆看书",
+        "圖書館看書",
+        "túshūguǎn kàn shū",
+        "đọc sách ở thư viện"
+      ]
+    ],
+    "altHans": "她在图书馆里看书呢。",
+    "altHant": "她在圖書館裡看書呢。",
+    "usage": "圖書館看書 là phồn thể của 图书馆看书; các chữ 图/書/馆 đều khác dạng rõ rệt.",
+    "keywords": [
+      "她正在",
+      "图书馆看书"
+    ],
+    "source": "original-seed"
+  }
+]
