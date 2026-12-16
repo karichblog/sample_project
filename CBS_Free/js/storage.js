@@ -117,6 +117,22 @@ const StorageManager = {
         return history;
     },
 
+    // ===== Danh sách chờ tạo câu (từ chưa có trong data/sentences.js) =====
+    PENDING_KEY: 'cn_builder_pending_words',
+
+    getPending() {
+        try {
+            const data = JSON.parse(this.lsGet(this.PENDING_KEY) || '[]');
+            return Array.isArray(data) ? data.filter(w => typeof w === 'string' && w) : [];
+        } catch (e) {
+            return [];
+        }
+    },
+
+    savePending(list) {
+        this.lsSet(this.PENDING_KEY, list.length ? JSON.stringify(list) : '');
+    },
+
     clearHistory() {
         try { localStorage.removeItem(this.HISTORY_KEY); } catch (e) { /* bỏ qua */ }
     }
