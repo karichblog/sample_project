@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeChinese Local — Luyện gõ tiếng Trung giản thể &amp; phồn thể</title>
+<meta name="description" content="Luyện gõ câu tiếng Trung giản thể và phồn thể, chấm điểm 1–100, giải thích câu, ôn tập SRS. Không đăng nhập, không database, chạy hoàn toàn trên máy của bạn.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grid"></i></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">字</span>
+    <div>
+      <strong>TypeChinese <em>Local</em></strong>
+      <small>Luyện gõ tiếng Trung · 简体 / 繁體</small>
+    </div>
+  </div>
+  <div class="stats" aria-label="Thống kê luyện tập">
+    <div><strong id="statDone">0</strong><span>câu đã chấm</span></div>
+    <div><strong id="statAvg">—</strong><span>điểm trung bình</span></div>
+    <div><strong id="statBest">—</strong><span>điểm cao nhất</span></div>
+    <div><strong id="statTotal">0</strong><span>câu trong kho</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card practice">
+    <div class="mode-tabs" role="tablist" aria-label="Chế độ luyện tập">
+      <button type="button" class="mode-tab active" data-mode="copy">✎ Gõ theo mẫu</button>
+      <button type="button" class="mode-tab" data-mode="translate">⇄ Dịch câu</button>
+      <button type="button" class="mode-tab" data-mode="srs">↻ Ôn SRS <span id="srsBadge" class="tab-badge"></span></button>
+    </div>
+
+    <div class="filters">
+      <label>Hệ chữ
+        <span class="script-toggle" role="group" aria-label="Chọn hệ chữ">
+          <button type="button" id="scriptHans" class="script-btn active">简体 Giản thể</button>
+          <button type="button" id="scriptHant" class="script-btn">繁體 Phồn thể</button>
+        </span>
+      </label>
+      <label>Cấp độ
+        <select id="level"><option value="">Tất cả</option></select>
+      </label>
+      <label>Chủ đề
+        <select id="topic"><option value="">Tất cả</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="showPinyin" checked> Hiện pinyin</label>
+      <label class="check"><input type="checkbox" id="autoSpeak" checked> Tự đọc khi hoàn thành</label>
+    </div>
+
+    <div class="progress-row">
+      <span id="position">Câu 1/1</span>
+      <div class="progress"><i id="progressBar"></i></div>
+      <span id="meta" class="meta"></span>
+    </div>
+
+    <div class="prompt">
+      <p class="label" id="promptLabel">Nghĩa tiếng Việt</p>
+      <p class="vi" id="viText"></p>
+      <p class="pinyin" id="pinyinText"></p>
+
+      <div class="focus-row" id="focusRow">
+        <div class="focus-chip">
+          <span>Từ trọng tâm</span>
+          <strong id="focusText"></strong>
+          <small id="focusVi"></small>
+        </div>
+        <div class="chunks-wrap">
+          <span>Mảnh câu</span>
+          <div id="chunks" class="chunks"></div>
+        </div>
+      </div>
+
+      <p class="target" id="targetText" aria-live="polite"></p>
+      <div class="unlock-row" id="unlockRow">
+        <span id="unlockLabel">🔒 Gõ khớp trên 90% để mở khóa câu hoàn chỉnh</span>
+        <span class="unlock-bar"><i id="unlockBar"></i></span>
+        <strong id="unlockPercent">0%</strong>
+      </div>
+      <p class="live" id="liveDiff" aria-live="polite"></p>
+    </div>
+
+    <textarea id="answer" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="Gõ câu tiếng Trung tại đây… (Ctrl + Enter để chấm)"></textarea>
+
+    <div class="actions">
+      <button type="button" class="primary" id="checkBtn">Chấm điểm 1–100</button>
+      <button type="button" id="hintBtn">Gợi ý chữ tiếp theo</button>
+      <button type="button" id="speakBtn">🔊 Nghe câu</button>
+      <button type="button" id="explainBtn">Giải thích câu</button>
+    </div>
+    <p class="voice-status" id="voiceStatus" aria-live="polite"></p>
+    <div class="nav-row">
+      <button type="button" id="prevBtn">← Câu trước</button>
+      <button type="button" id="shuffleBtn">⇄ Câu ngẫu nhiên</button>
+      <button type="button" id="nextBtn">Câu sau →</button>
+    </div>
+  </section>
+
+  <section class="card result" id="resultCard">
+    <div class="result-head">
+      <div>
+        <p class="label">Kết quả</p>
+        <h2 id="resultTitle">Chưa chấm</h2>
+      </div>
+      <div class="score" id="scoreRing"><strong id="score">—</strong><span>/100</span></div>
+    </div>
+    <div id="breakdown" class="breakdown"></div>
+    <div id="scriptBox" class="note script-note"></div>
+    <div id="optimizedBox" class="note optimized"></div>
+    <div id="feedbackBox" class="feedback"></div>
+    <div id="srsGradeBox" class="srs-grade" hidden>
+      <p class="hint" id="srsGradeHint"></p>
+      <div class="srs-grade-btns">
+        <button type="button" data-grade="again">Quên</button>
+        <button type="button" data-grade="hard">Khó</button>
+        <button type="button" data-grade="good">Nhớ</button>
+        <button type="button" data-grade="easy">Dễ</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card explain" id="explainCard">
+    <p class="label">Giải thích</p>
+    <h2 id="explainTitle">Bấm “Giải thích câu”</h2>
+    <div id="explainBody" class="explain-body">
+      <p class="hint">Phần giải thích gồm ngữ pháp, từng mảnh câu kèm pinyin và nghĩa, cùng nhận xét cách dùng từ giữa giản thể và phồn thể. Câu hoàn chỉnh, giải thích, gợi ý chữ và nghe câu chỉ mở khi gõ khớp trên 90% hoặc chấm điểm trên 90; từ trọng tâm và mảnh câu chỉ hiện khi hoàn thành trọn câu (khớp 100%).</p>
+    </div>
+  </section>
+
+  <section class="card srs-card">
+    <div class="srs-head">
+      <div>
+        <p class="label">Ôn tập giãn cách</p>
+        <h2 id="srsHeadline">SRS trên máy của bạn</h2>
+      </div>
+      <div class="srs-stats">
+        <div><strong id="srsDue">0</strong><span>đến hạn</span></div>
+        <div><strong id="srsNew">0</strong><span>câu mới</span></div>
+        <div><strong id="srsLearning">0</strong><span>đang học</span></div>
+        <div><strong id="srsMastered">0</strong><span>đã thuộc</span></div>
+      </div>
+    </div>
+    <p class="hint" id="srsStatus"></p>
+    <div class="srs-actions">
+      <label>Câu mới mỗi ngày
+        <select id="srsNewLimit">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="999">Không giới hạn</option>
+        </select>
+      </label>
+      <button type="button" id="srsStartBtn" class="primary">Bắt đầu ôn tập</button>
+      <button type="button" id="srsExportBtn">Xuất tiến độ</button>
+      <button type="button" id="srsImportBtn">Nhập tiến độ</button>
+      <button type="button" id="srsResetBtn">Đặt lại SRS</button>
+      <input id="srsImportFile" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <section class="card topics">
+    <div class="topics-head">
+      <div>
+        <p class="label">Khám phá</p>
+        <h2>Tìm chủ đề để luyện</h2>
+      </div>
+      <input id="search" type="search" placeholder="Tìm chủ đề, từ trọng tâm, nghĩa tiếng Việt…">
+    </div>
+    <div id="topicList" class="topic-list"></div>
+  </section>
+
+  <footer class="foot">
+    <p>TypeChinese Local chạy hoàn toàn trên máy của bạn: không đăng nhập, không database, tiến độ lưu trong trình duyệt.</p>
+  </footer>
+</main>
+
+<script src="data/sentences.js"></script>
+<script src="js/convert.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
