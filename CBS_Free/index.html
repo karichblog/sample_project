@@ -115,7 +115,7 @@
 
                         <div class="mt-3 text-center">
                             <small class="text-muted">
-                                Câu mẫu tạo sẵn bằng AI chạy trên máy (Ollama) · OpenCC-JS · pinyin-pro · Web Speech API
+                                Câu mẫu Giản + Phồn tạo sẵn bằng AI chạy trên máy (Ollama) · Từ điển <a href="https://github.com/ph0ngp/CVDICT" target="_blank" rel="noopener">CVDICT</a> (Phong Phan, CC BY-SA 4.0) · OpenCC-JS · pinyin-pro · Web Speech API
                             </small>
                         </div>
                     </div>
@@ -156,6 +156,9 @@
                             <span id="demoBadge" class="badge bg-warning text-dark d-none">Demo</span>
                             <button type="button" id="nextSentenceBtn" class="btn btn-outline-secondary btn-sm rounded-pill d-none">
                                 <i class="bi bi-shuffle me-1"></i>Câu khác
+                            </button>
+                            <button type="button" id="addPendingBtn" class="btn btn-outline-success btn-sm rounded-pill d-none" title="Đưa từ này vào danh sách để tạo câu bằng AI local">
+                                <i class="bi bi-plus-circle me-1"></i>Thêm vào danh sách chờ
                             </button>
                         </div>
 
@@ -255,7 +258,20 @@
                     <div class="alert alert-info small mb-3">
                         <div class="fw-semibold mb-1"><i class="bi bi-cpu me-1"></i>Dữ liệu câu mẫu (AI local)</div>
                         <div id="dataInfo">Chưa có dữ liệu.</div>
-                        <div class="mt-1">Trang không gọi API bên ngoài. Muốn thêm câu: thêm từ vào <code>tools/words.txt</code>, chạy <code>tools/gen_sentences.py</code> và <code>tools/export_sentences.py</code> trên máy có Ollama, rồi tải file <code>data/sentences.js</code> lên GitHub.</div>
+                        <div id="cvdictStatus" class="mt-1">Từ điển CVDICT: chưa nạp.</div>
+                        <div class="mt-1">Trang không gọi API bên ngoài. Muốn thêm câu: thêm từ vào <code>tools/words.txt</code>, chạy <code>tools/gen_sentences.py</code> và <code>tools/export_sentences.py</code> trên máy có Ollama (AI viết cùng lúc bản Giản thể và Phồn thể Đài Loan), rồi tải file <code>data/sentences.js</code> lên GitHub.</div>
+                    </div>
+                    <div class="mb-3 border rounded-3 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold"><i class="bi bi-list-check me-1 text-success"></i>Danh sách chờ tạo câu (<span id="pendingCount">0</span>)</span>
+                            <button type="button" class="btn btn-sm btn-link text-danger p-0" id="clearPendingBtn">Xóa hết</button>
+                        </div>
+                        <div id="pendingList" class="d-flex flex-wrap gap-1 mb-2 small"></div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="copyPendingBtn"><i class="bi bi-clipboard me-1"></i>Sao chép</button>
+                            <button type="button" class="btn btn-sm btn-success" id="downloadPendingBtn"><i class="bi bi-download me-1"></i>Tải words-them.txt</button>
+                        </div>
+                        <div class="form-text">Trên máy có Ollama: <code>python3 tools/add_words.py --file words-them.txt</code> rồi <code>python3 tools/gen_sentences.py</code>.</div>
                     </div>
                     <div class="mb-3">
                         <label for="fontSizeSlider" class="form-label fw-semibold">Kích thước chữ Hán hiển thị: <span id="fontSizeVal">28px</span></label>
