@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC Workbench Local — DXF → NC 監督</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>CNC Workbench <span id="jobName">尚未載入</span></h1>
+  <div id="gate" class="gate" role="status"></div>
+  <div class="row">
+    <button id="btnSave" type="button">儲存專案</button>
+    <button id="btnSheet" type="button">加工設定單</button>
+    <button id="btnDownload" class="primary" type="button">下載 .NC</button>
+  </div>
+</header>
 
+<main class="layout">
+  <section class="col side" aria-label="設定">
+    <details class="card" open>
+      <summary>檔案</summary>
+      <label id="drop" class="drop" tabindex="0"><strong>拖放或點選檔案</strong><span>DXF 圖面、NC 程式、專案 JSON</span>
+        <input id="fileInput" type="file" multiple accept=".dxf,.nc,.tap,.txt,.cnc,.json"></label>
+      <div id="fileList"></div>
+      <button id="btnSample" type="button">載入範例工件</button>
+    </details>
+
+    <details class="card" open>
+      <summary>工件與原點</summary>
+      <label id="loopRow">加工外形<select id="loopSel"></select></label>
+      <p id="partInfo" class="note"></p>
+      <div class="grid">
+        <label>厚度 (mm)<input id="thick" type="number" step="0.01" min="0"></label>
+        <label>頂面預留量 (mm)<input id="allow" type="number" step="0.01" min="0"></label>
+        <label>XY 原點<select id="origin"><option value="topRight">右上角</option><option value="bottomLeft">左下角</option><option value="center">中心</option><option value="asis">DXF 原始座標</option></select></label>
+        <label>座標系<select id="wcs"><option>G54</option><option>G55</option><option>G56</option><option>G57</option><option>G58</option><option>G59</option></select></label>
+        <label class="gen">安全 Z (mm)<input id="safeZ" type="number" step="1"></label>
+        <label class="gen">R 點 (mm)<input id="clearZ" type="number" step="0.5"></label>
+        <label class="gen">程式名稱<input id="prog" maxlength="24"></label>
+        <label>材料<select id="material"><option value="Aluminum">鋁合金</option><option value="Steel C45">C45 鋼</option><option value="Stainless steel">不鏽鋼</option><option value="Copper">銅</option><option value="Engineering plastic">工程塑膠</option><option value="Other">其他</option></select></label>
+      </div>
+      <p class="note">Z0 固定為面銑後的工件頂面。</p>
+      <label class="check gen"><input id="coolant" type="checkbox"><span>切削液 M8／M9</span></label>
+      <label class="check gen"><input id="m01" type="checkbox"><span>換刀前 M01 選擇停止</span></label>
+    </details>
+
+    <details class="card gen" open><summary>工序</summary><div id="opList"></div></details>
+    <details class="card"><summary>刀具庫</summary><div id="toolList"></div><button id="btnAddTool" type="button">新增刀具</button></details>
+  </section>
+
+  <section class="col center" aria-label="監督視窗">
+    <div class="card monitor" id="monitor">
+      <div class="viewbar">
+        <button id="btnFit" type="button">適合視窗</button>
+        <span class="seg" role="group" aria-label="檢視">
+          <button data-view="3d" type="button">3D 素材</button><button data-view="2d" type="button">刀具路徑</button><button data-view="both" type="button">並排</button>
+        </span>
+        <label class="check"><input id="show3dPath" type="checkbox"><span>3D 顯示路徑</span></label>
+        <div id="hud" class="hud" aria-live="off"></div>
+      </div>
+      <div class="views" id="views">
+        <div class="view" id="v3"><canvas id="c3" aria-label="3D 素材切削監督"></canvas><span class="tag">3D 素材</span><p id="glErr" hidden>此瀏覽器不支援 WebGL2，無法顯示 3D，請改用「刀具路徑」。</p></div>
+        <div class="view" id="v2"><canvas id="c2" aria-label="2D 刀具路徑"></canvas><span class="tag">刀具路徑</span><span id="mouse" class="mouse"></span></div>
+        <p id="empty" class="emptyview">匯入 DXF 或 NC 檔案，或按「載入範例工件」。</p>
+      </div>
+      <div class="play">
+        <button id="pStart" type="button">開頭</button><button id="pPrev" type="button" title="上一單節（←）">−1</button><button id="pPlay" class="wide" type="button" title="空白鍵">播放</button><button id="pNext" type="button" title="下一單節（→）">+1</button><button id="pEnd" type="button">結尾</button>
+        <input id="pPos" type="range" min="0" max="1000" value="0" aria-label="播放位置">
+        <select id="pSpeed" aria-label="播放速度"><option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option><option value="100">100×</option></select>
+      </div>
+    </div>
+
+    <div class="card"><h2>精度核對 <small>圖面原值 ↔ NC 程式回讀（mm）</small></h2><div id="precision" class="tablewrap"></div></div>
+    <div class="card"><h2>輸出前檢查</h2><ul id="checks"></ul>
+      <label class="check confirm"><input id="confirm" type="checkbox"><span id="confirmText"></span></label></div>
+  </section>
+
+  <section class="col side" aria-label="NC 資料活動">
+    <div class="card"><h2>NC 資料活動 <small id="runState"></small></h2><dl id="live" class="live"></dl></div>
+    <div class="card nccard">
+      <h2>NC 程式 <small id="ncMeta"></small></h2>
+      <div class="row"><button id="btnEdit" type="button">編輯</button><button id="btnRevert" type="button" hidden>還原自動產生</button><button id="btnCopy" type="button">複製</button></div>
+      <div id="ncList" class="nclist" tabindex="0" aria-label="NC 程式，點選單節可跳至該處"><div id="ncInner"></div></div>
+      <textarea id="ncText" spellcheck="false" hidden aria-label="編輯 NC 程式"></textarea>
+    </div>
+    <div class="card"><h2>活動紀錄</h2><ol id="log" class="log"></ol></div>
+    <div class="card"><h2>刀具使用</h2><div id="stats" class="tablewrap"></div></div>
+  </section>
+</main>
+<p class="foot">監督畫面為 NC 程式的離線模擬，並未連線機台。首次加工請核對原點與刀長，並以單節執行空跑。</p>
+<script src="core.js"></script>
+<script src="view3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
