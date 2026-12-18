@@ -11,6 +11,18 @@ Không cần cài đặt, không cần mạng. Muốn dùng ở máy xưởng: c
 5. 檢查與模擬 - Kiểm tra, mô phỏng: cắt thử 3D, sửa hết lỗi đỏ, xác nhận từng cảnh báo vàng, đối chiếu ổ dao.
 6. 輸出 NC - Xuất file NC: tải .NC, phiếu gia công, hoặc ZIP nhiều file.
 
+MỚI (bản cập nhật 2026-12-18)
+- Vị trí vào dao (進刀位置): mở một nguyên công phay biên dạng / mài thành / vát mép ở bước 4, chọn trên lưới 3x3:
+  4 góc (↖ ↗ ↙ ↘): cung vào dao tiếp tuyến tại chỗ gần góc nhất (cạnh vát hoặc bo góc), vào/ra theo hướng 45°.
+  4 cạnh (↑ ← → ↓): vào dao ở điểm giữa cạnh đó.  Giữa (•): tự động, giữa cạnh dài nhất như trước.
+  Chấm cam trên hình 2D là điểm tiếp xúc. Nút 套用到所有輪廓工序 áp dụng cho mọi nguyên công biên dạng
+  và được nhớ khi bấm 重新自動排程.
+- Khu vực xem 2D / 3D / 2D+3D 混合 (từ bước 3): nút chọn ở góc trên khung hình.
+  3D bước 3-4: mô hình chi tiết dựng từ hình học + chiều sâu đã nhập, kèm khung phôi và đường dao 3D.
+  3D bước 5: phôi sau khi cắt thử (như trước). Nút 等角 / 俯視 / 前視 / 右視 = góc nhìn chuẩn.
+  Chuột: kéo trái = xoay, kéo phải hoặc Shift+kéo = dời, lăn = phóng to, bấm đúp = về mặc định.
+  Nút 3D 刀具路徑 bật/tắt đường dao trong 3D; nguyên công đang mở được tô xanh lá.
+
 VIỆC PHẢI LÀM TRƯỚC LẦN DÙNG ĐẦU
 - Thư viện dao: sửa số T, đường kính, S, F theo dao thật trên máy. Chỉ T24, T1, T8, T16 lấy từ chương trình trong ảnh.
 - So phần cuối file NC (sau dao cuối cùng) với một file cũ đã chạy tốt trên máy.
