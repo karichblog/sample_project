@@ -1,0 +1,23 @@
+XƯỞNG CAM - HƯỚNG DẪN NHANH
+
+MỞ: bấm đúp XuongCAM.html (Chrome 80 trở lên, Edge, Firefox 113 trở lên, Safari 16.4 trở lên).
+Không cần cài đặt, không cần mạng. Muốn dùng ở máy xưởng: chép 1 file XuongCAM.html qua USB.
+
+6 BƯỚC (bước trước chưa xong thì không sang được bước sau)
+1. 匯入檔案 - Nhập file: DWG, DXF, DWT, DWS, nhiều file một lúc. Có thể mở file NC có sẵn để kiểm tra.
+2. 選取圖形 - Chọn hình học: bấm vào hình chiếu cần gia công, đối chiếu kích thước, bật/tắt layer.
+3. 素材與原點 - Phôi và gốc: chiều dày, lượng dư, vị trí X0 Y0, G54-G59, xoay/lật mặt, má ê-tô.
+4. 刀具與工序 - Dao và nguyên công: nhập chiều sâu từng lỗ/hốc, bấm nút 自動產生工序 (lập quy trình tự động), rồi sửa từng nguyên công.
+5. 檢查與模擬 - Kiểm tra, mô phỏng: cắt thử 3D, sửa hết lỗi đỏ, xác nhận từng cảnh báo vàng, đối chiếu ổ dao.
+6. 輸出 NC - Xuất file NC: tải .NC, phiếu gia công, hoặc ZIP nhiều file.
+
+VIỆC PHẢI LÀM TRƯỚC LẦN DÙNG ĐẦU
+- Thư viện dao: sửa số T, đường kính, S, F theo dao thật trên máy. Chỉ T24, T1, T8, T16 lấy từ chương trình trong ảnh.
+- So phần cuối file NC (sau dao cuối cùng) với một file cũ đã chạy tốt trên máy.
+- Chạy không tải + Single Block trước khi cắt thật.
+
+KHÔNG LÀM ĐƯỢC: khối 3D/mặt cong (STEP, 3DSOLID), tiện, 4-5 trục, máy mài chuyên dụng, gửi NC thẳng xuống máy.
+LƯU: thư viện dao tự nhớ trong trình duyệt. Bản vẽ và nguyên công thì KHÔNG: bấm nút 儲存專案 (lưu dự án) trước khi đóng.
+
+Đọc DWG bằng LibreDWG / @mlightcad/libredwg-web (GPL-3.0): https://github.com/mlightcad/libredwg-web
+Offset đường dao bằng Clipper (Boost Software License).
